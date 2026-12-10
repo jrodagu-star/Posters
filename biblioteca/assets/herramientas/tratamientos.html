@@ -373,8 +373,6 @@
   .nur-add{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.02em;
     border:1px solid var(--rule);padding:1px 4px;margin:0 3px 2px 0;background:#F6F8F5;white-space:nowrap}
   .nur-add.warn{border-color:#D9C3A3;background:#FBF4EA;color:var(--amber)}
-  .nur-rate{font-family:var(--mono);font-size:11px;font-weight:500}
-  .nur-rate em{display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.04em;margin-top:1px}
   .nur-obs{font-size:10px;color:var(--ink-2);max-width:230px}
   .nur-obs:empty::before{content:"—";color:var(--faint)}
   .nur-scroll-hint{display:none;margin:0 0 6px;font-family:var(--mono);font-size:8.5px;
@@ -786,13 +784,9 @@
     .nur-t,.nur-grid{font-size:8px}
 
     /* ---- escala de impresion legible (grande) ---- */
-    .nur-rate em{color:#3D4741!important}
     .nur-inf td em{color:#3D4741!important}
     .nur-inf .mono{color:var(--ink)}
     .sg-start{color:var(--ink)}
-    .nur-rate,.nur-rate em{font-size:inherit}
-    .nur-rate{hyphens:none;-webkit-hyphens:none;word-break:normal}
-    .nur-rate em{display:block;line-height:1.2}
     .nur-inf td,.nur-inf th{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;
       overflow-wrap:break-word}
 
@@ -2674,19 +2668,6 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     const m = nm.match(/(SUERO\s+(?:CLORURO\s+SODICO|GLUCOSADO)[^,;]*?\d[\d\.]*\s*ml[^,;]*|ISOPLASMAL[^,;]*|GELASPAN[^,;]*|NOVASOURCE[^,;]*)/i);
     return m ? m[1].replace(/\s+/g, ' ').trim() : '';
   }
-  function rateDe(r){
-    const txt = (r.obs || '') + ' ' + (r.pauta || '');
-    let m = txt.match(/(?:velocidad\s*(?:m[áa]xima)?|hasta|m[áa]ximo)\s*:?\s*(\d+(?:[.,]\d+)?)\s*(?:cc|ml)\s*\/\s*h/i);
-    if(m) return { v: numF(m[1]), src: 'texto' };
-    m = txt.match(/(\d+(?:[.,]\d+)?)\s*(?:cc|ml)\s*\/\s*h/i);
-    if(m && !/diuresis/i.test(txt)) return { v: numF(m[1]), src: 'texto' };
-    m = txt.match(/(?:pasar|pase|administrar)\s+(?:en|durante)\s+(\d+)\s*horas?/i);
-    if(m){
-      const vol = volDe(r.diluyente) || volDe(r.med);
-      if(vol) return { v: Math.round(vol / parseInt(m[1], 10) * 10) / 10, src: 'calc' };
-    }
-    return null;
-  }
   function concDe(drugTxt, vol){
     if(!vol) return '';
     const m = (drugTxt || '').match(/([\d\.,]+)\s*(mg|g|mcg|µg|ug|UI|mEq)\b/i);
@@ -2765,7 +2746,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     } else {
       html += '<div class="nur-scroll-hint">desliza la tabla para ver todas las columnas →</div>' +
         '<div class="nur-gridwrap"><table class="nur-t nur-inf"><thead><tr>' +
-        '<th>Fármaco</th><th>Carga en bomba</th><th>Vehículo</th><th>Concentración</th>' +
+        '<th>Fármaco</th><th>Carga en bomba</th><th>Diluyente</th><th>Concentración</th>' +
         '<th>Velocidad</th><th>Añadidos</th><th>Pauta / observaciones</th><th>Inicio</th>' +
         '</tr></thead><tbody>';
       inf.forEach(r => {
@@ -2776,7 +2757,6 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
         const veh = vehDe(r);
         const vol = volDe(veh) || volDe(r.med);
         const conc = concDe(drug, vol);
-        const rt = rateDe(r);
         const adds = addsDe(r);
         const obs = (r.obs || '').replace(/\[\s*SUSPENDIDO\s*\]/i, '').replace(/\s+/g, ' ').trim();
         html += '<tr>' +
@@ -2786,12 +2766,9 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
           '<td class="num" data-label="Carga">' + esc(drug) +
             (vol ? '<em style="display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.03em">en ' + vol + ' mL</em>' : '') +
             (drugRef ? '<em style="display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.02em">' + esc(drugRef[1].toLowerCase()) + '</em>' : '') + '</td>' +
-          '<td class="mono" data-label="Vehículo">' + (veh ? esc(veh) : (vol ? 'envase propio' : '—')) + '</td>' +
+          '<td class="mono" data-label="Diluyente"></td>' +
           '<td class="mono" data-label="Concentración">' + (conc ? esc(conc) : '—') + '</td>' +
-          '<td class="num" data-label="Velocidad">' + (rt
-            ? '<span class="nur-rate">' + String(rt.v).replace('.', ',') + ' mL/h' +
-              '<em>' + (rt.src === 'texto' ? 'según prescripción' : 'calculado: volumen ÷ horas') + '</em></span>'
-            : '<span class="nur-rate" style="color:var(--muted)">titulación<em>sin velocidad en el texto</em></span>') + '</td>' +
+          '<td class="num" data-label="Velocidad"></td>' +
           '<td data-label="Añadidos">' + (adds.length
             ? adds.map(a => '<span class="nur-add warn">' + esc(a) + '</span>').join('')
             : '<span class="mono" style="color:var(--faint)">—</span>') + '</td>' +
