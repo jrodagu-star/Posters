@@ -332,6 +332,183 @@
     font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);
     text-decoration:underline;text-underline-offset:3px;padding:0}
   .cf-clear:hover{color:var(--ink)}
+  /* ---------- hoja de enfermería ---------- */
+  .nur{background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);padding:16px 18px 18px}
+  .nur-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding-bottom:11px;border-bottom:2px solid var(--ink)}
+  .nur-h-l h2{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:500;color:var(--muted);margin:0 0 3px}
+  .nur-h-l b{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.015em;
+    text-transform:uppercase;display:block;line-height:1.15}
+  .nur-h-r{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}
+  .prn-tip{font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--green);border:1px dashed var(--green);padding:4px 7px;line-height:1;
+    margin-bottom:1px;white-space:nowrap;background:#F3F7F4}
+  .nur-f{display:flex;align-items:center;gap:6px;border:1px solid var(--rule);padding:3px 6px;background:var(--card)}
+  .nur-f label{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .nur-f input{border:0;background:transparent;font-family:var(--mono);font-size:11px;padding:2px 1px;color:var(--ink)}
+  .nur-f input:focus-visible{outline:none;background:var(--green-soft)}
+  .nur-f input[type="date"]{width:104px}
+  .nur-f input[type="time"]{width:62px}
+  .nur-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:9px 0 14px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .nur-meta b{color:var(--ink);font-weight:500}
+  .nur-sec{margin-top:16px}
+  .nur-sec-h{display:flex;align-items:baseline;gap:9px;margin:0 0 7px}
+  .nur-sec-h h3{font-family:var(--mono);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;
+    font-weight:500;color:var(--ink);margin:0}
+  .nur-sec-h span{font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.04em}
+  .nur-t{width:100%;border-collapse:collapse;font-size:11px;min-width:0;table-layout:auto}
+  .nur-t th{font-family:var(--mono);font-size:8px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--muted);text-align:left;font-weight:500;padding:5px 7px;border-bottom:1px solid var(--ink);
+    white-space:nowrap}
+  .nur-t td{padding:6px 7px;border-bottom:1px solid var(--rule-soft);vertical-align:top;line-height:1.35}
+  .nur-t tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+  .nur-t .nm{font-weight:600;letter-spacing:-.005em}
+  .nur-t .nm i{display:block;font-style:normal;font-weight:400;font-size:9px;color:var(--faint);
+    letter-spacing:.02em;margin-top:1px;text-transform:uppercase}
+  .nur-t .mono{font-family:var(--mono);font-size:10.5px;letter-spacing:-.01em}
+  .nur-t .num{font-family:var(--mono);font-size:11px;white-space:nowrap}
+  .nur-add{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.02em;
+    border:1px solid var(--rule);padding:1px 4px;margin:0 3px 2px 0;background:#F6F8F5;white-space:nowrap}
+  .nur-add.warn{border-color:#D9C3A3;background:#FBF4EA;color:var(--amber)}
+  .nur-rate{font-family:var(--mono);font-size:11px;font-weight:500}
+  .nur-rate em{display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.04em;margin-top:1px}
+  .nur-obs{font-size:10px;color:var(--ink-2);max-width:230px}
+  .nur-obs:empty::before{content:"—";color:var(--faint)}
+  .nur-scroll-hint{display:none;margin:0 0 6px;font-family:var(--mono);font-size:8.5px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .nur-empty{padding:18px 4px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.03em}
+  .nur-shift{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 9px;
+    padding:7px 11px;border-left:4px solid var(--green);background:#F0F5EE;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nur-shift.noche{border-left-color:#8FA096;background:var(--ink)}
+  .nur-shift-tag{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;
+    font-weight:500;color:var(--green)}
+  .nur-shift b{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.03em;color:var(--ink)}
+  .nur-shift-n{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+  .nur-shift-note{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--faint);
+    letter-spacing:.07em;text-transform:uppercase}
+  .nur-shift.noche .nur-shift-tag{color:#93C6B4}
+  .nur-shift.noche b{color:#fff}
+  .nur-shift.noche .nur-shift-n{color:#BFCBC4}
+  .nur-shift.noche .nur-shift-note{color:#8E9C95}
+  .nur-grid th.tot,.nur-grid td.tot{width:46px;text-align:center;border-left:1px solid var(--rule);
+    font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .nur-grid td.tot{font-size:10.5px;color:var(--ink);font-weight:500;letter-spacing:0}
+  .nur-grid tr.sum td.tot{color:var(--ink);font-weight:500}
+  .sg{display:grid;grid-template-columns:126px repeat(12,minmax(0,1fr)) 156px 56px;
+    border-top:1px solid var(--ink);font-size:9.5px;background:var(--card)}
+  .sgwrap+.sgwrap{margin-top:12px}
+  .sgwrap{break-inside:avoid;page-break-inside:avoid}
+  .sg-h{font-family:var(--mono);font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);padding:4px 1px;text-align:center;border-bottom:1px solid var(--ink);
+    overflow:hidden;white-space:nowrap}
+  .sg-h.nm{text-align:left;padding-left:7px;letter-spacing:.09em;background:#F1F4EF}
+  .sg-h.tot{border-left:1px solid var(--rule)}
+  .sg-cond{padding:4px 7px;border-bottom:1px solid var(--rule-soft);border-left:1px solid var(--rule);
+    display:flex;align-items:center;font-size:8px;line-height:1.25;color:var(--amber);
+    overflow:hidden}
+  .sg-cond.empty{color:var(--faint)}
+  .sg-cond span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sg-start{padding:4px 5px;border-bottom:1px solid var(--rule-soft);border-left:1px solid var(--rule-soft);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:8.5px;
+    color:var(--ink-2);white-space:nowrap}
+  .sg-name{padding:5px 7px;border-bottom:1px solid var(--rule-soft);border-right:1px solid var(--rule);
+    display:flex;flex-direction:column;justify-content:center;min-width:0;background:#F1F4EF;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sg-name b{font-size:10px;font-weight:600;line-height:1.2;letter-spacing:-.005em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sg-name i{font-style:normal;font-family:var(--mono);font-size:8px;color:var(--faint);letter-spacing:.02em}
+  .sg-c{border-bottom:1px solid var(--rule-soft);border-right:1px solid #EDF0EA;
+    min-height:25px;display:flex;align-items:center;justify-content:center;padding:1px}
+  .sg-c .bx{width:9px;height:9px;border:1px solid #B9C2B6;display:block}
+  .sg-c.on .bx{border-color:var(--green)}
+  .trn{border-left:2px solid var(--ink)!important}
+  .pcond{display:none}
+  .sg-sum .t .tsum{display:block;font-family:var(--mono);font-size:6.5px;letter-spacing:.03em;
+    color:var(--ink);margin-top:2px}
+  .sg-d{font-family:var(--mono);font-size:7px;line-height:1.08;letter-spacing:-.02em;
+    color:var(--green);text-align:center;overflow-wrap:anywhere;padding:1px 2px;
+    border:1px solid transparent;border-radius:1px}
+  .sg-tot{border-bottom:1px solid var(--rule-soft);border-left:1px solid var(--rule);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:10px;font-weight:500}
+  .sg-via{grid-column:1 / -1;background:#E2E8DE;border-bottom:1px solid var(--rule);
+    padding:3px 8px;display:flex;align-items:center;gap:0;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sg-sum{border-top:1px solid var(--rule)}
+  .sg-sum .t{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);padding:4px 7px;border-right:1px solid var(--rule)}
+  .sg-sum .c{font-family:var(--mono);font-size:9px;color:var(--muted);display:flex;
+    align-items:center;justify-content:center;padding:4px 0;border-right:1px solid #EDF0EA}
+  .sg-sum .n{font-family:var(--mono);font-size:10px;color:var(--ink);font-weight:500;
+    display:flex;align-items:center;justify-content:center;border-left:1px solid var(--rule)}
+  .opt-badge{display:inline-block;font-family:var(--mono);font-size:7px;letter-spacing:.11em;
+    text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);padding:0 3px;
+    line-height:11px;margin-top:2px;background:#FBF4EA;-webkit-print-color-adjust:exact;
+    print-color-adjust:exact;align-self:flex-start}
+  .opt-why{font-size:7.5px;color:var(--amber);font-style:normal;line-height:1.28;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    text-transform:none;letter-spacing:0;white-space:normal}
+  .sg-name.has-opt{justify-content:flex-start;padding-top:4px;padding-bottom:4px}
+  .sg-name .opt-badge{margin-top:3px}
+  .sg-c.dim .sg-d{border-style:dashed;border-color:#C9B79C;color:var(--amber)}
+  .opt-legend{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-left:2px}
+  .opt-legend i{width:9px;height:9px;border:1px dashed var(--amber);display:inline-block}
+  .nur-t .opt-badge{margin-left:5px;vertical-align:1px}
+  .sg-zone{display:flex;align-items:center;gap:7px;
+    padding:4px 8px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule-soft);
+    font-family:var(--mono);font-size:7.5px;letter-spacing:.13em;text-transform:uppercase;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sg-zone b{font-weight:600;letter-spacing:.13em}
+  .sg-zone.n{background:#E7EEE4;color:var(--green);border-right:2px solid var(--ink)}
+  .sg-zone.noche{background:var(--ink);color:#fff;border-right:0;border-left:2px solid var(--ink)}
+  .sg-zone em{font-style:normal;font-weight:400;color:var(--muted);letter-spacing:.08em}
+  .sg-zone.noche em{color:#A9B8B0}
+  .sg-sum .c,.sg-sum .t,.sg-sum .n{background:transparent}
+  .nur-turnos{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:16px;margin-top:14px}
+  .nur-turnos .nur-sec{margin-top:0;min-width:0}
+
+  .nur-turnos .nur-grid{font-size:9.5px}
+  .nur-turnos .nur-grid th.hh{font-size:7.5px;padding:4px 1px}
+  .nur-turnos .nur-grid td{height:23px}
+  .nur-turnos .nur-grid td.h .bx{width:9px;height:9px}
+  .nur-turnos .nur-grid td.nm b{font-size:10px}
+  .nur-grid tr.via td{background:#EFF3EC;border-bottom:1px solid var(--rule);height:24px;
+    padding:3px 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .via-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:600;color:var(--ink)}
+  .via-n{margin-left:7px;font-family:var(--mono);font-size:8.5px;color:var(--muted);letter-spacing:.05em}
+  .via-dot{display:inline-block;width:6px;height:6px;margin-right:6px;background:var(--green);vertical-align:1px}
+  /* rejilla horaria */
+  .nur-gridwrap{overflow-x:auto}
+  .nur-grid{width:100%;border-collapse:collapse;font-size:10px;table-layout:fixed}
+  .nur-grid th{font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--muted);
+    font-weight:500;padding:4px 2px;border-bottom:1px solid var(--ink);text-align:center}
+  .nur-grid th.hh{width:26px;min-width:26px}
+  .nur-grid th.nm{text-align:left;padding-left:7px;width:210px}
+  .nur-grid td{border-bottom:1px solid var(--rule-soft);border-right:1px solid #EDF0EA;padding:0;height:26px}
+  .nur-grid td.nm{padding:5px 7px;border-right:1px solid var(--rule);vertical-align:middle}
+  .nur-grid td.nm b{font-weight:600;font-size:10.5px;display:block;line-height:1.25}
+  .nur-grid td.nm i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:var(--faint);
+    letter-spacing:.02em;display:block}
+  .nur-grid td.h{position:relative;text-align:center;vertical-align:middle}
+  .nur-grid td.h .bx{display:block;width:10px;height:10px;border:1px solid #B9C2B6;margin:0 auto 1px}
+  .nur-grid td.h .ds{font-family:var(--mono);font-size:7.5px;color:var(--ink-2);letter-spacing:-.02em;line-height:1}
+  .nur-grid td.h.on{background:#F3F7F1}
+  .nur-grid td.h.on .bx{border-color:var(--green)}
+  .nur-grid tr.sum td{border-bottom:0;border-right:0;height:auto;padding:5px 2px;text-align:center;
+    font-family:var(--mono);font-size:9px;color:var(--muted)}
+  .nur-grid tr.sum td.nm{text-align:left;padding-left:7px;text-transform:uppercase;letter-spacing:.1em;font-size:8px}
+  .nur-note{margin-top:12px;padding-top:8px;border-top:1px dashed var(--rule);
+    font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.03em;line-height:1.6}
+  .nur-sign{display:flex;gap:26px;margin-top:14px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .nur-sign span{flex:1 1 0;border-top:1px solid var(--rule);padding-top:5px}
+
   /* ---------- vistas (carpetas) ---------- */
   .views{margin-top:12px}
   .tabs{display:flex;align-items:flex-end;gap:2px;padding:0 0 0 3px;position:relative;top:1px}
@@ -551,14 +728,44 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
+  @media (max-width:720px){
+    .nur{padding:12px 11px 14px}
+    .nur-h-l b{font-size:18px}
+    .nur-h-r{width:100%}
+    .nur-f{flex:1 1 auto}
+    .nur-f input[type="date"]{width:96px}
+    .nur-meta{gap:9px 14px}
+    .nur-t{font-size:10px}
+    .nur-t th,.nur-t td{padding:5px 6px}
+    .nur-t .nm i{font-size:8px}
+    .nur-obs{max-width:160px}
+    .nur-t td.num{white-space:normal}
+      .nur-grid th.nm{width:150px}
+    .nur-scroll-hint{display:block}
+    .nur-sign{flex-wrap:wrap;gap:12px}
+    .nur-sign span{flex:1 1 44%}
+  }
+
   @media (max-width:430px){
     .tab em{display:none}
   }
 
+  @media (max-width:720px){
+    .nur-sec-h{flex-wrap:wrap;gap:4px 9px}
+    .opt-legend{flex:1 1 100%;margin:2px 0 0}
+    .nur-turnos{grid-template-columns:1fr}
+    .sg{min-width:780px;font-size:9px;grid-template-columns:112px repeat(12,minmax(0,1fr)) 132px 48px}
+    .sg-name,.sg-h.nm{position:sticky;left:0;background:#F1F4EF;z-index:3;
+      box-shadow:1px 0 0 var(--rule)}
+    .sg-sum{grid-template-columns:112px repeat(12,minmax(0,1fr)) 180px!important}
+    .sg-sum .t{position:sticky;left:0;background:#F1F4EF;z-index:3}
+  }
+
   @media print{
+    @page{size:A4 portrait;margin:7mm 6mm}
     body{background:#fff}
     .mast{position:static;border-bottom:1px solid #000}
-    .mast-tools,.toolbar,.drawer,.backdrop,.toast,footer .r,.tablefoot .lit{display:none!important}
+    .mast-tools,.toolbar,.drawer,.backdrop,.toast,footer{display:none!important}
     .patient{margin:0 0 0 auto;gap:10px}
     .pt-name input{border:0;width:auto;font-size:15px;text-transform:none}
     .pt-counts{border-color:#999}
@@ -568,6 +775,134 @@
     .hero,.tablewrap,.paste-card{box-shadow:none;border-color:#999}
     .tabs{display:none!important}
     #tlPanel[hidden],#tblPanel[hidden]{display:block!important}
+    body[data-view="nur"] #tlPanel,body[data-view="nur"] #tblPanel,
+    body[data-view="nur"] .toolbar,body[data-view="nur"] .hero{display:none!important}
+    body[data-view="nur"] #nurPanel[hidden]{display:block!important}
+    body:not([data-view="nur"]) #nurPanel{display:none!important}
+    .nur{box-shadow:none;border:0;padding:0}
+    .nur-h{border-bottom-color:#000}
+    .nur-h-r .btn,.nur-f{display:none!important}
+    .nur-grid td.h .bx{border-color:#666}
+    .nur-t,.nur-grid{font-size:8px}
+
+    /* ---- escala de impresion legible (grande) ---- */
+    .nur-rate em{color:#3D4741!important}
+    .nur-inf td em{color:#3D4741!important}
+    .nur-inf .mono{color:var(--ink)}
+    .sg-start{color:var(--ink)}
+    .nur-rate,.nur-rate em{font-size:inherit}
+    .nur-rate{hyphens:none;-webkit-hyphens:none;word-break:normal}
+    .nur-rate em{display:block;line-height:1.2}
+    .nur-inf td,.nur-inf th{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;
+      overflow-wrap:break-word}
+
+    /* perfusiones continuas */
+    .nur-t{font-size:8.4pt}
+    .nur-inf{table-layout:fixed;width:100%!important;min-width:0!important}
+    .nur-inf th{font-size:7.4pt;padding:4px 3px;letter-spacing:.03em}
+    .nur-inf td{font-size:8.2pt;line-height:1.36;padding:4px 4px;word-break:normal;overflow-wrap:break-word;white-space:normal}
+    .nur-inf td.nm b{font-size:9.2pt}
+    .nur-inf td.nm i{font-size:6.8pt;line-height:1.28;color:#5A655E}
+    .nur-inf td:nth-child(8){white-space:nowrap;font-size:7.4pt;padding-left:2px;padding-right:2px}
+    .nur-inf .mono{font-size:8pt}
+    .nur-inf tr{page-break-inside:avoid;break-inside:avoid}
+    .nur-inf .opt-badge{font-size:6.4pt;line-height:12px}
+
+    /* rejilla horaria */
+    .sg{font-size:9pt;min-width:0!important;grid-template-columns:46mm repeat(12,minmax(0,1fr)) 30mm 13mm}
+    .sg-h{font-size:7.6pt;padding:3px 0}
+    .sg-h.nm{font-size:7pt;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+    .sg-zone{padding:4px 7px;font-size:8pt}
+    .sg-name{padding:3px 5px}
+    .sg-name b{font-size:9pt;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.18;
+      hyphens:auto;-webkit-hyphens:auto}
+    .sg-name i{font-size:7.2pt;line-height:1.25}
+    .sg-c{min-height:28px}
+    .sg-c .bx{width:10px;height:10px}
+    .sg-d{font-size:8pt;padding:0 1px;line-height:1.12;letter-spacing:-.01em}
+    .sg-cond{font-size:7pt;padding:3px 4px;line-height:1.2}
+    .sg-start{font-size:7.4pt;padding:3px 1px}
+    .sg-via{padding:3px 7px;font-size:7.8pt}
+    .sg-sum{grid-template-columns:46mm repeat(12,minmax(0,1fr)) 43mm!important}
+    .sg-sum .t{font-size:7.8pt;padding:3px 5px}
+    .sg-sum .c{font-size:7.8pt;padding:3px 0}
+    .sg-sum .t .tsum{display:block;font-size:6.8pt;letter-spacing:.02em;color:var(--ink);margin-top:1px}
+    .opt-badge{font-size:6.2pt;line-height:12px;padding:0 2px}
+    .opt-legend{flex:0 0 auto;margin:0;font-size:7.4pt}
+
+    /* cabeceras y pie */
+    .nur-sec-h h3{font-size:11pt;letter-spacing:0}
+    .nur-sec-h span{font-size:8pt}
+    .nur-h h2{font-size:15pt}
+    .nur-h .nur-date,.nur-h-r label{font-size:8pt}
+    .nur-note{font-size:6.8pt;line-height:1.34;margin-top:6px;padding:5px 0 0}
+    .nur-sign{margin-top:9px;padding-top:6px;font-size:7.4pt;gap:12px}
+    .nur-sign span{padding-top:18px}
+    .nur-shift{padding:5px 9px;margin-bottom:6px}
+    .nur-shift-tag{font-size:8.4pt}
+    .nur-shift b{font-size:11pt}
+
+    /* ---- horizontal: todavia mayor ---- */
+    body.orient-land .sg{grid-template-columns:60mm repeat(12,minmax(0,1fr)) 46mm 18mm;font-size:10.5pt}
+    body.orient-land .sg-name b{font-size:10.5pt}
+    body.orient-land .sg-name i{font-size:8.4pt}
+    body.orient-land .sg-d{font-size:9.4pt}
+    body.orient-land .sg-cond{font-size:8.4pt}
+    body.orient-land .sg-start{font-size:8.6pt}
+    body.orient-land .sg-h{font-size:8pt}
+    body.orient-land .sg-c{min-height:32px}
+    body.orient-land .sg-via{font-size:8.6pt}
+    body.orient-land .sg-sum{grid-template-columns:60mm repeat(12,minmax(0,1fr)) 64mm!important}
+    body.orient-land .sg-sum .t{font-size:8.6pt}
+    body.orient-land .sg-sum .c{font-size:8.6pt}
+    body.orient-land .nur-inf td{font-size:9.4pt}
+    body.orient-land .nur-inf td.nm b{font-size:10.6pt}
+    body.orient-land .nur-inf td.nm i{font-size:8pt}
+    body.orient-land .nur-inf th{font-size:8.6pt}
+    body.orient-land .nur-t{font-size:9.6pt}
+    body.orient-land .nur-note{font-size:7.6pt}
+    body.orient-land .nur-sign{font-size:8pt}
+    body.orient-land .nur-sec-h h3{font-size:12pt}
+    body.orient-land .nur-sec-h span{font-size:8.8pt}
+    .nur-turnos{grid-template-columns:1fr!important;gap:4px}
+    .sg-name,.sg-h.nm{background:#F1F4EF!important}
+    .pcond{display:none!important}
+    .sgwrap+.sgwrap{margin-top:14px}
+    .sgwrap{page-break-inside:avoid;break-inside:avoid}
+    .nur-sec-h{page-break-after:avoid;break-after:avoid}
+    body.orient-land .nur-turnos{grid-template-columns:1fr!important}
+    .nur-f2{display:none!important}
+    .opt-why{display:none}
+    .nur-scroll-hint{display:none!important}
+    .nur-grid th.nm{width:150px}
+    .nur-grid th.hh{width:auto}
+    .nur-grid td{height:22px}
+    .nur-grid td.nm b{font-size:8.5px}
+    .nur-grid td.h .bx{width:8px;height:8px}
+    .nur-inf{table-layout:fixed;width:100%!important;min-width:0!important;table-layout:fixed!important}
+    .nur-gridwrap{overflow:visible!important;overflow-x:visible!important}
+    .nur-inf td,.nur-inf th{overflow-wrap:anywhere;white-space:normal!important}
+    .nur-sec-h{flex-wrap:nowrap;overflow:hidden}
+    .nur-inf th:nth-child(1){width:16%}
+    .nur-inf th:nth-child(2){width:14%}
+    .nur-inf th:nth-child(3){width:11%}
+    .nur-inf th:nth-child(4){width:11%}
+    .nur-inf th:nth-child(5){width:11%}
+    .nur-inf th:nth-child(6){width:13%}
+    .nur-inf th:nth-child(1){width:15%}
+    .nur-inf th:nth-child(2){width:13%}
+    .nur-inf th:nth-child(3){width:12%}
+    .nur-inf th:nth-child(4){width:12%}
+    .nur-inf th:nth-child(5){width:12%}
+    .nur-inf th:nth-child(6){width:9%}
+    .nur-inf th:nth-child(7){width:17%}
+    .nur-inf th:nth-child(8){width:10%}
+    .nur-inf .mono{font-size:6.6px}
+    .nur-obs{max-width:none}
+    .nur-sec{margin-top:4px;page-break-inside:auto}
+    .nur-sec-h{margin-bottom:2px;gap:0 8px}
+    .nur-h{padding:3px 0 4px}
+    .nur-h h2,.nur-h-t h2{font-size:13px}
     #tlPanel{margin-top:12px}
     .tl-h2{display:block!important}
     .views>.tablewrap{margin-top:14px}
@@ -713,6 +1048,9 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       <button class="tab" id="tabTbl" role="tab" aria-selected="false" aria-controls="tblPanel" tabindex="-1">
         <span>Listado</span><em id="tabTblN"></em>
       </button>
+      <button class="tab" id="tabNur" role="tab" aria-selected="false" aria-controls="nurPanel" tabindex="-1">
+        <span>Enfermería</span><em id="tabNurN"></em>
+      </button>
     </div>
 
     <section class="tl" id="tlPanel" role="tabpanel" aria-labelledby="tabTl" aria-label="Línea de tiempo de los tratamientos">
@@ -736,6 +1074,41 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       </div>
       <div class="tl-body" id="tlBody"></div>
       <div class="tl-foot" id="tlFoot"></div>
+    </section>
+
+    <section class="nur" id="nurPanel" role="tabpanel" aria-labelledby="tabNur" hidden>
+      <div class="nur-h">
+        <div class="nur-h-l">
+          <h2>Hoja de enfermería · tratamientos en curso</h2>
+          <b id="nurWho">—</b>
+        </div>
+        <div class="nur-h-r">
+          <div class="nur-f">
+            <label>Fecha <input type="date" id="nurDate" aria-label="Fecha de la hoja"></label>
+            <label>Hora <input type="time" id="nurTime" aria-label="Hora de la hoja"></label>
+          </div>
+          <div class="nur-f nur-f2">
+            <label>Turnos
+              <select id="nurShifts" aria-label="Turnos a incluir">
+                <option value="both">Ambos · uno bajo otro</option>
+                <option value="dia">Solo día 08–20</option>
+                <option value="noche">Solo noche 20–08</option>
+              </select>
+            </label>
+            <label>Papel
+              <select id="nurOrient" aria-label="Orientación del papel">
+                <option value="port">Vertical A4</option>
+                <option value="land">Horizontal A4</option>
+              </select>
+            </label>
+            <span class="prn-tip" title="En el diálogo del navegador elige escala 80 % y desactiva «Ajustar a la página»">Escala 80 % al imprimir</span>
+          </div>
+          <button class="btn ghost sm" id="nurNow" title="Poner la fecha y la hora actuales">Ahora</button>
+          <button class="btn sm" id="nurPrint">Imprimir</button>
+        </div>
+      </div>
+      <div class="nur-meta" id="nurMeta"></div>
+      <div id="nurBody"></div>
     </section>
 
     <div class="tablewrap" id="tblPanel" role="tabpanel" aria-labelledby="tabTbl" hidden>
@@ -953,7 +1326,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     return (s || '').split(/\s+/).map((w, i) => {
       const lw = w.toLowerCase();
       const cw = ACCENT[lw] || lw;
-      if(i > 0 && MINOR[lw]) return cw;
+      if(i > 0 && (MINOR[lw] || ACCENT[lw])) return cw;
       return cw.charAt(0).toUpperCase() + cw.slice(1);
     }).join(' ');
   }
@@ -1769,10 +2142,17 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     const list = visible();
     const keys = new Set();
     list.forEach(r => keys.add(activoDe(r.med).key));
-    const t1 = $('#tabTlN'), t2 = $('#tabTblN');
+    const t1 = $('#tabTlN'), t2 = $('#tabTblN'), t3 = $('#tabNurN');
+    if(t3) t3.textContent = state.rows.filter(r => r.estado === 'activo' && matches(r)).length + ' activos';
     if(t1) t1.textContent = keys.size + ' · ' + list.length;
     if(t2) t2.textContent = list.length + ' de ' + state.rows.length;
   }
+
+  const _renderTable = renderTable;
+  renderTable = function(){
+    _renderTable.apply(this, arguments);
+    if(state.view === 'nur') renderNurse();
+  };
 
   function renderAll(){
     renderCounters();
@@ -1781,6 +2161,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     renderFilters();
     renderTimeline();
     renderTable();
+    if(state.view === 'nur') renderNurse();
   }
 
   /* ---------------- drawer ---------------- */
@@ -2207,26 +2588,402 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     [...$('#tlColor').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.c === TL.color));
     renderTimeline();
   });
+
+  // ---------------- hoja de enfermería ----------------
+  function numF(v){
+    const t = (v == null ? '' : String(v)).replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+    const m = t.match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+  function volDe(v){
+    const m = (v || '').match(/([\d\.\,]+)\s*ml\b/i);
+    return m ? numF(m[1]) : null;
+  }
+  const ION = /POTASIO|FOSFATO|MAGNESIO|CALCIO|DIHIDROGENOFOSFATO|BICARBONATO/i;
+
+  // pauta "si precisa" / a demanda
+  function optDe(r){
+    const c = condDe(r);
+    const motivo = (r.obs || '').replace(/\[\s*SUSPENDIDO\s*\]/i, '').replace(/\s+/g, ' ').trim();
+    return { opt: c.opt, motivo, cond: c.cond };
+  }
+
+  // dosis impresa en la casilla de cada hora (si la prescripción desglosa dosis por toma, se usa la de esa toma)
+  function doseAt(r, h, fallback){
+    const lines = doseLines(r);
+    if(lines.length > 1){
+      const idx = r.horaInfo && r.horaInfo.horas ? r.horaInfo.horas.indexOf(h) : -1;
+      const pick = lines[Math.max(0, Math.min(idx, lines.length - 1))];
+      if(pick) return shortDose(pick) || pick.slice(0, 12);
+    }
+    return fallback || shortDose(lines[0] || '');
+  }
+
+  // texto literal de la columna Observaciones de la prescripción
+  function obsLit(r){
+    return (r.obs || '').replace(/\r/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // condición de una pauta optativa: "si precisa", "si TA", "a criterio"...
+  function condDe(r){
+    const pauta = (r.pauta || '').trim();
+    let obs = (r.obs || '').replace(/\[\s*SUSPENDIDO\s*\]/gi, ' ').replace(/\s+/g, ' ').trim();
+    let cond = '';
+
+    if(/^si\s+precisa/i.test(pauta)) cond = 'Si precisa';
+
+    if(!cond){
+      const m = obs.match(/\bsi\s+(?:precisa|ta\b|t\.?a\.?\b|tensi[oó]n|dolor|fiebre|n[áa]useas|v[óo]mitos|tiritona|ansiedad|disnea|insomnio|procede|es\s+necesario|hipotensi[oó]n|hipertensi[oó]n|bradicardia|taquicardia|desaturaci[oó]n|agitaci[oó]n)[^.·]{0,80}/i);
+      if(m) cond = m[0].trim();
+    }
+    if(!cond){
+      const m = obs.match(/\b(a\s+criterio(?:\s+de\s+[^.,;·]{0,40})?|seg[úu]n\s+criterio(?:\s+de\s+[^.,;·]{0,40})?|a\s+demanda|prn|sos)\b/i);
+      if(m) cond = m[0].trim();
+    }
+    if(!cond){
+      const m = obs.match(/\b(?:por|para)\s+([^.·;]{3,60})/i);
+      if(m && /dolor|tiritona|fiebre|n[áa]usea|v[óo]mito|ansiedad|disnea|insomnio|descanso|agitaci/i.test(m[1]))
+        cond = m[1].trim();
+    }
+
+    cond = cond.replace(/^si\s+/i, 'Si ')
+               .replace(/^a\s+criterio/i, 'A criterio')
+               .replace(/^seg[úu]n\s+criterio/i, 'Según criterio')
+               .replace(/^a\s+demanda/i, 'A demanda')
+               .replace(/^prn$/i, 'PRN').replace(/^sos$/i, 'SOS')
+               .trim();
+    if(cond){
+      cond = cond.charAt(0).toUpperCase() + cond.slice(1);
+      if(cond.length > 58) cond = cond.slice(0, 55).trim() + '…';
+    }
+    const opt = !!cond || /si\s+precisa/i.test(pauta);
+    return { opt, cond: cond || (opt ? 'Si precisa' : '') };
+  }
+
+  function doseLines(r){
+    return (r.dosis || '').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  }
+  function shortDose(txt){
+    const m = (txt || '').match(/^([\d\.,]+\s*(?:mg|g|mcg|µg|UI|mEq|mmol|mL|ml|unidad(?:es)?|%)?)/i);
+    return m ? m[1].replace(/\s+/g, ' ').trim() : '';
+  }
+  function vehDe(r){
+    const d = (r.diluyente || '').trim();
+    if(d && /ml/i.test(d) && !/^ml$/i.test(d)) return d;
+    const nm = r.med.replace(/\n/g, ' ');
+    const m = nm.match(/(SUERO\s+(?:CLORURO\s+SODICO|GLUCOSADO)[^,;]*?\d[\d\.]*\s*ml[^,;]*|ISOPLASMAL[^,;]*|GELASPAN[^,;]*|NOVASOURCE[^,;]*)/i);
+    return m ? m[1].replace(/\s+/g, ' ').trim() : '';
+  }
+  function rateDe(r){
+    const txt = (r.obs || '') + ' ' + (r.pauta || '');
+    let m = txt.match(/(?:velocidad\s*(?:m[áa]xima)?|hasta|m[áa]ximo)\s*:?\s*(\d+(?:[.,]\d+)?)\s*(?:cc|ml)\s*\/\s*h/i);
+    if(m) return { v: numF(m[1]), src: 'texto' };
+    m = txt.match(/(\d+(?:[.,]\d+)?)\s*(?:cc|ml)\s*\/\s*h/i);
+    if(m && !/diuresis/i.test(txt)) return { v: numF(m[1]), src: 'texto' };
+    m = txt.match(/(?:pasar|pase|administrar)\s+(?:en|durante)\s+(\d+)\s*horas?/i);
+    if(m){
+      const vol = volDe(r.diluyente) || volDe(r.med);
+      if(vol) return { v: Math.round(vol / parseInt(m[1], 10) * 10) / 10, src: 'calc' };
+    }
+    return null;
+  }
+  function concDe(drugTxt, vol){
+    if(!vol) return '';
+    const m = (drugTxt || '').match(/([\d\.,]+)\s*(mg|g|mcg|µg|ug|UI|mEq)\b/i);
+    if(!m) return '';
+    const q = numF(m[1]);
+    if(!q) return '';
+    let v = q, u = m[2];
+    if(u === 'g'){ v = q * 1000; u = 'mg'; }
+    if(u === 'mcg' || u === 'ug'){ v = q; u = 'µg'; }
+    const per = v / vol;
+    return (per >= 10 ? per.toFixed(0) : per >= 1 ? per.toFixed(1) : per.toFixed(2)) + ' ' + u + '/mL';
+  }
+  function addsDe(r){
+    const base = activoDe(r.med).label;
+    const lines = doseLines(r);
+    const out = [];
+    lines.slice(1).forEach(l => {
+      if(!ION.test(l)) return;
+      const amt = shortDose(l);
+      const nmRaw = l.replace(/\s*Referido a:\s*/i, ' · ').replace(/\s*\(ION\)/i, '').trim();
+      const nt = /POTASIO/i.test(l) ? 'Cloruro potásico'
+        : /FOSFATO/i.test(l) ? 'Fosfato monopotásico'
+        : /MAGNESIO/i.test(l) ? 'Sulfato magnésico'
+        : /CALCIO/i.test(l) ? 'Calcio'
+        : 'Añadido';
+      out.push((amt ? amt + ' · ' : '') + nt);
+    });
+    const nm = r.med.replace(/\n/g, ' ');
+    const re = /(CLORURO POTASICO|FOSFATO MONOPOTASICO|SULFATO MAGNESICO|CLORURO CALCICO|BICARBONATO SODICO)/gi;
+    let mm;
+    while((mm = re.exec(nm))){
+      const lab = camella(mm[1]);
+      if(lab.toLowerCase() === base.toLowerCase()) continue;
+      if(out.join(' ').toLowerCase().indexOf(lab.split(' ')[0].toLowerCase()) > -1) continue;
+      out.push(lab);
+    }
+    return out;
+  }
+  function camella(u){
+    const map = { 'CLORURO POTASICO': 'Cloruro potásico', 'FOSFATO MONOPOTASICO': 'Fosfato monopotásico',
+      'SULFATO MAGNESICO': 'Sulfato magnésico', 'CLORURO CALCICO': 'Cloruro cálcico',
+      'BICARBONATO SODICO': 'Bicarbonato sódico' };
+    return map[u.toUpperCase()] || u;
+  }
+
+  function nurNow(){
+    const d = new Date();
+    $('#nurDate').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    $('#nurTime').value = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function renderNurse(){
+    const act = visible().filter(r => r.estado === 'activo');
+    const inf = act.filter(r => r.horaInfo.tipo === 'continuo');
+    const sch = act.filter(r => r.horaInfo.tipo === 'pautado').sort((a, b) =>
+      (a.horaInfo.horas[0] || 0) - (b.horaInfo.horas[0] || 0) || a.med.localeCompare(b.med));
+    const noH = act.filter(r => r.horaInfo.tipo === 'sin');
+
+    $('#nurWho').textContent = (state.patient || '').trim() || 'Paciente sin identificar';
+    const doses = sch.reduce((a, r) => a + r.horaInfo.horas.length, 0);
+    $('#nurMeta').innerHTML =
+      '<span>Fecha de referencia <b>' + fmtDate(state.ref) + '</b></span>' +
+      '<span><b>' + inf.length + '</b> perfusiones continuas</span>' +
+      '<span><b>' + sch.length + '</b> pautas horarias · <b>' + doses + '</b> dosis/día</span>' +
+      '<span><b>' + act.filter(r => optDe(r).opt).length + '</b> a demanda (si precisa)</span>' +
+      (noH.length ? '<span><b>' + noH.length + '</b> sin horario</span>' : '') +
+      '<span>' + act.length + ' activos en total</span>';
+
+    let html = '';
+
+    // ---- 1. perfusiones continuas ----
+    html += '<div class="nur-sec"><div class="nur-sec-h"><h3>1 · Perfusiones continuas</h3>' +
+      '<span>todas por vía intravenosa · comprobar bomba, vía, carga y velocidad antes de cada turno</span></div>';
+    if(!inf.length){
+      html += '<div class="nur-empty">Sin perfusiones continuas activas en este momento.</div>';
+    } else {
+      html += '<div class="nur-scroll-hint">desliza la tabla para ver todas las columnas →</div>' +
+        '<div class="nur-gridwrap"><table class="nur-t nur-inf"><thead><tr>' +
+        '<th>Fármaco</th><th>Carga en bomba</th><th>Vehículo</th><th>Concentración</th>' +
+        '<th>Velocidad</th><th>Añadidos</th><th>Pauta / observaciones</th><th>Inicio</th>' +
+        '</tr></thead><tbody>';
+      inf.forEach(r => {
+        const base = activoDe(r.med).label;
+        const dl = doseLines(r);
+        const drug = (dl[0] || '—').replace(/\s*Referido a:.*$/i, '');
+        const drugRef = (dl[0] || '').match(/Referido a:\s*([^\n]+)/i);
+        const veh = vehDe(r);
+        const vol = volDe(veh) || volDe(r.med);
+        const conc = concDe(drug, vol);
+        const rt = rateDe(r);
+        const adds = addsDe(r);
+        const obs = (r.obs || '').replace(/\[\s*SUSPENDIDO\s*\]/i, '').replace(/\s+/g, ' ').trim();
+        html += '<tr>' +
+          '<td class="nm">' + esc(base) +
+            (optDe(r).opt ? ' <span class="opt-badge" title="Pauta optativa: solo si precisa">si precisa</span>' : '') +
+            '<i>' + esc(r.med.split('\n')[0]) + '</i></td>' +
+          '<td class="num" data-label="Carga">' + esc(drug) +
+            (vol ? '<em style="display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.03em">en ' + vol + ' mL</em>' : '') +
+            (drugRef ? '<em style="display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.02em">' + esc(drugRef[1].toLowerCase()) + '</em>' : '') + '</td>' +
+          '<td class="mono" data-label="Vehículo">' + (veh ? esc(veh) : (vol ? 'envase propio' : '—')) + '</td>' +
+          '<td class="mono" data-label="Concentración">' + (conc ? esc(conc) : '—') + '</td>' +
+          '<td class="num" data-label="Velocidad">' + (rt
+            ? '<span class="nur-rate">' + String(rt.v).replace('.', ',') + ' mL/h' +
+              '<em>' + (rt.src === 'texto' ? 'según prescripción' : 'calculado: volumen ÷ horas') + '</em></span>'
+            : '<span class="nur-rate" style="color:var(--muted)">titulación<em>sin velocidad en el texto</em></span>') + '</td>' +
+          '<td data-label="Añadidos">' + (adds.length
+            ? adds.map(a => '<span class="nur-add warn">' + esc(a) + '</span>').join('')
+            : '<span class="mono" style="color:var(--faint)">—</span>') + '</td>' +
+          '<td class="nur-obs" data-label="Observaciones">' + esc(obs) + '</td>' +
+          '<td class="num" data-label="Inicio">' + (r.inicio ? fmtDate(r.inicio) : '—') + '</td>' +
+        '</tr>';
+      });
+      html += '</tbody></table></div>';
+    }
+    html += '</div>';
+
+    // ---- 2 y 3. rejillas por turnos de 12 h ----
+    const SHIFTS = [
+      { id: 'dia', n: '2', label: 'Turno de día', range: '08:00 – 20:00',
+        hours: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] },
+      { id: 'noche', n: '3', label: 'Turno de noche', range: '20:00 – 08:00',
+        hours: [20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7] }
+    ];
+    const VIA_ORDER = ['INTRAVENOSA', 'INTRAMUSCULAR', 'SUBCUTÁNEA', 'ORAL',
+      'SONDA NASOGASTRICA', 'INHALATORIA', 'TÓPICA', 'TRANSDÉRMICA'];
+    const viaRank = v => { const i = VIA_ORDER.indexOf(v); return i < 0 ? 98 : i; };
+
+    // ---- 2. rejillas por turno: ambos (dos bloques) o un solo turno ----
+    const selShift = state.printShifts || 'both';
+    const blocks = selShift === 'both' ? SHIFTS : SHIFTS.filter(x => x.id === selShift);
+    const split = selShift === 'both';
+    const dDoses = sch.reduce((a, r) => a + r.horaInfo.horas.filter(h => SHIFTS[0].hours.indexOf(h) > -1).length, 0);
+    const nDoses = sch.reduce((a, r) => a + r.horaInfo.horas.filter(h => SHIFTS[1].hours.indexOf(h) > -1).length, 0);
+
+    html += '<div class="nur-sec"><div class="nur-sec-h">' +
+      '<h3>2 · Pautas horarias · ' + (split ? 'día y noche' : blocks[0].label.toLowerCase()) + '</h3>' +
+      '<span>' + (split
+        ? 'turno de día 08:00–20:00 y turno de noche 20:00–08:00, cada uno en su bloque · cada hora con su dosis'
+        : blocks[0].range + ' · 12 horas en una línea · cada hora con su dosis') + '</span>' +
+      '<span class="opt-legend"><i></i>si precisa · optativa</span></div>';
+
+    if(!sch.length){
+      html += '<div class="nur-empty">Sin pautas horarias activas.</div></div>';
+    } else {
+      const byVia = {};
+      sch.forEach(r => {
+        const v = (r.via || 'SIN VÍA').toUpperCase();
+        (byVia[v] = byVia[v] || []).push(r);
+      });
+      const viaKeys = Object.keys(byVia).sort((a, b) =>
+        viaRank(a) - viaRank(b) || a.localeCompare(b));
+      viaKeys.forEach(k => byVia[k].sort((a, b) =>
+        activoDe(a.med).label.localeCompare(activoDe(b.med).label)));
+
+      blocks.forEach(S => {
+        const H = S.hours;
+        const tot = sch.reduce((a, r) => a + r.horaInfo.horas.filter(h => H.indexOf(h) > -1).length, 0);
+        let g = '<div class="sg">' +
+          '<div class="sg-h nm" style="grid-area:1/1"></div>' +
+          '<div class="sg-zone ' + (S.id === 'noche' ? 'noche' : 'n') + '" style="grid-area:1/2/2/14">' +
+            '<b>' + S.label + '</b><em>' + S.range + '</em></div>' +
+          '<div class="sg-h nm" style="grid-area:2/1">Medicamento · dosis</div>';
+        H.forEach((h, i) => {
+          g += '<div class="sg-h" style="grid-area:2/' + (i + 2) + '">' + pad(h) + '</div>';
+        });
+        g += '<div class="sg-h tot" style="grid-area:2/14">Condición</div>' +
+          '<div class="sg-h tot" style="grid-area:2/15">Inicio</div>';
+
+        viaKeys.forEach(via => {
+          const grp = byVia[via];
+          const cGrp = grp.reduce((a, r) => a + r.horaInfo.horas.filter(h => H.indexOf(h) > -1).length, 0);
+          const nOpt = grp.filter(r => optDe(r).opt).length;
+          g += '<div class="sg-via"><span class="via-dot"></span>' +
+            '<span class="via-tag">' + esc(via) + '</span>' +
+            '<span class="via-n">' + grp.length + (grp.length === 1 ? ' fármaco · ' : ' fármacos · ') +
+            cGrp + ' dosis' + (nOpt ? ' · ' + nOpt + (nOpt === 1 ? ' condicional' : ' condicionales') : '') + '</span></div>';
+          grp.forEach(r => {
+            const d = shortDose(doseLines(r)[0] || '');
+            const oo = optDe(r);
+            const lit0 = obsLit(r);
+            g += '<div class="sg-name' + (oo.opt ? ' has-opt' : '') + '"><b title="' + esc(activoDe(r.med).label) + '">' +
+              esc(activoDe(r.med).label) + '</b>' + (d ? '<i>' + esc(d) + '</i>' : '') +
+              '<em class="pcond">' + (lit0 ? esc(lit0) : '') +
+              (r.inicio ? (lit0 ? ' · ' : '') + 'desde ' + fmtShort(r.inicio) : '') + '</em></div>';
+            H.forEach(h => {
+              const on = r.horaInfo.horas.indexOf(h) > -1;
+              const dd = doseAt(r, h, d);
+              g += '<div class="sg-c' + (on ? ' on' : '') + (oo.opt ? ' dim' : '') + '">' +
+                (on ? (dd ? '<span class="sg-d">' + esc(dd) + '</span>' : '<span class="bx"></span>') : '') + '</div>';
+            });
+            g += '<div class="sg-cond' + (lit0 ? '' : ' empty') + '" title="' + esc(lit0 || 'Sin observaciones en la prescripción') + '">' +
+              '<span>' + (lit0 ? esc(lit0) : '—') + '</span></div>';
+            g += '<div class="sg-start">' + (r.inicio ? fmtShort(r.inicio) : '—') + '</div>';
+          });
+        });
+
+        g += '<div class="sg-sum" style="grid-column:1 / -1;display:grid;grid-template-columns:126px repeat(12,minmax(0,1fr)) 212px">' +
+          '<div class="t">Total por hora<span class="tsum">' + tot + ' dosis en el turno</span></div>';
+        H.forEach(h => {
+          const c = sch.reduce((a, r) => a + (r.horaInfo.horas.indexOf(h) > -1 ? 1 : 0), 0);
+          g += '<div class="c">' + (c || '') + '</div>';
+        });
+        g += '<div class="n">' + S.label + ' · ' + tot + ' dosis</div></div>';
+        g += '</div>';
+
+        html += '<div class="sgwrap">' + g + '</div>';
+      });
+
+      html += '<div class="nur-scroll-hint">desliza para ver todas las horas →</div></div>';
+    }
+
+    // ---- 3. sin horario ----
+    if(noH.length){
+      html += '<div class="nur-sec"><div class="nur-sec-h"><h3>4 · Sin horario definido</h3>' +
+        '<span>a demanda o sin horas en la prescripción</span></div>' +
+        '<div class="nur-scroll-hint">desliza la tabla para ver todas las columnas →</div>' +
+        '<div class="nur-gridwrap"><table class="nur-t"><thead><tr><th>Fármaco</th><th>Dosis</th>' +
+        '<th>Vía</th><th>Pauta</th><th>Observaciones</th></tr></thead><tbody>' +
+        noH.slice().sort((a, b) => viaRank((a.via || 'SIN VÍA').toUpperCase()) - viaRank((b.via || 'SIN VÍA').toUpperCase()) ||
+          (a.via || '').localeCompare(b.via || '') || activoDe(a.med).label.localeCompare(activoDe(b.med).label)
+        ).map(r => '<tr><td class="nm">' + esc(activoDe(r.med).label) +
+          (optDe(r).opt ? ' <span class="opt-badge">si precisa</span>' : '') +
+          '<i>' + esc(r.med.split('\n')[0]) + '</i></td>' +
+          '<td class="num" data-label="Dosis">' + esc(shortDose(doseLines(r)[0] || '') || '—') + '</td>' +
+          '<td class="mono" data-label="Vía">' + esc(r.via || '—') + '</td>' +
+          '<td class="mono" data-label="Pauta">' + esc(r.pauta || r.freq || '—') + '</td>' +
+          '<td class="nur-obs" data-label="Observaciones">' + esc((r.obs || '').replace(/\[\s*SUSPENDIDO\s*\]/i, '').trim()) + '</td></tr>').join('') +
+        '</tbody></table></div></div>';
+    }
+
+    const stamp = new Date();
+
+    $('#nurBody').innerHTML = html;
+  }
+
   // vista activa: línea de tiempo | listado
   function setView(v){
     state.view = v;
-    const isTl = v === 'tl';
-    $('#tlPanel').hidden = !isTl;
-    $('#tblPanel').hidden = isTl;
-    $('#tabTl').setAttribute('aria-selected', String(isTl));
-    $('#tabTbl').setAttribute('aria-selected', String(!isTl));
-    $('#tabTl').tabIndex = isTl ? 0 : -1;
-    $('#tabTbl').tabIndex = isTl ? -1 : 0;
-    if(isTl) renderTimeline(); else renderTable();
+    const panel = { tl: '#tlPanel', tbl: '#tblPanel', nur: '#nurPanel' };
+    const tab = { tl: '#tabTl', tbl: '#tabTbl', nur: '#tabNur' };
+    Object.keys(panel).forEach(k => { $(panel[k]).hidden = (k !== v); });
+    Object.keys(tab).forEach(k => {
+      const b = $(tab[k]);
+      b.setAttribute('aria-selected', String(k === v));
+      b.tabIndex = k === v ? 0 : -1;
+    });
+    document.body.dataset.view = v;
+    if(v === 'tl') renderTimeline();
+    else if(v === 'tbl') renderTable();
+    else renderNurse();
   }
-  $('#tabTl').addEventListener('click', () => setView('tl'));
-  $('#tabTbl').addEventListener('click', () => setView('tbl'));
-  $('#tabTl').addEventListener('keydown', e => {
-    if(e.key === 'ArrowRight' || e.key === 'End'){ e.preventDefault(); setView('tbl'); $('#tabTbl').focus(); }
+
+  const TABORDER = ['tl', 'tbl', 'nur'];
+  const TABID = { tl: '#tabTl', tbl: '#tabTbl', nur: '#tabNur' };
+  ['tl', 'tbl', 'nur'].forEach(v => {
+    $(TABID[v]).addEventListener('click', () => setView(v));
+    $(TABID[v]).addEventListener('keydown', e => {
+      const i = TABORDER.indexOf(v);
+      let j = -1;
+      if(e.key === 'ArrowRight') j = (i + 1) % 3;
+      else if(e.key === 'ArrowLeft') j = (i + 2) % 3;
+      else if(e.key === 'Home') j = 0;
+      else if(e.key === 'End') j = 2;
+      if(j < 0) return;
+      e.preventDefault(); setView(TABORDER[j]); $(TABID[TABORDER[j]]).focus();
+    });
   });
-  $('#tabTbl').addEventListener('keydown', e => {
-    if(e.key === 'ArrowLeft' || e.key === 'Home'){ e.preventDefault(); setView('tl'); $('#tabTl').focus(); }
+  $('#nurNow').addEventListener('click', nurNow);
+  function pageStyle(nurse){
+    let st = document.getElementById('pageOrient');
+    const land = state.printOrient === 'land';
+    document.body.classList.toggle('orient-land', !!nurse && land);
+    if(nurse){
+      if(!st){
+        st = document.createElement('style');
+        st.id = 'pageOrient';
+        document.head.appendChild(st);
+      }
+      st.textContent = land
+        ? '@page{size:A4 landscape;margin:8mm 8mm}'
+        : '@page{size:A4 portrait;margin:7mm 6mm}';
+    } else if(st){
+      st.remove();
+    }
+  }
+  const nSh = document.getElementById('nurShifts'), nOr = document.getElementById('nurOrient');
+  if(nSh) nSh.addEventListener('change', () => { state.printShifts = nSh.value; renderNurse(); });
+  if(nOr) nOr.addEventListener('change', () => { state.printOrient = nOr.value; pageStyle(state.view === 'nur'); });
+  $('#nurPrint').addEventListener('click', () => {
+    renderNurse();
+    pageStyle(true);
+    toast('En el diálogo de impresión: escala 80 % y desactiva «Ajustar a la página»');
+    setTimeout(() => window.print(), 60);
   });
+  window.addEventListener('beforeprint', () => pageStyle(state.view === 'nur'));
+  window.addEventListener('afterprint', () => { if(state.view !== 'nur') pageStyle(false); });
+  nurNow();
   $('#chartFilter').addEventListener('click', e => {
     const b = e.target.closest('[data-clear]');
     if(!b) return;
