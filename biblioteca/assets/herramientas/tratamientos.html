@@ -396,7 +396,7 @@
     font-family:var(--mono);font-size:9px;color:var(--muted)}
   .nur-grid td.tot{font-size:10.5px;color:var(--ink);font-weight:500;letter-spacing:0}
   .nur-grid tr.sum td.tot{color:var(--ink);font-weight:500}
-  .sg{display:grid;grid-template-columns:126px repeat(12,minmax(0,1fr)) 156px 56px;
+  .sg{display:grid;grid-template-columns:126px repeat(13,minmax(0,1fr)) 156px 56px;
     border-top:1px solid var(--ink);font-size:9.5px;background:var(--card)}
   .sgwrap+.sgwrap{margin-top:12px}
   .sgwrap{break-inside:avoid;page-break-inside:avoid}
@@ -427,9 +427,9 @@
   .pcond{display:none}
   .sg-sum .t .tsum{display:block;font-family:var(--mono);font-size:6.5px;letter-spacing:.03em;
     color:var(--ink);margin-top:2px}
-  .sg-d{font-family:var(--mono);font-size:7px;line-height:1.08;letter-spacing:-.02em;
-    color:var(--green);text-align:center;overflow-wrap:anywhere;padding:1px 2px;
-    border:1px solid transparent;border-radius:1px}
+  .sg-d{font-family:var(--mono);font-size:9.5px;line-height:1.02;letter-spacing:-.04em;
+    color:var(--green);text-align:center;overflow-wrap:anywhere;padding:0 1px;
+    border:1px solid transparent;border-radius:1px;font-weight:500}
   .sg-tot{border-bottom:1px solid var(--rule-soft);border-left:1px solid var(--rule);
     display:flex;align-items:center;justify-content:center;
     font-family:var(--mono);font-size:10px;font-weight:500}
@@ -752,13 +752,165 @@
     .nur-sec-h{flex-wrap:wrap;gap:4px 9px}
     .opt-legend{flex:1 1 100%;margin:2px 0 0}
     .nur-turnos{grid-template-columns:1fr}
-    .sg{min-width:780px;font-size:9px;grid-template-columns:112px repeat(12,minmax(0,1fr)) 132px 48px}
+    .sg{min-width:780px;font-size:9px;grid-template-columns:112px repeat(13,minmax(0,1fr)) 132px 48px}
     .sg-name,.sg-h.nm{position:sticky;left:0;background:#F1F4EF;z-index:3;
       box-shadow:1px 0 0 var(--rule)}
-    .sg-sum{grid-template-columns:112px repeat(12,minmax(0,1fr)) 180px!important}
+    .sg-sum{grid-template-columns:112px repeat(13,minmax(0,1fr)) 180px!important}
     .sg-sum .t{position:sticky;left:0;background:#F1F4EF;z-index:3}
   }
 
+
+  /* ================= PASE DE TURNO ================= */
+  .pas{border-top:1px solid var(--rule);padding-top:14px}
+  .pas-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    border-bottom:1px solid var(--rule);padding-bottom:9px}
+  .pas-h h2{font-family:var(--disp);font-size:25px;font-weight:600;letter-spacing:-.015em;margin:0;line-height:1.05}
+  .pas-h b{display:block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .pas-h-r{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+  .pas-f{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);font-size:8px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .pas-f input{width:64px;border:0;border-bottom:1px solid var(--rule);background:transparent;
+    font-family:var(--mono);font-size:11px;color:var(--ink);padding:2px 1px;text-align:center}
+  .pas-f input:focus{outline:0;border-bottom-color:var(--green)}
+  .pas-seg{display:inline-flex;border:1px solid var(--rule);background:var(--card)}
+  .pas-seg button{font-family:var(--mono);font-size:9px;letter-spacing:.09em;text-transform:uppercase;
+    padding:5px 9px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+  .pas-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .pas-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:8.5px;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 0 0}
+  .pas-meta b{color:var(--ink);font-weight:500}
+  .pas-tip{margin-left:auto;color:var(--green);border:1px dashed var(--green);padding:2px 6px;letter-spacing:.06em}
+
+  .pas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:10px;margin-top:11px}
+  .pas-grid>*{min-width:0}
+  .pc{overflow:hidden}
+  .ps{overflow:hidden;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--green);
+    padding:8px 10px 9px;min-width:0;break-inside:avoid;page-break-inside:avoid}
+  .ps.w2{grid-column:span 2}
+  .ps.amb{border-left-color:var(--amber)}
+  .ps.red{border-left-color:var(--red)}
+  .ps-h{display:flex;align-items:baseline;gap:7px;margin-bottom:6px}
+  .ps-n{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--faint)}
+  .ps-t{font-family:var(--disp);font-size:13.5px;font-weight:600;letter-spacing:.005em;line-height:1.1;
+    text-transform:uppercase}
+  .ps-hint{margin-left:auto;font-family:var(--mono);font-size:7px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--faint);white-space:nowrap}
+  .pc{display:flex;flex-wrap:wrap;gap:4px 5px;margin:0 0 2px}
+  .pchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);
+    background:#FCFDFB;padding:2px 6px 2px 4px;font-family:var(--sans);font-size:10.5px;color:var(--ink-2);
+    cursor:pointer;line-height:1.25;border-radius:1px}
+  .pchip i{width:8px;height:8px;border:1px solid #A9B3AB;display:block;flex:0 0 auto}
+  .pchip:hover{border-color:var(--green-2)}
+  .pchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+  .pchip[aria-pressed="true"] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+  .pchip.auto:not([aria-pressed="true"]){border-style:dashed;border-color:var(--green-2)}
+  .pfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:4px 9px;margin-top:5px}
+  .pfd{display:flex;flex-direction:column;gap:1px;font-family:var(--mono);font-size:7.5px;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:0}
+  .pfd span.l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .pfd .pf{flex:1 1 auto;min-width:34px;min-height:15px;border-bottom:1px dotted #B7C1B9;
+    font-family:var(--mono);font-size:10.5px;color:var(--ink);letter-spacing:0;text-transform:none;
+    padding:0 2px;outline:0}
+  .pfd .pf:focus{border-bottom-color:var(--green);background:#F5FAF6}
+  .pfd.wide{grid-column:1 / -1}
+  .pas-note{margin-top:6px;min-height:34px;border:1px solid var(--rule);background:#FCFDFB;
+    padding:4px 6px;font-size:11px;line-height:1.4;color:var(--ink);outline:0}
+  .pas-note:focus{border-color:var(--green);background:#F7FBF8}
+  .pchip.flag[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+  .ps.w3{grid-column:span 2}
+  .ps-full{grid-column:1 / -1;margin-top:10px}
+  .ps-notes{grid-column:1 / -1}
+
+  @media print{
+    body[data-view="pas"] .mast{display:none!important}
+    body[data-view="pas"] .wrap{padding:0}
+    .pas-h{padding:0 0 4px;border-bottom:1px solid #000}
+    .pas-h h2{font-size:13pt}
+    .pas-h b{font-size:7pt;margin-top:2px}
+    .pas-h-r .btn,.pas-tip,.pas-seg{display:none!important}
+    .pas-f input{border-bottom-color:#666;font-size:8pt;width:52px}
+    .pas-f{font-size:6pt}
+    .pas-meta{font-size:6.4pt;padding:3px 0 0;gap:4px 12px}
+    .pas-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+    .ps{padding:4px 6px 5px;border-left-width:2px}
+    .ps.half{grid-column:span 1}
+    .ps.w2{grid-column:span 2}
+    .ps-t{font-size:8.6pt}
+    .ps-n{font-size:6pt}
+    .ps-hint{display:none}
+    .ps-h{margin-bottom:3px}
+    .pchip{font-size:6.6pt;padding:0 3px;gap:2px;border-color:#999}
+    .pchip i{width:6px;height:6px;border-color:#666}
+    .pchip[aria-pressed="true"]{background:#111!important;color:#fff!important;border-color:#111!important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pchip[aria-pressed="true"] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 1.5px #111}
+    .pc{gap:2px 3px}
+    .pfd{font-size:5.4pt;gap:1px}
+    .pfields{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:2px 5px}
+    .pfd .pf{font-size:7pt;min-height:11px;border-bottom-color:#888}
+    .pas-note{min-height:38px;font-size:7pt;padding:3px 4px}
+    .vtb{grid-template-columns:4% 21% 11% 21% 35% 8%;border-top:1px solid #000;margin-top:2px}
+    .vth-g{border-left:1px solid #000}
+    .vc-t{border-left:1px solid #999;align-content:center}
+    .vgrp{gap:1px;align-items:center}
+    .vgrp+.vgrp{padding-top:1px;margin-top:1px;border-top:1px dotted #999}
+    .dtb{grid-template-columns:4% 27% 27% 22% 13% 7%}
+    .htb{grid-template-columns:4% 29% 27% 12% 28%}
+    .dfield{min-height:15pt;font-size:6.2pt;border-bottom:1px solid #999}
+    .vth{font-size:4.6pt;padding:1px 2px;border-bottom:1px solid #000;letter-spacing:.02em}
+    .vn{font-size:5.4pt;min-height:17pt;border-bottom:1px solid #999;border-right:1px solid #bbb}
+    .vc{border-bottom:1px solid #999;border-right:1px solid #bbb;padding:1px;gap:1px;
+      min-height:17pt;align-content:center}
+    .vch{font-size:4.5pt;padding:0 1px;gap:1px;border-color:#c3c3c3;line-height:1.2}
+    .vch i{width:4px;height:4px;border-color:#888}
+    .vch[aria-pressed="true"]{background:#111!important;color:#fff!important;border-color:#111!important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .vch[aria-pressed="true"] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 1px #111}
+    .vcls{display:none!important}
+    .vdays{min-height:15pt;font-size:6pt;border-bottom:1px solid #999;flex:1 1 auto}
+
+    .ps.w3{grid-column:span 2}
+    .ps-full{grid-column:1 / -1;margin-top:5px}
+    .ps-full .ps-t{font-size:9pt}
+    .pas{padding-top:0;border-top:0}
+  }
+
+  /* ---- tabla de vias: 6 filas seleccionables ---- */
+  .vtb{display:grid;grid-template-columns:22px minmax(0,.62fr) minmax(0,.34fr) minmax(0,.5fr) minmax(0,1.05fr) 48px;
+    border-top:1px solid var(--ink);margin-top:7px}
+  .vth-g{border-left:1px solid var(--ink)}
+  .htb{grid-template-columns:22px minmax(0,1.05fr) minmax(0,1fr) minmax(0,.5fr) minmax(0,1fr)}
+  .dtb{grid-template-columns:22px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.5fr) 46px}
+  .dfield{flex:1 1 auto;min-width:22px;border-bottom:1px dotted #B7C1B9;min-height:14px;
+    font-size:9.5px;padding:0 2px;outline:0;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+  .dfield:focus{background:#F5FAF6;border-bottom-color:var(--green)}
+  .vc-t,.vc-loc{align-content:flex-start;gap:2px 3px}
+  .vc-t{border-left:1px solid var(--rule-soft)}
+  .vgrp{display:flex;flex-wrap:wrap;gap:2px 3px;align-items:center;width:100%}
+  .vgrp+.vgrp{margin-top:2px;border-top:1px dotted var(--rule);padding-top:2px}
+  .vgrp em{font-family:var(--mono);font-size:6.4px;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--faint);font-style:normal;width:100%;margin-bottom:1px;display:none}
+  .vth{border-bottom:1px solid var(--ink);padding:2px 4px;font-family:var(--mono);font-size:7px;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .vn{border-bottom:1px solid var(--rule-soft);border-right:1px solid var(--rule-soft);
+    display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;
+    color:var(--faint);font-weight:500}
+  .vc{border-bottom:1px solid var(--rule-soft);border-right:1px solid var(--rule-soft);
+    padding:2px 3px;display:flex;flex-wrap:wrap;gap:2px;align-items:center;min-width:0}
+  .vc:last-child{border-right:0}
+  .vch{font-family:var(--sans);font-size:8px;line-height:1.3;padding:0 3px 0 2px;border:1px solid var(--rule);
+    background:#FCFDFB;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:2px;
+    white-space:nowrap}
+  .vch i{width:6px;height:6px;border:1px solid #A9B3AB;display:block;flex:0 0 auto}
+  .vch:hover{border-color:var(--green-2)}
+  .vch[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+  .vch[aria-pressed="true"] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .vdays{border-bottom:1px dotted #B7C1B9;min-height:14px;flex:1 1 30px;min-width:18px;
+    font-family:var(--mono);font-size:9px;padding:0 2px;outline:0;color:var(--ink)}
+  .vdays:focus{background:#F5FAF6;border-bottom-color:var(--green)}
+  .vcls{border:0;background:transparent;color:var(--faint);cursor:pointer;font-size:11px;padding:0 1px;line-height:1}
+  .vcls:hover{color:var(--red)}
   @media print{
     @page{size:A4 portrait;margin:7mm 6mm}
     body{background:#fff}
@@ -773,6 +925,11 @@
     .hero,.tablewrap,.paste-card{box-shadow:none;border-color:#999}
     .tabs{display:none!important}
     #tlPanel[hidden],#tblPanel[hidden]{display:block!important}
+    body[data-view="pas"] #tlPanel,body[data-view="pas"] #tblPanel,body[data-view="pas"] #nurPanel,
+    body[data-view="pas"] .toolbar,body[data-view="pas"] .hero,body[data-view="pas"] .tabs,
+    body[data-view="pas"] footer,body[data-view="pas"] .mast-tools,body[data-view="pas"] .pt-counts{display:none!important}
+    body[data-view="pas"] #pasPanel[hidden]{display:block!important}
+    body:not([data-view="pas"]) #pasPanel{display:none!important}
     body[data-view="nur"] #tlPanel,body[data-view="nur"] #tblPanel,
     body[data-view="nur"] .toolbar,body[data-view="nur"] .hero{display:none!important}
     body[data-view="nur"] #nurPanel[hidden]{display:block!important}
@@ -803,7 +960,7 @@
     .nur-inf .opt-badge{font-size:6.4pt;line-height:12px}
 
     /* rejilla horaria */
-    .sg{font-size:9pt;min-width:0!important;grid-template-columns:46mm repeat(12,minmax(0,1fr)) 30mm 13mm}
+    .sg{font-size:9pt;min-width:0!important;grid-template-columns:46mm repeat(13,minmax(0,1fr)) 30mm 13mm}
     .sg-h{font-size:7.6pt;padding:3px 0}
     .sg-h.nm{font-size:7pt;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
     .sg-zone{padding:4px 7px;font-size:8pt}
@@ -813,11 +970,11 @@
     .sg-name i{font-size:7.2pt;line-height:1.25}
     .sg-c{min-height:28px}
     .sg-c .bx{width:10px;height:10px}
-    .sg-d{font-size:8pt;padding:0 1px;line-height:1.12;letter-spacing:-.01em}
+    .sg-d{font-size:9.4pt;padding:0;line-height:1.02;letter-spacing:-.06em;font-weight:600}
     .sg-cond{font-size:7pt;padding:3px 4px;line-height:1.2}
     .sg-start{font-size:7.4pt;padding:3px 1px}
     .sg-via{padding:3px 7px;font-size:7.8pt}
-    .sg-sum{grid-template-columns:46mm repeat(12,minmax(0,1fr)) 43mm!important}
+    .sg-sum{grid-template-columns:46mm repeat(13,minmax(0,1fr)) 43mm!important}
     .sg-sum .t{font-size:7.8pt;padding:3px 5px}
     .sg-sum .c{font-size:7.8pt;padding:3px 0}
     .sg-sum .t .tsum{display:block;font-size:6.8pt;letter-spacing:.02em;color:var(--ink);margin-top:1px}
@@ -837,16 +994,16 @@
     .nur-shift b{font-size:11pt}
 
     /* ---- horizontal: todavia mayor ---- */
-    body.orient-land .sg{grid-template-columns:60mm repeat(12,minmax(0,1fr)) 46mm 18mm;font-size:10.5pt}
+    body.orient-land .sg{grid-template-columns:60mm repeat(13,minmax(0,1fr)) 46mm 18mm;font-size:10.5pt}
     body.orient-land .sg-name b{font-size:10.5pt}
     body.orient-land .sg-name i{font-size:8.4pt}
-    body.orient-land .sg-d{font-size:9.4pt}
+    body.orient-land .sg-d{font-size:10.8pt;line-height:1.02;letter-spacing:-.04em;font-weight:600}
     body.orient-land .sg-cond{font-size:8.4pt}
     body.orient-land .sg-start{font-size:8.6pt}
     body.orient-land .sg-h{font-size:8pt}
     body.orient-land .sg-c{min-height:32px}
     body.orient-land .sg-via{font-size:8.6pt}
-    body.orient-land .sg-sum{grid-template-columns:60mm repeat(12,minmax(0,1fr)) 64mm!important}
+    body.orient-land .sg-sum{grid-template-columns:60mm repeat(13,minmax(0,1fr)) 64mm!important}
     body.orient-land .sg-sum .t{font-size:8.6pt}
     body.orient-land .sg-sum .c{font-size:8.6pt}
     body.orient-land .nur-inf td{font-size:9.4pt}
@@ -876,7 +1033,7 @@
     .nur-inf{table-layout:fixed;width:100%!important;min-width:0!important;table-layout:fixed!important}
     .nur-gridwrap{overflow:visible!important;overflow-x:visible!important}
     .nur-inf td,.nur-inf th{overflow-wrap:anywhere;white-space:normal!important}
-    .nur-sec-h{flex-wrap:nowrap;overflow:hidden}
+    .nur-sec-h{flex-wrap:wrap;overflow:visible;row-gap:1px}
     .nur-inf th:nth-child(1){width:16%}
     .nur-inf th:nth-child(2){width:14%}
     .nur-inf th:nth-child(3){width:11%}
@@ -1045,6 +1202,9 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       <button class="tab" id="tabNur" role="tab" aria-selected="false" aria-controls="nurPanel" tabindex="-1">
         <span>Enfermería</span><em id="tabNurN"></em>
       </button>
+      <button class="tab" id="tabPas" role="tab" aria-selected="false" aria-controls="pasPanel" tabindex="-1">
+        <span>Pase turno</span><em id="tabPasN"></em>
+      </button>
     </div>
 
     <section class="tl" id="tlPanel" role="tabpanel" aria-labelledby="tabTl" aria-label="Línea de tiempo de los tratamientos">
@@ -1103,6 +1263,28 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       </div>
       <div class="nur-meta" id="nurMeta"></div>
       <div id="nurBody"></div>
+    </section>
+
+    <section class="pas" id="pasPanel" role="tabpanel" aria-labelledby="tabPas" hidden>
+      <div class="pas-h">
+        <div class="pas-h-l">
+          <h2>Pase de turno · UCI adultos</h2>
+          <b id="pasWho">—</b>
+        </div>
+        <div class="pas-h-r">
+          <label class="pas-f">Cama <input type="text" id="pasBed" placeholder="—" aria-label="Cama"></label>
+          <label class="pas-f">Peso <input type="text" id="pasWeight" placeholder="kg" aria-label="Peso"></label>
+          <div class="pas-seg" role="group" aria-label="Turno que se entrega">
+            <button type="button" data-shift="dia" aria-pressed="true">Día</button>
+            <button type="button" data-shift="noche" aria-pressed="false">Noche</button>
+          </div>
+          <button class="btn ghost sm" id="pasAuto" title="Rellenar lo que se deduce de los tratamientos activos">Traer de tratamientos</button>
+          <button class="btn ghost sm" id="pasClear" title="Borrar todas las marcas del pase">Limpiar</button>
+          <button class="btn sm" id="pasPrint">Imprimir pase</button>
+        </div>
+      </div>
+      <div class="pas-meta" id="pasMeta"></div>
+      <div id="pasBody"></div>
     </section>
 
     <div class="tablewrap" id="tblPanel" role="tabpanel" aria-labelledby="tabTbl" hidden>
@@ -2783,9 +2965,9 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     // ---- 2 y 3. rejillas por turnos de 12 h ----
     const SHIFTS = [
       { id: 'dia', n: '2', label: 'Turno de día', range: '08:00 – 20:00',
-        hours: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] },
+        hours: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
       { id: 'noche', n: '3', label: 'Turno de noche', range: '20:00 – 08:00',
-        hours: [20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7] }
+        hours: [20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6, 7, 8] }
     ];
     const VIA_ORDER = ['INTRAVENOSA', 'INTRAMUSCULAR', 'SUBCUTÁNEA', 'ORAL',
       'SONDA NASOGASTRICA', 'INHALATORIA', 'TÓPICA', 'TRANSDÉRMICA'];
@@ -2801,8 +2983,8 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     html += '<div class="nur-sec"><div class="nur-sec-h">' +
       '<h3>2 · Pautas horarias · ' + (split ? 'día y noche' : blocks[0].label.toLowerCase()) + '</h3>' +
       '<span>' + (split
-        ? 'turno de día 08:00–20:00 y turno de noche 20:00–08:00, cada uno en su bloque · cada hora con su dosis'
-        : blocks[0].range + ' · 12 horas en una línea · cada hora con su dosis') + '</span>' +
+        ? 'turno de día 08:00–20:00 y turno de noche 20:00–08:00, hora límite incluida en los dos · cada hora con su dosis'
+        : blocks[0].range + ' · 13 horas en una línea (hora límite incluida) · cada hora con su dosis') + '</span>' +
       '<span class="opt-legend"><i></i>si precisa · optativa</span></div>';
 
     if(!sch.length){
@@ -2823,14 +3005,14 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
         const tot = sch.reduce((a, r) => a + r.horaInfo.horas.filter(h => H.indexOf(h) > -1).length, 0);
         let g = '<div class="sg">' +
           '<div class="sg-h nm" style="grid-area:1/1"></div>' +
-          '<div class="sg-zone ' + (S.id === 'noche' ? 'noche' : 'n') + '" style="grid-area:1/2/2/14">' +
+          '<div class="sg-zone ' + (S.id === 'noche' ? 'noche' : 'n') + '" style="grid-area:1/2/2/15">' +
             '<b>' + S.label + '</b><em>' + S.range + '</em></div>' +
           '<div class="sg-h nm" style="grid-area:2/1">Medicamento · dosis</div>';
         H.forEach((h, i) => {
           g += '<div class="sg-h" style="grid-area:2/' + (i + 2) + '">' + pad(h) + '</div>';
         });
-        g += '<div class="sg-h tot" style="grid-area:2/14">Condición</div>' +
-          '<div class="sg-h tot" style="grid-area:2/15">Inicio</div>';
+        g += '<div class="sg-h tot" style="grid-area:2/15">Condición</div>' +
+          '<div class="sg-h tot" style="grid-area:2/16">Inicio</div>';
 
         viaKeys.forEach(via => {
           const grp = byVia[via];
@@ -2860,7 +3042,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
           });
         });
 
-        g += '<div class="sg-sum" style="grid-column:1 / -1;display:grid;grid-template-columns:126px repeat(12,minmax(0,1fr)) 212px">' +
+        g += '<div class="sg-sum" style="grid-column:1 / -1;display:grid;grid-template-columns:126px repeat(13,minmax(0,1fr)) 212px">' +
           '<div class="t">Total por hora<span class="tsum">' + tot + ' dosis en el turno</span></div>';
         H.forEach(h => {
           const c = sch.reduce((a, r) => a + (r.horaInfo.horas.indexOf(h) > -1 ? 1 : 0), 0);
@@ -2899,34 +3081,451 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     $('#nurBody').innerHTML = html;
   }
 
+
+  // ================= PASE DE TURNO =================
+  const PAS_KEY = 'trn.pase.v1';
+  const PASE = { f: {}, g: {}, vias: [], dren: [], her: [], shift: 'dia', nota: '' };
+  const VIA_TIPOS = [
+    { id: 'central', lab: 'Acceso central', opts: ['Central', 'PICC', 'Reservorio', 'Diálisis', 'Introductor'] },
+    { id: 'perif', lab: 'Acceso periférico', opts: ['Periférica', 'Arterial'] }
+  ];
+  const VIA_CAL = ['24 G', '22 G', '20 G', '18 G', '16 G', '14 G', '7 Fr', '8,5 Fr'];
+  const VIA_LOC = [
+    { lab: 'Centrales', opts: ['Yugular D', 'Yugular I', 'Subclavia D', 'Subclavia I', 'Femoral D', 'Femoral I'] },
+    { lab: 'Periféricas', opts: ['Radial D', 'Radial I', 'Antebrazo', 'Mano'] }
+  ];
+  const VIA_MAX = 6;
+  const HER_MAX = 3;
+  const HER_TIPOS = ['UPP', 'Quirúrgica', 'Traumática', 'Quemadura', 'Cura pendiente'];
+  const DRN_MAX = 4;
+  const DRN_TIPOS = ['Aspirativo', 'Gravitatorio', 'Redón', 'Blake', 'Torácico', 'Levine'];
+  const DRN_CAL = ['8 Fr', '10 Fr', '12 Fr', '14 Fr', '16 Fr', '18 Fr', '20 Fr', '24 Fr', '28 Fr', '32 Fr'];
+
+  function herRow(i){
+    while(PASE.her.length <= i) PASE.her.push({ t: '', loc: '', med: '', cura: '' });
+    return PASE.her[i];
+  }
+  function herPick(i, k, v){
+    const r = herRow(i);
+    r[k] = (r[k] === v) ? '' : v;
+    pasSave();
+  }
+  function herClear(i){
+    if(PASE.her[i]) PASE.her[i] = { t: '', loc: '', med: '', cura: '' };
+    pasSave(); pasRender();
+  }
+  function drnRow(i){
+    while(PASE.dren.length <= i) PASE.dren.push({ t: '', loc: '', cal: '', deb: '', dias: '' });
+    return PASE.dren[i];
+  }
+  function drnPick(i, k, v){
+    const r = drnRow(i);
+    r[k] = (r[k] === v) ? '' : v;
+    pasSave();
+  }
+  function drnClear(i){
+    if(PASE.dren[i]) PASE.dren[i] = { t: '', loc: '', cal: '', deb: '', dias: '' };
+    pasSave(); pasRender();
+  }
+  function viaRow(i){
+    while(PASE.vias.length <= i) PASE.vias.push({ t: '', cal: '', loc: '', dias: '' });
+    return PASE.vias[i];
+  }
+  function viaPick(i, k, v){
+    const r = viaRow(i);
+    r[k] = (r[k] === v) ? '' : v;
+    pasSave();
+  }
+  function viaClear(i){
+    if(PASE.vias[i]) PASE.vias[i] = { t: '', cal: '', loc: '', dias: '' };
+    pasSave(); pasRender();
+  }
+  function viaEnsure(i){
+    while(PASE.vias.length <= i) PASE.vias.push({ t: '', loc: '', cal: '', dias: '' });
+    return PASE.vias[i];
+  }
+  function viaAdd(t){
+    PASE.vias.push({ t: t || '', loc: '', cal: '', dias: '' });
+    pasSave(); pasRender();
+    const rows = document.querySelectorAll('#pasPanel .pvr[data-r]');
+    const last = rows[rows.length - 1];
+    if(last){
+      const cell = last.querySelector('.pvc[data-vk="' + (t ? 'loc' : 't') + '"]');
+      if(cell) cell.focus();
+    }
+  }
+  const PAS_SECTIONS = [
+    { id: 'resp', n: '01', t: 'Soporte respiratorio', hint: 'marcar el actual', cls: '',
+      groups: [{ id: 'resp', single: true,
+        opts: ['VMI', 'VMNI', 'OAF', 'O₂ gafas', 'O₂ mascarilla', 'Venturi', 'Tubo en T', 'TQT', 'Ambiente'] }],
+      fields: [['resp_mod', 'Modalidad', 2], ['resp_fio2', 'FiO₂ %'], ['resp_peep', 'PEEP'],
+               ['resp_vt', 'VT mL'], ['resp_fr', 'FR'], ['resp_ps', 'PS'], ['resp_spo2', 'SpO₂ obj.']] },
+    { id: 'air', n: '02', t: 'Vía aérea · TET / TQT', hint: 'nº y profundidad', cls: 'amb',
+      groups: [{ id: 'air', single: true,
+        opts: ['TET oral', 'TET nasal', 'TQT', 'Cánula traqueal', 'Sin dispositivo'] }],
+      fields: [['air_tet', 'TET nº'], ['air_prof', 'Prof. cm'], ['air_fij', 'Fijación', 2],
+               ['air_cuff', 'Neumo cmH₂O'], ['air_tqt', 'TQT nº'], ['air_cam', 'Cambio previsto', 2]] },
+    { id: 'hum', n: '03', t: 'Humidificación', hint: '', cls: '',
+      groups: [{ id: 'hum', single: true, opts: ['Calefactada', 'HME', 'Nebulización', 'Ninguna'] }],
+      fields: [['hum_t', 'Temp ºC'], ['hum_agua', 'Agua estéril', 2]] },
+    { id: 'feed', n: '04', t: 'Alimentación', hint: 'vía y ritmo', cls: '',
+      groups: [{ id: 'feed', single: true,
+        opts: ['Enteral SNG', 'Enteral gastrostomía', 'Enteral yeyuno', 'Parenteral central',
+               'Parenteral periférica', 'Oral', 'Dieta absoluta'] }],
+      fields: [['feed_rate', 'Ritmo mL/h'], ['feed_vol', 'Vol. 24 h'], ['feed_res', 'Residuo'],
+               ['feed_tol', 'Tolerancia', 2], ['feed_glu', 'Glucemia']] },
+    { id: 'via', n: '13', t: 'Vías y dispositivos', hint: 'marcar en cada fila', cls: '', sep: true,
+      groups: [] },
+    { id: 'elim', n: '06', t: 'Eliminación y balance', hint: '', cls: '',
+      groups: [{ id: 'elim', single: false,
+        opts: ['Sondaje vesical', 'Urespa', 'Colector', 'Pañal', 'Diuresis espontánea', 'Deposición'] }],
+      fields: [['elim_diu', 'Diuresis 24 h'], ['elim_bal', 'Balance'], ['elim_dep', 'Deposiciones']] },
+    { id: 'her', n: '07', t: 'Heridas y curas', hint: 'hasta 3 · una línea por lesión', cls: '', sep: true,
+      groups: [] },
+    { id: 'drn', n: '12', t: 'Drenajes', hint: 'hasta 4 · una línea por drenaje', cls: '', sep: true,
+      groups: [] },
+    { id: 'mov', n: '08', t: 'Movilización y prevención', hint: '', cls: '',
+      groups: [{ id: 'mov', single: true,
+        opts: ['Encamado', 'Sedestación', 'Bipedestación', 'Deambula'] }],
+      fields: [['mov_camb', 'Cambios posturales'], ['mov_sup', 'Superficie', 2], ['mov_tal', 'Taloneras', 2]] },
+    { id: 'sed', n: '09', t: 'Sedación, analgesia y delirium', hint: '', cls: '',
+      groups: [{ id: 'sed', single: false,
+        opts: ['Sedación', 'Analgesia', 'Bloqueo neuromuscular', 'PCA', 'Delirium'] }],
+      fields: [['sed_rass', 'RASS'], ['sed_cam', 'CAM-ICU'], ['sed_farm', 'Fármacos', 3]] },
+    { id: 'risk', n: '10', t: 'Riesgos y precauciones', hint: '', cls: 'red',
+      groups: [{ id: 'risk', single: false,
+        opts: ['Aislamiento contacto', 'Aislamiento gotas', 'Aislamiento aéreo', 'Alergias',
+               'Riesgo caídas', 'UPP alto riesgo', 'Tromboprofilaxis'] }],
+      fields: [['risk_det', 'Detalle', 4]] },
+    { id: 'pend', n: '11', t: 'Pendiente del turno', hint: 'lo que no puede perderse', cls: 'w2',
+      groups: [{ id: 'pend', single: false,
+        opts: ['Analítica', 'Prueba de imagen', 'Interconsulta', 'Traslado', 'Cirugía', 'Retirada de dispositivo'] }],
+      fields: [['pend_txt', 'Detalle', 4]] }
+  ];
+
+  function pasLoad(){
+    try{
+      const raw = localStorage.getItem(PAS_KEY);
+      if(raw){
+        const o = JSON.parse(raw);
+        PASE.f = o.f || {}; PASE.g = o.g || {}; PASE.vias = Array.isArray(o.vias) ? o.vias : [];
+        PASE.dren = Array.isArray(o.dren) ? o.dren : [];
+        PASE.her = Array.isArray(o.her) ? o.her : [];
+        PASE.shift = o.shift || 'dia'; PASE.nota = o.nota || '';
+        const bed = $('#pasBed'), wt = $('#pasWeight');
+        if(bed) bed.value = o.bed || '';
+        if(wt) wt.value = o.wt || '';
+      }
+    }catch(e){}
+  }
+  function pasSave(){
+    try{
+      localStorage.setItem(PAS_KEY, JSON.stringify({
+        f: PASE.f, g: PASE.g, vias: PASE.vias, dren: PASE.dren, her: PASE.her, shift: PASE.shift, nota: PASE.nota,
+        bed: $('#pasBed') ? $('#pasBed').value : '',
+        wt: $('#pasWeight') ? $('#pasWeight').value : ''
+      }));
+    }catch(e){}
+  }
+
+  function pasRender(){
+    const who = (state.patient || '').trim() || 'Paciente sin identificar';
+    $('#pasWho').textContent = who;
+    $('#pasMeta').innerHTML =
+      '<span>Paciente <b>' + esc(who) + '</b></span>' +
+      '<span>Fecha <b>' + fmtDate(state.ref) + '</b></span>' +
+      '<span>Turno que entrega <b>' + (PASE.shift === 'noche' ? 'noche · 20–08' : 'día · 08–20') + '</b></span>' +
+      '<span>Activos <b>' + state.rows.filter(r => r.estado === 'activo').length + '</b></span>' +
+      '<span class="pas-tip">se guarda en este navegador</span>';
+
+    let h = '<div class="pas-grid">';
+    const renderSec = (S, extra) => {
+      let o = '<div class="ps ' + (S.cls || '') + (extra || '') + '">' +
+        '<div class="ps-h"><span class="ps-n">' + S.n + '</span><span class="ps-t">' + S.t + '</span>' +
+        (S.hint ? '<span class="ps-hint">' + S.hint + '</span>' : '') + '</div>';
+
+      S.groups.forEach(G => {
+        const cur = PASE.g[G.id] || [];
+        o += '<div class="pc">';
+        G.opts.forEach(v => {
+          const on = cur.indexOf(v) > -1;
+          const flag = /Alergias|UPP|Aislamiento|Riesgo/.test(v) ? ' flag' : '';
+          o += G.add
+            ? '<button type="button" class="pchip addv" data-addvia="' + esc(v) + '" title="Añadir una línea con este tipo">' +
+              esc(v) + '</button>'
+            : '<button type="button" class="pchip' + flag + '" data-g="' + G.id + '" data-v="' + esc(v) +
+              '" aria-pressed="' + on + '"><i></i>' + esc(v) + '</button>';
+        });
+        o += '</div>';
+      });
+
+      if(S.id === 'her'){
+        const rows = PASE.her.slice();
+        while(rows.length < HER_MAX) rows.push({ t: '', loc: '', med: '', cura: '' });
+        o += '<div class="vtb htb"><div class="vth">Nº</div><div class="vth vth-g">Tipo</div>' +
+          '<div class="vth">Localización</div><div class="vth">Medidas</div><div class="vth">Cura · próxima</div>';
+        rows.slice(0, HER_MAX).forEach((v, i) => {
+          const chip = HER_TIPOS.map(x =>
+            '<button type="button" class="vch" data-hr="' + i + '" data-hk="t" data-hv="' + esc(x) + '"' +
+            ' aria-pressed="' + (v.t === x) + '"><i></i>' + esc(x) + '</button>').join('');
+          const fld = (k) => '<span class="dfield" contenteditable="true" spellcheck="false" data-hfr="' +
+            i + '" data-hk="' + k + '">' + esc(v[k] || '') + '</span>';
+          o += '<div class="vn">' + (i + 1) + '</div>';
+          o += '<div class="vc vc-t">' + chip + '</div>';
+          o += '<div class="vc">' + fld('loc') + '</div>';
+          o += '<div class="vc">' + fld('med') + '</div>';
+          o += '<div class="vc">' + fld('cura') +
+            '<button type="button" class="vcls" data-hcls="' + i + '" title="Vaciar fila">×</button></div>';
+        });
+        o += '</div>';
+      }
+      if(S.id === 'drn'){
+        const rows = PASE.dren.slice();
+        while(rows.length < DRN_MAX) rows.push({ t: '', loc: '', cal: '', deb: '', dias: '' });
+        o += '<div class="vtb dtb"><div class="vth">Nº</div><div class="vth vth-g">Tipo</div>' +
+          '<div class="vth">Localización</div><div class="vth">Calibre</div>' +
+          '<div class="vth">Débito</div><div class="vth">Días</div>';
+        rows.slice(0, DRN_MAX).forEach((v, i) => {
+          const chip = (k, list) => list.map(x =>
+            '<button type="button" class="vch" data-dr="' + i + '" data-dk="' + k + '" data-dv="' + esc(x) + '"' +
+            ' aria-pressed="' + (v[k] === x) + '"><i></i>' + esc(x) + '</button>').join('');
+          const fld = (k, ph) => '<span class="dfield" contenteditable="true" spellcheck="false" data-dfr="' +
+            i + '" data-dk="' + k + '">' + esc(v[k] || '') + '</span>';
+          o += '<div class="vn">' + (i + 1) + '</div>';
+          o += '<div class="vc vc-t">' + chip('t', DRN_TIPOS) + '</div>';
+          o += '<div class="vc">' + fld('loc', 'fosa ilíaca D') + '</div>';
+          o += '<div class="vc">' + chip('cal', DRN_CAL) + '</div>';
+          o += '<div class="vc">' + fld('deb', 'mL/24 h') + '</div>';
+          o += '<div class="vc">' + fld('dias', 'días') +
+            '<button type="button" class="vcls" data-dcls="' + i + '" title="Vaciar fila">×</button></div>';
+        });
+        o += '</div>';
+      }
+      if(S.id === 'via'){
+        const rows = PASE.vias.slice();
+        while(rows.length < VIA_MAX) rows.push({ t: '', cal: '', loc: '', dias: '' });
+        o += '<div class="vtb"><div class="vth">Nº</div>' +
+          VIA_TIPOS.map(G => '<div class="vth vth-g">' + G.lab + '</div>').join('') +
+          '<div class="vth">Calibre</div><div class="vth vth-g">Localización</div><div class="vth">Días</div>';
+        rows.slice(0, VIA_MAX).forEach((v, i) => {
+          const chip = (k, list) => list.map(x =>
+            '<button type="button" class="vch" data-vr="' + i + '" data-vk="' + k + '" data-vv="' + esc(x) + '"' +
+            ' aria-pressed="' + (v[k] === x) + '"><i></i>' + esc(x) + '</button>').join('');
+          o += '<div class="vn">' + (i + 1) + '</div>';
+          VIA_TIPOS.forEach(G => {
+            o += '<div class="vc vc-t">' + G.opts.map(x =>
+              '<button type="button" class="vch" data-vr="' + i + '" data-vk="t" data-vv="' + esc(x) + '"' +
+              ' aria-pressed="' + (v.t === x) + '"><i></i>' + esc(x) + '</button>').join('') + '</div>';
+          });
+          o += '<div class="vc">' + chip('cal', VIA_CAL) + '</div>';
+          o += '<div class="vc vc-loc">' + VIA_LOC.map(G =>
+            '<span class="vgrp"><em>' + G.lab + '</em>' + G.opts.map(x =>
+              '<button type="button" class="vch" data-vr="' + i + '" data-vk="loc" data-vv="' + esc(x) + '"' +
+              ' aria-pressed="' + (v.loc === x) + '"><i></i>' + esc(x) + '</button>').join('') +
+            '</span>').join('') + '</div>';
+          o += '<div class="vc"><span class="vdays" contenteditable="true" spellcheck="false" data-vr="' + i +
+            '">' + esc(v.dias || '') + '</span>' +
+            '<button type="button" class="vcls" data-vcls="' + i + '" title="Vaciar fila">×</button></div>';
+        });
+        o += '</div>';
+      }
+      if(S.fields){
+        o += '<div class="pfields">';
+        S.fields.forEach(f => {
+          const k = f[0], lab = f[1], wide = f[2] || 1;
+          o += '<label class="pfd' + (wide > 2 ? ' wide' : '') + '"><span class="l">' + lab + '</span>' +
+            '<span class="pf" contenteditable="true" spellcheck="false" data-k="' + k + '">' +
+            esc(PASE.f[k] || '') + '</span></label>';
+        });
+        o += '</div>';
+      }
+      o += '</div>';
+      return o;
+    };
+
+    PAS_SECTIONS.filter(S => !S.sep).forEach(S => { h += renderSec(S, ''); });
+    h += '</div>';
+
+    PAS_SECTIONS.filter(S => S.sep).forEach(S => { h += renderSec(S, ' ps-full'); });
+
+    h += '<div class="ps ps-full ps-notes"><div class="ps-h"><span class="ps-n">14</span><span class="ps-t">Notas del pase</span>' +
+      '<span class="ps-hint">incidencias, acuerdos, pendientes</span></div>' +
+      '<div class="pas-note" contenteditable="true" spellcheck="false" data-k="__nota">' +
+      esc(PASE.nota || '') + '</div></div>';
+    $('#pasBody').innerHTML = h;
+
+    [...document.querySelectorAll('#pasPanel [data-shift]')].forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.shift === PASE.shift)));
+    pasCount();
+  }
+
+  function pasCount(){
+    const n = Object.keys(PASE.g).reduce((a, k) => a + (PASE.g[k] || []).length, 0)
+      + Object.keys(PASE.f).filter(k => (PASE.f[k] || '').trim()).length
+      + PASE.vias.filter(v => (v.t || v.loc || v.cal || v.dias)).length
+      + PASE.dren.filter(d => (d.t || d.loc || d.cal || d.deb || d.dias)).length
+      + PASE.her.filter(h => (h.t || h.loc || h.med || h.cura)).length
+      + (PASE.nota ? 1 : 0);
+    const el = $('#tabPasN');
+    if(el) el.textContent = n ? n + ' marcas' : 'sin rellenar';
+  }
+
+  function pasToggle(g, v){
+    const S = PAS_SECTIONS.find(x => x.groups.some(gg => gg.id === g));
+    const G = S && S.groups.find(gg => gg.id === g);
+    const cur = PASE.g[g] || [];
+    const i = cur.indexOf(v);
+    if(i > -1) cur.splice(i, 1);
+    else {
+      if(G && G.single) cur.length = 0;
+      cur.push(v);
+    }
+    PASE.g[g] = cur;
+    pasSave();
+  }
+
+  function pasAuto(){
+    const act = state.rows.filter(r => r.estado === 'activo');
+    const names = act.map(r => (r.med || '').toUpperCase());
+    const via = act.map(r => (r.via || '').toUpperCase());
+    const any = re => names.some(n => re.test(n));
+    const hit = [];
+    const setG = (g, v) => {
+      PASE.g[g] = PASE.g[g] || [];
+      if(PASE.g[g].indexOf(v) < 0) PASE.g[g].push(v);
+      hit.push(v);
+    };
+
+    if(any(/NUTRICION PARENTERAL/)) setG('feed', 'Parenteral central');
+    else if(via.indexOf('SONDA NASOGASTRICA') > -1) setG('feed', 'Enteral SNG');
+    if(any(/PROPOFOL|MIDAZOLAM/)) setG('sed', 'Sedación');
+    if(any(/FENTANILO|REMIFENTANILO|MORFINA|PARACETAMOL|METAMIZOL/)) setG('sed', 'Analgesia');
+    if(any(/CISATRACURIO|ROCURONIO|VECURONIO/)){
+      setG('sed', 'Bloqueo neuromuscular');
+      setG('resp', 'VMI');
+    }
+    if(any(/ENOXAPARINA|HEPARINA|BEMIPARINA/)) setG('risk', 'Tromboprofilaxis');
+    if(any(/INSULINA/)) PASE.f.feed_glu = PASE.f.feed_glu || '';
+
+    PASE.f.sed_farm = PASE.f.sed_farm || act.filter(r =>
+      /PROPOFOL|MIDAZOLAM|FENTANILO|REMIFENTANILO|MORFINA|CISATRACURIO|KETAMINA|DEXMEDETOMIDINA/i
+        .test(r.med || '')).map(r => activoDe(r.med).label).slice(0, 4).join(' · ');
+
+    pasSave();
+    pasRender();
+    toast(hit.length ? 'Añadido al pase: ' + hit.slice(0, 3).join(' · ') : 'No hay datos que autocompletar');
+  }
+
+  $('#pasAuto') && $('#pasAuto').addEventListener('click', pasAuto);
+  $('#pasClear') && $('#pasClear').addEventListener('click', () => {
+    PASE.f = {}; PASE.g = {}; PASE.vias = []; PASE.dren = []; PASE.her = []; PASE.nota = '';
+    pasSave(); pasRender(); toast('Pase vaciado');
+  });
+  $('#pasPrint') && $('#pasPrint').addEventListener('click', () => {
+    pageStyle('pas');
+    toast('Impresión del pase en A4 horizontal');
+    setTimeout(() => window.print(), 60);
+  });
+  ['#pasBed', '#pasWeight'].forEach(sel => {
+    const el = $(sel);
+    if(el) el.addEventListener('input', pasSave);
+  });
+  $('#pasPanel') && $('#pasPanel').addEventListener('click', e => {
+    const sh = e.target.closest('[data-shift]');
+    if(sh){ PASE.shift = sh.dataset.shift; pasSave(); pasRender(); return; }
+    const hch = e.target.closest('.vch[data-hr]');
+    if(hch){
+      const i = parseInt(hch.dataset.hr, 10);
+      herPick(i, hch.dataset.hk, hch.dataset.hv);
+      const cur = herRow(i).t;
+      [...hch.parentElement.querySelectorAll('.vch')].forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.hv === cur)));
+      pasCount();
+      return;
+    }
+    const hcl = e.target.closest('[data-hcls]');
+    if(hcl){ herClear(parseInt(hcl.dataset.hcls, 10)); return; }
+    const dch = e.target.closest('.vch[data-dr]');
+    if(dch){
+      const i = parseInt(dch.dataset.dr, 10), k = dch.dataset.dk;
+      drnPick(i, k, dch.dataset.dv);
+      const cur = drnRow(i)[k];
+      [...dch.parentElement.querySelectorAll('.vch')].forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.dv === cur)));
+      pasCount();
+      return;
+    }
+    const dcl = e.target.closest('[data-dcls]');
+    if(dcl){ drnClear(parseInt(dcl.dataset.dcls, 10)); return; }
+    const vch = e.target.closest('.vch[data-vr]');
+    if(vch){
+      const i = parseInt(vch.dataset.vr, 10), k = vch.dataset.vk;
+      viaPick(i, k, vch.dataset.vv);
+      const cur = viaRow(i)[k];
+      [...vch.parentElement.querySelectorAll('.vch')].forEach(b =>
+        b.setAttribute('aria-pressed', String(b.dataset.vv === cur)));
+      pasCount();
+      return;
+    }
+    const vcl = e.target.closest('[data-vcls]');
+    if(vcl){ viaClear(parseInt(vcl.dataset.vcls, 10)); return; }
+    const c = e.target.closest('.pchip');
+    if(c){ pasToggle(c.dataset.g, c.dataset.v); c.setAttribute('aria-pressed', String((PASE.g[c.dataset.g] || []).indexOf(c.dataset.v) > -1)); pasCount(); return; }
+  });
+  $('#pasPanel') && $('#pasPanel').addEventListener('input', e => {
+    const hf = e.target.closest('.dfield[data-hfr]');
+    if(hf){
+      herRow(parseInt(hf.dataset.hfr, 10))[hf.dataset.hk] = hf.textContent.trim();
+      pasSave(); pasCount(); return;
+    }
+    const df = e.target.closest('.dfield[data-dfr]');
+    if(df){
+      drnRow(parseInt(df.dataset.dfr, 10))[df.dataset.dk] = df.textContent.trim();
+      pasSave(); pasCount(); return;
+    }
+    const vd = e.target.closest('.vdays[data-vr]');
+    if(vd){
+      viaRow(parseInt(vd.dataset.vr, 10)).dias = vd.textContent.trim();
+      pasSave(); pasCount(); return;
+    }
+    const f = e.target.closest('.pf');
+    if(f){ PASE.f[f.dataset.k] = f.textContent.trim(); pasSave(); pasCount(); return; }
+    const n = e.target.closest('.pas-note');
+    if(n){ PASE.nota = n.textContent; pasSave(); pasCount(); }
+  });
+
   // vista activa: línea de tiempo | listado
   function setView(v){
     state.view = v;
-    const panel = { tl: '#tlPanel', tbl: '#tblPanel', nur: '#nurPanel' };
-    const tab = { tl: '#tabTl', tbl: '#tabTbl', nur: '#tabNur' };
-    Object.keys(panel).forEach(k => { $(panel[k]).hidden = (k !== v); });
+    const panel = { tl: '#tlPanel', tbl: '#tblPanel', nur: '#nurPanel', pas: '#pasPanel' };
+    const tab = { tl: '#tabTl', tbl: '#tabTbl', nur: '#tabNur', pas: '#tabPas' };
+    Object.keys(panel).forEach(k => { const el = $(panel[k]); if(el) el.hidden = (k !== v); });
     Object.keys(tab).forEach(k => {
       const b = $(tab[k]);
+      if(!b) return;
       b.setAttribute('aria-selected', String(k === v));
       b.tabIndex = k === v ? 0 : -1;
     });
     document.body.dataset.view = v;
+    pageStyle(v === 'nur' ? 'nur' : v === 'pas' ? 'pas' : false);
     if(v === 'tl') renderTimeline();
     else if(v === 'tbl') renderTable();
-    else renderNurse();
+    else if(v === 'nur') renderNurse();
+    else pasRender();
   }
 
-  const TABORDER = ['tl', 'tbl', 'nur'];
-  const TABID = { tl: '#tabTl', tbl: '#tabTbl', nur: '#tabNur' };
-  ['tl', 'tbl', 'nur'].forEach(v => {
+  const TABORDER = ['tl', 'tbl', 'nur', 'pas'];
+  const TABID = { tl: '#tabTl', tbl: '#tabTbl', nur: '#tabNur', pas: '#tabPas' };
+  TABORDER.forEach(v => {
     $(TABID[v]).addEventListener('click', () => setView(v));
     $(TABID[v]).addEventListener('keydown', e => {
       const i = TABORDER.indexOf(v);
       let j = -1;
-      if(e.key === 'ArrowRight') j = (i + 1) % 3;
-      else if(e.key === 'ArrowLeft') j = (i + 2) % 3;
+      const N = TABORDER.length;
+      if(e.key === 'ArrowRight') j = (i + 1) % N;
+      else if(e.key === 'ArrowLeft') j = (i + N - 1) % N;
       else if(e.key === 'Home') j = 0;
-      else if(e.key === 'End') j = 2;
+      else if(e.key === 'End') j = N - 1;
       if(j < 0) return;
       e.preventDefault(); setView(TABORDER[j]); $(TABID[TABORDER[j]]).focus();
     });
@@ -2934,17 +3533,19 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
   $('#nurNow').addEventListener('click', nurNow);
   function pageStyle(nurse){
     let st = document.getElementById('pageOrient');
-    const land = state.printOrient === 'land';
-    document.body.classList.toggle('orient-land', !!nurse && land);
+    const isPas = nurse === 'pas';
+    const land = isPas ? false : state.printOrient === 'land';
+    document.body.classList.toggle('orient-land', nurse === 'nur' && land);
+    document.body.classList.toggle('view-pas', isPas);
     if(nurse){
       if(!st){
         st = document.createElement('style');
         st.id = 'pageOrient';
         document.head.appendChild(st);
       }
-      st.textContent = land
-        ? '@page{size:A4 landscape;margin:8mm 8mm}'
-        : '@page{size:A4 portrait;margin:7mm 6mm}';
+      st.textContent = isPas
+        ? '@page{size:A4 landscape;margin:7mm 7mm}'
+        : (land ? '@page{size:A4 landscape;margin:8mm 8mm}' : '@page{size:A4 portrait;margin:7mm 6mm}');
     } else if(st){
       st.remove();
     }
@@ -2958,9 +3559,10 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     toast('En el diálogo de impresión: escala 80 % y desactiva «Ajustar a la página»');
     setTimeout(() => window.print(), 60);
   });
-  window.addEventListener('beforeprint', () => pageStyle(state.view === 'nur'));
-  window.addEventListener('afterprint', () => { if(state.view !== 'nur') pageStyle(false); });
+  window.addEventListener('beforeprint', () => pageStyle(state.view === 'nur' ? 'nur' : state.view === 'pas' ? 'pas' : false));
+  window.addEventListener('afterprint', () => { if(state.view !== 'nur' && state.view !== 'pas') pageStyle(false); });
   nurNow();
+  pasLoad();
   $('#chartFilter').addEventListener('click', e => {
     const b = e.target.closest('[data-clear]');
     if(!b) return;
