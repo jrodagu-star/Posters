@@ -794,15 +794,15 @@
   .ps.red{border-left-color:var(--red)}
   .ps-h{display:flex;align-items:baseline;gap:7px;margin-bottom:6px}
   .ps-n{font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--faint)}
-  .ps-t{font-family:var(--disp);font-size:13.5px;font-weight:600;letter-spacing:.005em;line-height:1.1;
+  .ps-t{font-family:var(--disp);font-size:14.5px;font-weight:600;letter-spacing:.005em;line-height:1.1;
     text-transform:uppercase}
   .ps-hint{margin-left:auto;font-family:var(--mono);font-size:7px;letter-spacing:.06em;
     text-transform:uppercase;color:var(--faint);white-space:nowrap}
-  .pc{display:flex;flex-wrap:wrap;gap:4px 5px;margin:0 0 2px}
-  .pchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--rule);
-    background:#FCFDFB;padding:2px 6px 2px 4px;font-family:var(--sans);font-size:10.5px;color:var(--ink-2);
+  .pc{display:flex;flex-wrap:wrap;gap:6px 6px;margin:0 0 3px}
+  .pchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--rule);
+    background:#FCFDFB;padding:4px 9px 4px 6px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2);
     cursor:pointer;line-height:1.25;border-radius:1px}
-  .pchip i{width:8px;height:8px;border:1px solid #A9B3AB;display:block;flex:0 0 auto}
+  .pchip i{width:10px;height:10px;border:1px solid #A9B3AB;display:block;flex:0 0 auto}
   .pchip:hover{border-color:var(--green-2)}
   .pchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
   .pchip[aria-pressed="true"] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
@@ -838,21 +838,21 @@
     .ps{padding:4px 6px 5px;border-left-width:2px}
     .ps.half{grid-column:span 1}
     .ps.w2{grid-column:span 2}
-    .ps-t{font-size:8.6pt}
+    .ps-t{font-size:9.6pt}
     .ps-n{font-size:6pt}
     .ps-hint{display:none}
     .ps-h{margin-bottom:3px}
-    .pchip{font-size:6.6pt;padding:0 3px;gap:2px;border-color:#999}
-    .pchip i{width:6px;height:6px;border-color:#666}
+    .pchip{font-size:8pt;padding:1px 4px;gap:3px;border-color:#999}
+    .pchip i{width:7px;height:7px;border-color:#666}
     .pchip[aria-pressed="true"]{background:#111!important;color:#fff!important;border-color:#111!important;
       -webkit-print-color-adjust:exact;print-color-adjust:exact}
     .pchip[aria-pressed="true"] i{background:#fff;border-color:#fff;box-shadow:inset 0 0 0 1.5px #111}
-    .pc{gap:2px 3px}
+    .pc{gap:3px 4px}
     .pfd{font-size:5.4pt;gap:1px}
     .pfields{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:2px 5px}
     .pfd .pf{font-size:7pt;min-height:11px;border-bottom-color:#888}
     .pas-note{min-height:38px;font-size:7pt;padding:3px 4px}
-    .vtb{grid-template-columns:4% 26% 12% 30% 16% 12%;border-top:1px solid #000;margin-top:2px}
+    .vtb{grid-template-columns:4% 26% 8% 8% 28% 14% 12%;border-top:1px solid #000;margin-top:2px}
     .vth-g{border-left:1px solid #000}
     .vc-t{border-left:1px solid #999;align-content:center}
     .vgrp{gap:1px;align-items:center}
@@ -879,7 +879,7 @@
   }
 
   /* ---- tabla de vias: 6 filas seleccionables ---- */
-  .vtb{display:grid;grid-template-columns:22px minmax(0,.78fr) minmax(0,.38fr) minmax(0,.66fr) minmax(0,.30fr) 48px;
+  .vtb{display:grid;grid-template-columns:22px minmax(0,.84fr) minmax(0,.26fr) minmax(0,.26fr) minmax(0,.66fr) minmax(0,.30fr) 48px;
     border-top:1px solid var(--ink);margin-top:7px}
   .vth-g{border-left:1px solid var(--ink)}
   .htb{grid-template-columns:22px minmax(0,1.05fr) minmax(0,1fr) minmax(0,.5fr) minmax(0,1fr)}
@@ -888,6 +888,8 @@
     font-size:9.5px;padding:0 2px;outline:0;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
   .dfield:focus{background:#F5FAF6;border-bottom-color:var(--green)}
   .vc-t,.vc-loc{align-content:flex-start;gap:2px 3px}
+  .vc-cal{justify-content:center;align-content:center;gap:2px}
+  .vc-cal .vch{padding:0 4px}
   .vc-t{border-left:1px solid var(--rule-soft)}
   .vgrp{display:flex;flex-wrap:wrap;gap:2px 3px;align-items:center;width:100%}
   .vgrp+.vgrp{margin-top:2px;border-top:1px dotted var(--rule);padding-top:2px}
@@ -3105,7 +3107,8 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
   const PAS_KEY = 'trn.pase.v1';
   const PASE = { f: {}, g: {}, vias: [], dren: [], her: [], shift: 'dia', nota: '' };
   const VIA_ACCESO = ['Central', 'PICC', 'Reservorio', 'Diálisis', 'Introductor', 'Periférica', 'Arterial'];
-  const VIA_CAL = ['24 G', '22 G', '20 G', '18 G', '16 G', '14 G', '7 Fr', '8,5 Fr'];
+  const VIA_CAL_G = ['24', '22', '20', '18', '16', '14'];
+  const VIA_CAL_F = ['7', '8,5'];
   const VIA_LOC = ['Yugular', 'Subclavia', 'Femoral', 'Radial', 'Antebrazo', 'Mano'];
   const VIA_LADO = ['Derecho', 'Izquierdo'];
   const VIA_MAX = 6;
@@ -3141,7 +3144,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     pasSave(); pasRender();
   }
   function viaRow(i){
-    while(PASE.vias.length <= i) PASE.vias.push({ t: '', cal: '', loc: '', lado: '', dias: '' });
+    while(PASE.vias.length <= i) PASE.vias.push({ t: '', calg: '', calf: '', loc: '', lado: '', dias: '' });
     return PASE.vias[i];
   }
   function viaPick(i, k, v){
@@ -3150,15 +3153,15 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     pasSave();
   }
   function viaClear(i){
-    if(PASE.vias[i]) PASE.vias[i] = { t: '', cal: '', loc: '', lado: '', dias: '' };
+    if(PASE.vias[i]) PASE.vias[i] = { t: '', calg: '', calf: '', loc: '', lado: '', dias: '' };
     pasSave(); pasRender();
   }
   function viaEnsure(i){
-    while(PASE.vias.length <= i) PASE.vias.push({ t: '', loc: '', lado: '', cal: '', dias: '' });
+    while(PASE.vias.length <= i) PASE.vias.push({ t: '', calg: '', calf: '', loc: '', lado: '', dias: '' });
     return PASE.vias[i];
   }
   function viaAdd(t){
-    PASE.vias.push({ t: t || '', loc: '', cal: '', dias: '' });
+    PASE.vias.push({ t: t || '', calg: '', calf: '', loc: '', lado: '', dias: '' });
     pasSave(); pasRender();
     const rows = document.querySelectorAll('#pasPanel .pvr[data-r]');
     const last = rows[rows.length - 1];
@@ -3223,7 +3226,12 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
         const o = JSON.parse(raw);
         PASE.f = o.f || {}; PASE.g = o.g || {};
         PASE.vias = (Array.isArray(o.vias) ? o.vias : []).map(v => {
-          const r = Object.assign({ t: '', cal: '', loc: '', lado: '', dias: '' }, v);
+          const r = Object.assign({ t: '', calg: '', calf: '', loc: '', lado: '', dias: '' }, v);
+          if(r.cal){
+            const mm = /^(\d+(?:,\d+)?)\s*(G|Fr)$/.exec(r.cal);
+            if(mm){ if(mm[2] === 'G') r.calg = mm[1]; else r.calf = mm[1]; }
+            delete r.cal;
+          }
           const m = /^(Yugular|Subclavia|Femoral|Radial) (D|I)$/.exec(r.loc || '');
           if(m && !r.lado){ r.loc = m[1]; r.lado = m[2] === 'D' ? 'Derecho' : 'Izquierdo'; }
           return r;
@@ -3320,9 +3328,9 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       }
       if(S.id === 'via'){
         const rows = PASE.vias.slice();
-        while(rows.length < VIA_MAX) rows.push({ t: '', cal: '', loc: '', lado: '', dias: '' });
+        while(rows.length < VIA_MAX) rows.push({ t: '', calg: '', calf: '', loc: '', lado: '', dias: '' });
         o += '<div class="vtb"><div class="vth">Nº</div>' +
-          '<div class="vth vth-g">Acceso</div><div class="vth">Calibre</div>' +
+          '<div class="vth vth-g">Acceso</div><div class="vth">Cal. G</div><div class="vth">Cal. Fr</div>' +
           '<div class="vth vth-g">Localización</div><div class="vth">Lado</div><div class="vth">Días</div>';
         rows.slice(0, VIA_MAX).forEach((v, i) => {
           const chip = (k, list) => list.map(x =>
@@ -3330,7 +3338,8 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
             ' aria-pressed="' + (v[k] === x) + '"><i></i>' + esc(x) + '</button>').join('');
           o += '<div class="vn">' + (i + 1) + '</div>';
           o += '<div class="vc vc-t">' + chip('t', VIA_ACCESO) + '</div>';
-          o += '<div class="vc">' + chip('cal', VIA_CAL) + '</div>';
+          o += '<div class="vc vc-cal">' + chip('calg', VIA_CAL_G) + '</div>';
+          o += '<div class="vc vc-cal">' + chip('calf', VIA_CAL_F) + '</div>';
           o += '<div class="vc vc-loc">' + chip('loc', VIA_LOC) + '</div>';
           o += '<div class="vc vc-t">' + chip('lado', VIA_LADO) + '</div>';
           o += '<div class="vc"><span class="vdays" contenteditable="true" spellcheck="false" data-vr="' + i +
