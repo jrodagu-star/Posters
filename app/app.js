@@ -329,7 +329,7 @@ const HERRAMIENTAS = [
     id: 'tratamientos',
     title: 'Tratamientos',
     description: 'Hoja de medicación: pega el listado de la historia clínica y revisa activos, horarios, línea de tiempo, la hoja de enfermería y el pase de turno.',
-    path: '../biblioteca/assets/herramientas/tratamientos.html?v=20261221b',
+    path: '../biblioteca/assets/herramientas/tratamientos.html?v=20261221c',
     audiences: ['medicina']
   },
   {
