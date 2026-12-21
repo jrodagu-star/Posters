@@ -373,6 +373,8 @@
   .nur-add{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.02em;
     border:1px solid var(--rule);padding:1px 4px;margin:0 3px 2px 0;background:#F6F8F5;white-space:nowrap}
   .nur-add.warn{border-color:#D9C3A3;background:#FBF4EA;color:var(--amber)}
+  .nur-rate{font-family:var(--mono);font-size:11px;font-weight:500}
+  .nur-rate em{display:block;font-style:normal;font-size:8.5px;color:var(--faint);letter-spacing:.04em;margin-top:1px}
   .nur-obs{font-size:10px;color:var(--ink-2);max-width:230px}
   .nur-obs:empty::before{content:"—";color:var(--faint)}
   .nur-scroll-hint{display:none;margin:0 0 6px;font-family:var(--mono);font-size:8.5px;
@@ -832,7 +834,7 @@
     .pas-f input{border-bottom-color:#666;font-size:8pt;width:52px}
     .pas-f{font-size:6pt}
     .pas-meta{font-size:6.4pt;padding:3px 0 0;gap:4px 12px}
-    .pas-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:5px}
+    .pas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px}
     .ps{padding:4px 6px 5px;border-left-width:2px}
     .ps.half{grid-column:span 1}
     .ps.w2{grid-column:span 2}
@@ -850,12 +852,12 @@
     .pfields{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:2px 5px}
     .pfd .pf{font-size:7pt;min-height:11px;border-bottom-color:#888}
     .pas-note{min-height:38px;font-size:7pt;padding:3px 4px}
-    .vtb{grid-template-columns:4% 21% 11% 21% 35% 8%;border-top:1px solid #000;margin-top:2px}
+    .vtb{grid-template-columns:4% 26% 12% 30% 16% 12%;border-top:1px solid #000;margin-top:2px}
     .vth-g{border-left:1px solid #000}
     .vc-t{border-left:1px solid #999;align-content:center}
     .vgrp{gap:1px;align-items:center}
     .vgrp+.vgrp{padding-top:1px;margin-top:1px;border-top:1px dotted #999}
-    .dtb{grid-template-columns:4% 27% 27% 22% 13% 7%}
+    .dtb{grid-template-columns:4% 32% 34% 20% 10%}
     .htb{grid-template-columns:4% 29% 27% 12% 28%}
     .dfield{min-height:15pt;font-size:6.2pt;border-bottom:1px solid #999}
     .vth{font-size:4.6pt;padding:1px 2px;border-bottom:1px solid #000;letter-spacing:.02em}
@@ -877,11 +879,11 @@
   }
 
   /* ---- tabla de vias: 6 filas seleccionables ---- */
-  .vtb{display:grid;grid-template-columns:22px minmax(0,.62fr) minmax(0,.34fr) minmax(0,.5fr) minmax(0,1.05fr) 48px;
+  .vtb{display:grid;grid-template-columns:22px minmax(0,.78fr) minmax(0,.38fr) minmax(0,.66fr) minmax(0,.30fr) 48px;
     border-top:1px solid var(--ink);margin-top:7px}
   .vth-g{border-left:1px solid var(--ink)}
   .htb{grid-template-columns:22px minmax(0,1.05fr) minmax(0,1fr) minmax(0,.5fr) minmax(0,1fr)}
-  .dtb{grid-template-columns:22px minmax(0,.85fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.5fr) 46px}
+  .dtb{grid-template-columns:22px minmax(0,.9fr) minmax(0,1.15fr) minmax(0,.7fr) 46px}
   .dfield{flex:1 1 auto;min-width:22px;border-bottom:1px dotted #B7C1B9;min-height:14px;
     font-size:9.5px;padding:0 2px;outline:0;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
   .dfield:focus{background:#F5FAF6;border-bottom-color:var(--green)}
@@ -941,9 +943,13 @@
     .nur-t,.nur-grid{font-size:8px}
 
     /* ---- escala de impresion legible (grande) ---- */
+    .nur-rate em{color:#3D4741!important}
     .nur-inf td em{color:#3D4741!important}
     .nur-inf .mono{color:var(--ink)}
     .sg-start{color:var(--ink)}
+    .nur-rate,.nur-rate em{font-size:inherit}
+    .nur-rate{hyphens:none;-webkit-hyphens:none;word-break:normal}
+    .nur-rate em{display:block;line-height:1.2}
     .nur-inf td,.nur-inf th{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal!important;
       overflow-wrap:break-word}
 
@@ -2850,6 +2856,19 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     const m = nm.match(/(SUERO\s+(?:CLORURO\s+SODICO|GLUCOSADO)[^,;]*?\d[\d\.]*\s*ml[^,;]*|ISOPLASMAL[^,;]*|GELASPAN[^,;]*|NOVASOURCE[^,;]*)/i);
     return m ? m[1].replace(/\s+/g, ' ').trim() : '';
   }
+  function rateDe(r){
+    const txt = (r.obs || '') + ' ' + (r.pauta || '');
+    let m = txt.match(/(?:velocidad\s*(?:m[áa]xima)?|hasta|m[áa]ximo)\s*:?\s*(\d+(?:[.,]\d+)?)\s*(?:cc|ml)\s*\/\s*h/i);
+    if(m) return { v: numF(m[1]), src: 'texto' };
+    m = txt.match(/(\d+(?:[.,]\d+)?)\s*(?:cc|ml)\s*\/\s*h/i);
+    if(m && !/diuresis/i.test(txt)) return { v: numF(m[1]), src: 'texto' };
+    m = txt.match(/(?:pasar|pase|administrar)\s+(?:en|durante)\s+(\d+)\s*horas?/i);
+    if(m){
+      const vol = volDe(r.diluyente) || volDe(r.med);
+      if(vol) return { v: Math.round(vol / parseInt(m[1], 10) * 10) / 10, src: 'calc' };
+    }
+    return null;
+  }
   function concDe(drugTxt, vol){
     if(!vol) return '';
     const m = (drugTxt || '').match(/([\d\.,]+)\s*(mg|g|mcg|µg|ug|UI|mEq)\b/i);
@@ -3085,21 +3104,15 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
   // ================= PASE DE TURNO =================
   const PAS_KEY = 'trn.pase.v1';
   const PASE = { f: {}, g: {}, vias: [], dren: [], her: [], shift: 'dia', nota: '' };
-  const VIA_TIPOS = [
-    { id: 'central', lab: 'Acceso central', opts: ['Central', 'PICC', 'Reservorio', 'Diálisis', 'Introductor'] },
-    { id: 'perif', lab: 'Acceso periférico', opts: ['Periférica', 'Arterial'] }
-  ];
+  const VIA_ACCESO = ['Central', 'PICC', 'Reservorio', 'Diálisis', 'Introductor', 'Periférica', 'Arterial'];
   const VIA_CAL = ['24 G', '22 G', '20 G', '18 G', '16 G', '14 G', '7 Fr', '8,5 Fr'];
-  const VIA_LOC = [
-    { lab: 'Centrales', opts: ['Yugular D', 'Yugular I', 'Subclavia D', 'Subclavia I', 'Femoral D', 'Femoral I'] },
-    { lab: 'Periféricas', opts: ['Radial D', 'Radial I', 'Antebrazo', 'Mano'] }
-  ];
+  const VIA_LOC = ['Yugular', 'Subclavia', 'Femoral', 'Radial', 'Antebrazo', 'Mano'];
+  const VIA_LADO = ['Derecho', 'Izquierdo'];
   const VIA_MAX = 6;
   const HER_MAX = 3;
   const HER_TIPOS = ['UPP', 'Quirúrgica', 'Traumática', 'Quemadura', 'Cura pendiente'];
   const DRN_MAX = 4;
   const DRN_TIPOS = ['Aspirativo', 'Gravitatorio', 'Redón', 'Blake', 'Torácico', 'Levine'];
-  const DRN_CAL = ['8 Fr', '10 Fr', '12 Fr', '14 Fr', '16 Fr', '18 Fr', '20 Fr', '24 Fr', '28 Fr', '32 Fr'];
 
   function herRow(i){
     while(PASE.her.length <= i) PASE.her.push({ t: '', loc: '', med: '', cura: '' });
@@ -3115,7 +3128,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     pasSave(); pasRender();
   }
   function drnRow(i){
-    while(PASE.dren.length <= i) PASE.dren.push({ t: '', loc: '', cal: '', deb: '', dias: '' });
+    while(PASE.dren.length <= i) PASE.dren.push({ t: '', loc: '', deb: '', dias: '' });
     return PASE.dren[i];
   }
   function drnPick(i, k, v){
@@ -3124,11 +3137,11 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     pasSave();
   }
   function drnClear(i){
-    if(PASE.dren[i]) PASE.dren[i] = { t: '', loc: '', cal: '', deb: '', dias: '' };
+    if(PASE.dren[i]) PASE.dren[i] = { t: '', loc: '', deb: '', dias: '' };
     pasSave(); pasRender();
   }
   function viaRow(i){
-    while(PASE.vias.length <= i) PASE.vias.push({ t: '', cal: '', loc: '', dias: '' });
+    while(PASE.vias.length <= i) PASE.vias.push({ t: '', cal: '', loc: '', lado: '', dias: '' });
     return PASE.vias[i];
   }
   function viaPick(i, k, v){
@@ -3137,11 +3150,11 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
     pasSave();
   }
   function viaClear(i){
-    if(PASE.vias[i]) PASE.vias[i] = { t: '', cal: '', loc: '', dias: '' };
+    if(PASE.vias[i]) PASE.vias[i] = { t: '', cal: '', loc: '', lado: '', dias: '' };
     pasSave(); pasRender();
   }
   function viaEnsure(i){
-    while(PASE.vias.length <= i) PASE.vias.push({ t: '', loc: '', cal: '', dias: '' });
+    while(PASE.vias.length <= i) PASE.vias.push({ t: '', loc: '', lado: '', cal: '', dias: '' });
     return PASE.vias[i];
   }
   function viaAdd(t){
@@ -3208,7 +3221,13 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       const raw = localStorage.getItem(PAS_KEY);
       if(raw){
         const o = JSON.parse(raw);
-        PASE.f = o.f || {}; PASE.g = o.g || {}; PASE.vias = Array.isArray(o.vias) ? o.vias : [];
+        PASE.f = o.f || {}; PASE.g = o.g || {};
+        PASE.vias = (Array.isArray(o.vias) ? o.vias : []).map(v => {
+          const r = Object.assign({ t: '', cal: '', loc: '', lado: '', dias: '' }, v);
+          const m = /^(Yugular|Subclavia|Femoral|Radial) (D|I)$/.exec(r.loc || '');
+          if(m && !r.lado){ r.loc = m[1]; r.lado = m[2] === 'D' ? 'Derecho' : 'Izquierdo'; }
+          return r;
+        });
         PASE.dren = Array.isArray(o.dren) ? o.dren : [];
         PASE.her = Array.isArray(o.her) ? o.her : [];
         PASE.shift = o.shift || 'dia'; PASE.nota = o.nota || '';
@@ -3281,10 +3300,9 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       }
       if(S.id === 'drn'){
         const rows = PASE.dren.slice();
-        while(rows.length < DRN_MAX) rows.push({ t: '', loc: '', cal: '', deb: '', dias: '' });
+        while(rows.length < DRN_MAX) rows.push({ t: '', loc: '', deb: '', dias: '' });
         o += '<div class="vtb dtb"><div class="vth">Nº</div><div class="vth vth-g">Tipo</div>' +
-          '<div class="vth">Localización</div><div class="vth">Calibre</div>' +
-          '<div class="vth">Débito</div><div class="vth">Días</div>';
+          '<div class="vth">Localización</div><div class="vth">Débito</div><div class="vth">Días</div>';
         rows.slice(0, DRN_MAX).forEach((v, i) => {
           const chip = (k, list) => list.map(x =>
             '<button type="button" class="vch" data-dr="' + i + '" data-dk="' + k + '" data-dv="' + esc(x) + '"' +
@@ -3294,7 +3312,6 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
           o += '<div class="vn">' + (i + 1) + '</div>';
           o += '<div class="vc vc-t">' + chip('t', DRN_TIPOS) + '</div>';
           o += '<div class="vc">' + fld('loc', 'fosa ilíaca D') + '</div>';
-          o += '<div class="vc">' + chip('cal', DRN_CAL) + '</div>';
           o += '<div class="vc">' + fld('deb', 'mL/24 h') + '</div>';
           o += '<div class="vc">' + fld('dias', 'días') +
             '<button type="button" class="vcls" data-dcls="' + i + '" title="Vaciar fila">×</button></div>';
@@ -3303,26 +3320,19 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
       }
       if(S.id === 'via'){
         const rows = PASE.vias.slice();
-        while(rows.length < VIA_MAX) rows.push({ t: '', cal: '', loc: '', dias: '' });
+        while(rows.length < VIA_MAX) rows.push({ t: '', cal: '', loc: '', lado: '', dias: '' });
         o += '<div class="vtb"><div class="vth">Nº</div>' +
-          VIA_TIPOS.map(G => '<div class="vth vth-g">' + G.lab + '</div>').join('') +
-          '<div class="vth">Calibre</div><div class="vth vth-g">Localización</div><div class="vth">Días</div>';
+          '<div class="vth vth-g">Acceso</div><div class="vth">Calibre</div>' +
+          '<div class="vth vth-g">Localización</div><div class="vth">Lado</div><div class="vth">Días</div>';
         rows.slice(0, VIA_MAX).forEach((v, i) => {
           const chip = (k, list) => list.map(x =>
             '<button type="button" class="vch" data-vr="' + i + '" data-vk="' + k + '" data-vv="' + esc(x) + '"' +
             ' aria-pressed="' + (v[k] === x) + '"><i></i>' + esc(x) + '</button>').join('');
           o += '<div class="vn">' + (i + 1) + '</div>';
-          VIA_TIPOS.forEach(G => {
-            o += '<div class="vc vc-t">' + G.opts.map(x =>
-              '<button type="button" class="vch" data-vr="' + i + '" data-vk="t" data-vv="' + esc(x) + '"' +
-              ' aria-pressed="' + (v.t === x) + '"><i></i>' + esc(x) + '</button>').join('') + '</div>';
-          });
+          o += '<div class="vc vc-t">' + chip('t', VIA_ACCESO) + '</div>';
           o += '<div class="vc">' + chip('cal', VIA_CAL) + '</div>';
-          o += '<div class="vc vc-loc">' + VIA_LOC.map(G =>
-            '<span class="vgrp"><em>' + G.lab + '</em>' + G.opts.map(x =>
-              '<button type="button" class="vch" data-vr="' + i + '" data-vk="loc" data-vv="' + esc(x) + '"' +
-              ' aria-pressed="' + (v.loc === x) + '"><i></i>' + esc(x) + '</button>').join('') +
-            '</span>').join('') + '</div>';
+          o += '<div class="vc vc-loc">' + chip('loc', VIA_LOC) + '</div>';
+          o += '<div class="vc vc-t">' + chip('lado', VIA_LADO) + '</div>';
           o += '<div class="vc"><span class="vdays" contenteditable="true" spellcheck="false" data-vr="' + i +
             '">' + esc(v.dias || '') + '</span>' +
             '<button type="button" class="vcls" data-vcls="' + i + '" title="Vaciar fila">×</button></div>';
@@ -3423,7 +3433,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
   });
   $('#pasPrint') && $('#pasPrint').addEventListener('click', () => {
     pageStyle('pas');
-    toast('Impresión del pase en A4 horizontal');
+    toast('Impresión del pase en A4 vertical');
     setTimeout(() => window.print(), 60);
   });
   ['#pasBed', '#pasWeight'].forEach(sel => {
@@ -3544,7 +3554,7 @@ CONFIRMADO	MEROPENEM vial 1 g	1 g	C/8	8-16-24	INTRAVENOSA	…"></textarea>
         document.head.appendChild(st);
       }
       st.textContent = isPas
-        ? '@page{size:A4 landscape;margin:7mm 7mm}'
+        ? '@page{size:A4 portrait;margin:7mm 6mm}'
         : (land ? '@page{size:A4 landscape;margin:8mm 8mm}' : '@page{size:A4 portrait;margin:7mm 6mm}');
     } else if(st){
       st.remove();
