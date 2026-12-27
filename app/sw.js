@@ -2,7 +2,7 @@
  * Network-first: al estar online siempre intenta traer la versión nueva.
  * Al desplegar, cambia CACHE_VERSION para invalidar cachés antiguas.
  */
-const CACHE_VERSION = 'posters-v20261227a';
+const CACHE_VERSION = 'posters-v20261227b';
 const SHELL_URLS = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const SHELL_URLS = [
   './app.js?v=20261227a',
   './sw-register.js?v=20261101a',
   './manifest.webmanifest',
-  '../biblioteca/biblioteca.js?v=20261101a'
+  '../biblioteca/biblioteca.js?v=20261227a'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,7 +1,7 @@
 ﻿window.BIBLIOTECA_DATA = {
   "kind": "dashboard_medicina_biblioteca",
   "version": 2,
-  "revision": "20261024b",
+  "revision": "20261227a",
   "exportedAt": "2026-09-25T08:00:00.000Z",
   "tree": {
     "id": "f-1",
@@ -1311,6 +1311,17 @@
             "audience": "medicina"
           },
           {
+            "id": "p-sindromes-hipertermicos-2",
+            "type": "file",
+            "title": "Síndromes hipertérmicos 2",
+            "path": "../biblioteca/assets/intoxicaciones/sindromes-hipertermicos-2.pdf",
+            "ext": ".pdf",
+            "specialty": "Intoxicaciones",
+            "breadcrumb": "Intoxicaciones / Síndromes hipertérmicos 2",
+            "source": "asset",
+            "audiences": ["medicina", "enfermeria"]
+          },
+          {
             "id": "p-terapia-emulsion-lipidica",
             "type": "file",
             "title": "Terapia con emulsión lipídica",
@@ -1322,9 +1333,9 @@
             "audience": "medicina"
           }
         ],
-        "file_count": 2
+        "file_count": 3
       }
     ],
-    "file_count": 101
+    "file_count": 102
   }
 };
