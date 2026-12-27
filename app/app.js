@@ -333,6 +333,13 @@ const HERRAMIENTAS = [
     audiences: ['medicina']
   },
   {
+    id: 'microbiologia-clinica',
+    title: 'Microbiología clínica',
+    description: 'Antibiograma interactivo, pruebas diagnósticas, clasificación de gérmenes y perfil de resistencias.',
+    path: '../biblioteca/assets/herramientas/microbiologia-clinica.html?v=20261227a',
+    audiences: ['medicina']
+  },
+  {
     id: 'edicion',
     title: 'Edición',
     description: 'Gestionar carpetas, pósteres y guardar la biblioteca.',
