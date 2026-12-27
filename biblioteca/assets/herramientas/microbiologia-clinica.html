@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antibiograma interactivo · Sensibilidad antibiótica por familia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F4F1;
+  --panel:#FDFDFC;
+  --ink:#20242E;
+  --ink-soft:#5A5F6B;
+  --line:#D8DAD4;
+  --violet:#573E86;
+  --violet-soft:#EDE8F6;
+  --s-bg:#DCEFE3;
+  --s:#1E8A4F; --s-bg:#E1F2E7; --s-border:#9CC9AC;
+  --i:#9A6E00; --i-bg:#FBF0D3; --i-border:#D9BE7A;
+  --r:#BE3A3A; --r-bg:#F8E2DF; --r-border:#D69B97;
+  --v:#4A6E9C; --v-bg:#E5EDF7; --v-border:#A7BEDB;
+  --na:#9AA0A8; --na-bg:#EDEEEC; --na-border:#D5D7D2;
+  --fam-tint:#F7F6FA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans',system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(87,62,134,.07), transparent 60%),
+    var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.5;
+}
+.wrap{max-width:1680px;margin:0 auto;padding:20px 18px 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);grid-template-areas:"table side";gap:18px;align-items:start}
+
+/* ---------- Cabecera ---------- */
+header.masthead{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.brand .eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--violet);display:flex;align-items:center;gap:8px;margin-bottom:6px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--violet);display:inline-block}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--violet)}
+.brand p{color:var(--ink-soft);max-width:56ch;margin-top:8px;font-size:14px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.legend .chip{
+  display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;
+}
+.legend .dot{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;border:1px solid transparent}
+.dot.s{background:var(--s-bg);color:var(--s);border-color:var(--s-border)}
+.dot.i{background:var(--i-bg);color:var(--i);border-color:var(--i-border)}
+.dot.r{background:var(--r-bg);color:var(--r);border-color:var(--r-border)}
+.dot.v{background:var(--v-bg);color:var(--v);border-color:var(--v-border)}
+.dot.na{background:var(--na-bg);color:var(--na);border-color:var(--na-border)}
+
+/* ---------- Barra de controles ---------- */
+.controls{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;margin-bottom:14px;position:relative;z-index:5;
+}
+.controls .sep{width:1px;height:26px;background:var(--line)}
+.searchbox{position:relative;flex:1 1 220px;min-width:200px;max-width:320px}
+.searchbox svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--ink-soft)}
+.searchbox input{
+  width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);
+  padding:8px 10px 8px 32px;font:inherit;font-size:13.5px;color:var(--ink);
+}
+.searchbox input:focus{outline:2px solid var(--violet);outline-offset:1px;border-color:var(--violet)}
+.fgroup{display:flex;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px}
+.fgroup button{
+  border:0;background:transparent;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:7px;
+  cursor:pointer;color:var(--ink-soft);white-space:nowrap;
+}
+.fgroup button[aria-pressed="true"]{background:var(--violet);color:#fff;font-weight:500}
+.fgroup button:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.tool{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--paper);
+  border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;
+}
+.tool:hover{border-color:var(--violet);color:var(--violet)}
+.tool:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.tool svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+.count-note{font-size:12px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace}
+
+/* ---------- Tarjetas de pruebas e inmunosupresion ---------- */
+.germlab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:10px 0 6px}
+.germchips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.germchip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;background:var(--paper);color:var(--ink)}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.dcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.dcard.immu{border-color:#7c3aed;background:#f6f1fd}
+.dcard h4{font-family:'Fraunces',serif;font-size:14.5px;font-weight:600;margin:0 0 3px}
+.dcard .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;border-radius:5px;padding:1px 6px;margin-bottom:5px;color:#fff;background:var(--ink-soft)}
+.dcard .tag.pcr{background:#7c3aed}.dcard .tag.cult{background:#1F7A6A}.dcard .tag.ag{background:#C2622A}.dcard .tag.img{background:#475569}
+.dcard .smp{font-size:12px;color:var(--ink);margin:2px 0}
+.dcard .smp b{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.dcard .dsc{font-size:12.5px;color:var(--ink-soft)}
+.immu-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--paper)}
+.immu-lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.immu-chips{display:flex;flex-wrap:wrap;gap:6px}
+.immu-chips label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;background:var(--paper);transition:all .12s ease}
+.immu-chips label:has(input:checked){border-color:#7c3aed;background:#f1eafd;color:#5b21b6;font-weight:500}
+.immu-chips input{accent-color:#7c3aed;width:14px;height:14px}
+#immu-badge{display:none;margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:#f1eafd;border:1px solid #7c3aed;color:#5b21b6;font-size:13.5px;font-weight:600}
+#immu-badge.on{display:block}
+.esp-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--paper)}
+.esp-box .immu-chips label:has(input:checked){border-color:#0e7490;background:#e5f6fb;color:#0e7490}
+.esp-box .immu-chips input{accent-color:#0e7490}
+#esp-badge{display:none;margin:6px 0 0;padding:8px 12px;border-radius:10px;background:#e5f6fb;border:1px solid #0e7490;color:#0e7490;font-size:13.5px;font-weight:600}
+#esp-badge.on{display:block}
+.dcard.esp{border-color:#0e7490;background:#eff9fd}
+.dcard .tag.esp{background:#0e7490}
+
+/* ---------- Columnas de peticiones ---------- */
+.cardcols{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.cardcol{flex:1 1 240px;min-width:230px}
+.cardcol>.col-lab{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);border-bottom:2px solid var(--line);padding-bottom:4px;margin:0 0 8px;display:flex;justify-content:space-between}
+.cardcol>.col-lab b{color:var(--ink)}
+.cardcol .dcard{margin-bottom:8px}
+
+/* ---------- Tarjetas de familia (clasificacion) ---------- */
+.taxhero{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.taxhero .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.taxhero button.f{padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font:inherit;font-size:13px;color:var(--ink-soft)}
+.taxhero button.f.active{background:var(--ink);color:#F2F1EC;border-color:var(--ink);font-weight:600}
+.famcard{border-radius:14px;border:1px solid var(--line);background:var(--paper);margin-bottom:12px;overflow:hidden}
+.famcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.famcard>summary::-webkit-details-marker{display:none}
+.famcard>summary::after{content:'▸';margin-left:auto;color:var(--ink-soft);transition:transform .15s ease}
+.famcard[open]>summary::after{transform:rotate(90deg)}
+.famcard>summary .fm-ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
+.famcard>summary .fm-tt{flex:1;min-width:0}
+.famcard>summary .fm-tt b{display:block;font-family:'Fraunces',serif;font-size:17px;font-weight:600;color:var(--ink)}
+.famcard>summary .fm-tt span{display:block;font-size:12.5px;color:var(--ink-soft)}
+.famcard>summary .fm-n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);flex:none}
+.famcard[open]>summary{border-bottom:1px solid var(--line)}
+.fambody{padding:12px 14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;align-items:start}
+.gcol{border-radius:11px;padding:11px 12px;border:1.5px solid var(--gc);background:color-mix(in srgb,var(--gc) 6%,#fff)}
+.gcol>.ghead{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gc);margin-bottom:6px}
+.gbadges{display:flex;gap:4px;margin-bottom:7px}
+.gram{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.1em;padding:2px 8px;border-radius:999px}
+.gram.gpos{background:#b91c1c;color:#fff}
+.gram.gneg{background:#1d4ed8;color:#fff}
+.gram.alt{background:#e5e7eb;color:#374151}
+.gcol .sp{display:flex;align-items:baseline;gap:6px;padding:4px 2px;font-size:13px;border-bottom:1px dashed color-mix(in srgb,var(--gc) 22%,#fff);text-align:left;width:100%;font:inherit}
+.gcol .sp:last-child{border-bottom:none}
+.gcol .sp .nb{color:var(--ink);font-weight:500}
+.gcol .sp .tp{margin-left:auto;font-size:10px;color:var(--gc);font-family:'IBM Plex Mono',monospace;flex:none;text-transform:uppercase;letter-spacing:.06em}
+.gcol .sp.link{cursor:pointer}
+.gcol .sp.link .nb{font-weight:700}
+.gcol .sp.link::after{content:'↗';color:var(--gc);font-size:11px;margin-left:auto}
+.gcol .sp.link:hover{background:color-mix(in srgb,var(--gc) 14%,#fff)}
+.gcol .sp.link:hover .nb{color:var(--gc)}
+.infx{margin:6px 0 10px;padding-left:18px}
+.infx li{font-size:13px;margin:4px 0;color:#fff}
+#po-jump{width:100%;justify-content:center}
+
+/* ---------- Ocultar columna de opciones ---------- */
+#pagenav #side-toggle{margin-left:auto;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;font:inherit;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:7px}
+#pagenav #side-toggle:hover{background:var(--ink);color:#F2F1EC;border-color:var(--ink)}
+#pagenav #side-toggle.on{background:var(--ink);color:#F2F1EC;border-color:var(--ink);font-weight:600}
+#side-toggle svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+#side-toggle:hover{background:var(--ink);color:#F2F1EC}
+body.fulltable .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"table"}
+body.fulltable .side{display:none}
+body.fulltable .leftcol{height:calc(100vh - 40px)}
+
+/* ---------- Clasificacion: arbol vertical en cascada ---------- */
+#taxtree .tcrumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px;font-size:13px}
+#taxtree .tcrumb{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 14px;cursor:pointer;font-size:12.5px}
+#taxtree .tcrumb.on{background:var(--ink);color:#F2F1EC;border-color:var(--ink)}
+#taxtree .tsep{color:var(--ink-soft)}
+#taxtree .trow{display:grid;grid-template-columns:minmax(150px,240px) 1fr auto auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--tc,#475569);border-radius:12px;padding:13px 16px;margin:0 0 10px;cursor:pointer}
+#taxtree .trow:hover{box-shadow:0 2px 10px rgba(0,0,0,.09)}
+#taxtree .trow.lvl1{margin-left:22px;width:calc(100% - 22px)}
+#taxtree .trow.lvl2{margin-left:44px;width:calc(100% - 44px)}
+#taxtree .trow.lvl3{margin-left:66px;width:calc(100% - 66px)}
+#taxtree .tr-name{font-weight:700;font-size:15px}
+#taxtree .tr-desc{color:var(--ink-soft);font-size:12.5px}
+#taxtree .tr-n{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);white-space:nowrap}
+#taxtree .tr-arr{color:var(--tc);font-weight:700;font-size:16px}
+#taxtree .gbadge{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;font-size:10.5px;font-family:'IBM Plex Mono',monospace;color:#fff;background:var(--tc)}
+#taxtree .tleaves{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px 20px}
+#taxtree .tleaf{display:inline-flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 10px;cursor:pointer;font-size:13.5px}
+#taxtree .tleaf:hover{border-color:var(--tc,#475569);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+#taxtree .tl-dot{width:10px;height:10px;border-radius:50%;flex:none}
+#taxtree .tl-o2{font-size:11px;color:var(--ink-soft);font-style:italic}
+#taxtree .tl-cnt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+#taxtree .tx-empty{color:var(--ink-soft);font-style:italic;padding:8px 2px 20px}
+
+/* ---------- Pagina de resistencias (nuevos antibioticos) ---------- */
+#page-res{max-width:1350px;margin:0 auto;padding:24px 18px 40px}
+#page-res .reswrap{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:auto}
+#page-res table.resx{border-collapse:separate;border-spacing:0;width:100%}
+#page-res th.rescol{background:#134e4a;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;padding:9px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.25);vertical-align:bottom}
+#page-res th.resgrp{background:#0f3d3a;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:6px;text-align:center;border-left:1px solid rgba(255,255,255,.25)}
+#page-res tr.famrow th{background:var(--famc2);color:var(--famc1);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:7px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#page-res th.ab{position:sticky;left:0;z-index:4;background:var(--paper);text-align:left;font-size:13px;font-weight:600;padding:6px 12px;min-width:210px;border-bottom:1px solid var(--line)}
+#page-res th.corner{background:var(--paper);border-bottom:1px solid var(--line)}
+#page-res th.ab small{display:block;font-weight:400;color:var(--ink-soft);font-size:10.5px}
+#page-res td.rc{min-width:86px;height:40px;border-left:1px solid #e6e4dc;text-align:center}
+#page-res td.rc .pill{display:inline-grid;place-items:center;width:34px;height:26px;border-radius:7px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:#fff}
+#page-res td.rc.a .pill{background:#16a34a}
+#page-res td.rc.n .pill{background:#dc2626}
+#page-res td.rc.v .pill{background:#eab308;color:#713f12}
+#page-res td.rc.na .pill{background:#d4d2c8;color:#555}
+#page-res .resleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);margin-top:10px}
+#page-res .resleg .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+
+/* ---------- Conmutador de paginas ---------- */
+#pagenav{display:flex;gap:8px;justify-content:center;padding:14px 18px 0;position:sticky;top:0;z-index:60;background:var(--bg);grid-column:1/-1}
+.navtab{padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer;font:inherit;font-size:14.5px;color:var(--ink-soft);transition:all .15s ease}
+.navtab.active{background:var(--ink);color:#F2F1EC;border-color:var(--ink);font-weight:600}
+#page-dx{max-width:1400px;margin:0 auto;padding:24px 18px 40px}
+.dx-layout{display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);gap:18px;align-items:start}
+.dx-left{position:sticky;top:12px}
+.dx-right{min-width:0}
+@media(max-width:1100px){.dx-layout{grid-template-columns:1fr}.dx-left{position:static}}
+.dxhero h1{font-family:'Fraunces',serif;font-size:30px;font-weight:600;margin:8px 0 6px}
+.dxhero p{color:var(--ink-soft);font-size:14.5px;margin:0 0 18px}
+
+/* ---------- Selector terapéutico ---------- */
+.advisor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.ad-head .ad-title{font-family:'Fraunces',serif;font-size:19px;font-weight:600}
+.ad-sub{color:var(--ink-soft);font-size:13px;margin:2px 0 10px}
+.ad-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.ad-controls select{font:inherit;font-size:13.5px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);flex:1 1 240px}
+.ad-controls select:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+.ad-controls select#alr-sev{flex:0 1 auto;width:auto}
+.ad-controls select#alr-sev:disabled{display:none}
+.alr-box{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer}
+.alr-box input{accent-color:var(--violet);width:15px;height:15px}
+.alr-box:has(input:checked){border-color:var(--r);background:var(--r-bg);color:var(--r);font-weight:500}
+.ad-chip.demoted{border-style:dashed;border-color:var(--i)}
+.ad-chip.excluded{opacity:.55;text-decoration:line-through}
+.ad-site-note{font-size:12.5px;color:var(--ink-soft);border-left:3px solid var(--violet-soft);padding:4px 0 4px 10px;margin:8px 0 2px}
+.ad-row{margin-top:10px}
+.ad-lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.ad-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ad-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 3px 5px;font-size:12.5px;border:1px solid var(--line);cursor:pointer;background:var(--paper);color:var(--ink)}
+.ad-chip .cv{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:10.5px;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1px solid transparent}
+.cv.s{background:var(--s-bg);color:var(--s);border-color:var(--s-border)}
+.cv.i{background:var(--i-bg);color:var(--i);border-color:var(--i-border)}
+.cv.r{background:var(--r-bg);color:var(--r);border-color:var(--r-border)}
+.cv.v{background:var(--v-bg);color:var(--v);border-color:var(--v-border)}
+.cv.na{background:var(--na-bg);color:var(--na);border-color:var(--na-border)}
+.evitar .ad-chip{opacity:.55;text-decoration:line-through}
+.ad-empty{color:var(--ink-soft);font-size:13px;padding:6px 0}
+/* ---------- Panel multi-germen ---------- */
+.mrow{display:flex;gap:8px;margin-bottom:8px}
+.mrow select{font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);flex:1.4 1 0;min-width:0}
+.mrow select[data-k="site"]{flex:1 1 0}
+.mdel{border:1px solid var(--line);border-radius:9px;background:var(--paper);cursor:pointer;font:inherit;font-size:13px;padding:0 11px;color:var(--r);flex:none}
+.mdel:disabled{opacity:.35;cursor:default}
+.msum{font-size:12.5px;color:var(--ink-soft);margin:6px 0 2px}
+.ad-chip .sw{width:10px;height:10px;border-radius:3px;flex:none}
+.mfrac{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft)}
+.adtabbar{display:flex;gap:6px;margin:2px 0 10px}
+.adtab{flex:1;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:var(--paper);cursor:pointer;font:inherit;font-size:13px;color:var(--ink-soft)}
+.adtab.active{background:var(--ink);color:#F2F1EC;border-color:var(--ink);font-weight:600}
+.dx-item{display:flex;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.5px;align-items:baseline}
+.dx-item:last-child{border-bottom:none}
+.dxchk{font-family:'IBM Plex Mono',monospace;color:var(--violet);font-weight:700;flex:none}
+.dxn{font-weight:600}
+.dxd{color:var(--ink-soft);font-size:12.5px}
+
+/* ---------- Columna derecha ---------- */
+.side{grid-area:side;display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding-right:4px}
+
+/* ---------- Tabla (columna izquierda) ---------- */
+.leftcol{grid-area:table;display:flex;flex-direction:column;gap:10px;position:sticky;top:12px;height:calc(100vh - 40px)}
+.table-shell{
+  flex:1;min-height:0;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  overflow:auto;position:relative;
+  box-shadow:0 12px 30px -18px rgba(32,36,46,.25);
+}
+.fambar{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;align-content:flex-start;height:100%}
+.fambar button{display:flex;align-items:center;gap:3px;border:1px solid var(--line);border-radius:7px;padding:2px 4px;background:var(--paper);font:inherit;font-size:8.8px;line-height:1.1;cursor:pointer;white-space:normal;text-align:left;color:var(--ink)}
+.fambar button .sw{width:9px;height:9px;border-radius:3px;flex:none}
+.fambar button.off{opacity:.38}
+.fambar button.off .nm{text-decoration:line-through}
+#fambar #allf{grid-column:1/-1 !important;width:100% !important;justify-content:center !important;display:flex !important}
+.tcolwrap{flex:1;display:flex;gap:8px;min-height:0}
+.rail{display:flex;flex-direction:column;gap:8px;padding:8px 6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;flex:none;align-self:stretch;justify-content:flex-start}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 6px;cursor:pointer;font:inherit}
+.rail button .ic{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
+.rail button .rl{font-size:9.5px;letter-spacing:.03em;color:var(--ink-soft);max-width:56px;text-align:center;line-height:1.15}
+.rail button.off{opacity:.35;filter:grayscale(1)}
+.rail button:hover,.fambar button:hover{border-color:var(--violet)}
+.allbtn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--panel);font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink);flex:none}
+.allbtn .dots{display:flex;gap:3px}
+.allbtn .d{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.allbtn:hover{border-color:var(--violet);color:var(--violet)}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+th,td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+thead th{position:sticky;z-index:3;background:var(--panel)}
+thead tr.famrow th{top:0}
+thead tr.drugrow th{top:var(--fam-h,44px)}
+.fam-label{
+  cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  writing-mode:vertical-rl;transform:rotate(180deg);color:var(--violet);
+  background:var(--violet-soft);border-bottom:0!important;
+  text-align:left;padding:8px 5px;
+}
+.fam-label:hover{box-shadow:inset 0 0 0 999px rgba(0,0,0,.07)}
+.fam-label.fcol{writing-mode:horizontal-tb;transform:none;font-size:13px;text-align:center;padding:2px}
+tr.drugrow .stub{background:var(--fam-tint);cursor:pointer;min-width:12px}
+.stubcell{background:var(--fam-tint)!important;padding:0!important}
+tr.famrow th.corner{z-index:6;left:0}
+tr.drugrow th{
+  font-size:12px;font-weight:600;color:var(--ink);padding:6px 4px;min-width:40px;
+  background:var(--fam-tint);cursor:default;
+}
+tr.drugrow .dname{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:11.5px;letter-spacing:.02em;white-space:nowrap;height:104px;
+  display:inline-block;text-align:left;
+}
+tr.drugrow th.dmatch .dname{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+tbody th.org{
+  position:sticky;left:0;z-index:2;background:var(--panel);text-align:left;
+  padding:8px 14px 8px 12px;min-width:225px;max-width:225px;font-weight:600;font-size:13px;line-height:1.25;
+}
+tbody th.org .sc{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10.5px;color:var(--ink-soft);letter-spacing:.06em}
+tbody th.org.hit{background:var(--violet-soft)}
+tr.grouprow{cursor:pointer;user-select:none}
+tr.grouprow .arr{display:inline-block;width:18px}
+tr.grouprow .cnt{opacity:.6;font-size:9.5px;margin-left:10px;letter-spacing:.12em}
+tr.grouprow:hover td{box-shadow:inset 0 0 0 999px rgba(255,255,255,.09)}
+tr.grouprow td{
+  position:sticky;left:0;z-index:2;background:var(--ink);color:#F2F1EC;
+  font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  padding:5px 12px;border-color:#20242E;
+}
+td.cell{padding:3px;min-width:40px;text-align:center;background:var(--panel)}
+td.cell .b{
+  display:grid;place-items:center;width:100%;height:30px;border-radius:6px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:transform .08s ease;
+  box-shadow:inset 0 3px 0 var(--fc,transparent);
+}
+td.cell.s .b{background:var(--s-bg);color:var(--s);border-color:var(--s-border)}
+td.cell.i .b{background:var(--i-bg);color:var(--i);border-color:var(--i-border)}
+td.cell.r .b{background:var(--r-bg);color:var(--r);border-color:var(--r-border)}
+td.cell.v .b{background:var(--v-bg);color:var(--v);border-color:var(--v-border)}
+td.cell.na .b{background:var(--na-bg);color:var(--na);border-color:var(--na-border)}
+td.cell .b:hover{transform:scale(1.12);box-shadow:0 2px 8px rgba(32,36,46,.18)}
+td.cell .b:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+td.cell.noted .b{box-shadow:inset 0 3px 0 var(--fc,transparent), inset 0 -2.5px 0 0 currentColor;padding-bottom:2px}
+/* filtros: atenuar lo que no encaja */
+.dimmed .b{background:var(--paper)!important;color:#C6C9C3!important;border-color:var(--line)!important;box-shadow:none!important}
+.col-hover{background:#EFEEF6!important}
+thead th.col-hover{background:var(--violet-soft)!important}
+
+/* ---------- Popover de detalle ---------- */
+.popover{
+  position:fixed;z-index:50;width:min(320px,90vw);background:var(--ink);color:#EDEDE9;
+  border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.5);display:none;
+}
+.popover.open{display:block}
+.popover .po-kicker{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#B7A8DC;margin-bottom:4px}
+.popover .po-title{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:2px}
+.popover .po-cat{color:#C9CBD3;margin-bottom:8px}
+.popover .po-note{border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+.popover .po-note b{color:#fff}
+.popover .po-close{position:absolute;top:8px;right:10px;border:0;background:transparent;color:#9fa3ad;font-size:15px;cursor:pointer}
+
+footer.disclaimer{
+  margin-top:16px;font-size:12.5px;color:var(--ink-soft);display:flex;gap:10px;align-items:flex-start;
+}
+footer.disclaimer svg{flex:none;width:16px;height:16px;stroke:var(--ink-soft);margin-top:2px}
+
+@media (max-width:1100px){
+  .wrap{grid-template-columns:1fr;grid-template-areas:"side" "table"}
+  .leftcol{position:static;height:auto}
+  .table-shell{max-height:76vh}
+  .side{position:static;max-height:none;overflow:visible}
+  .rail{flex-direction:row;overflow-x:auto;align-self:stretch}
+}
+@media (max-width:720px){
+  .brand p{display:none}
+  .legend{justify-content:flex-start}
+  tbody th.org{min-width:160px;max-width:160px;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="pagenav" role="tablist">
+  <button class="navtab active" data-page="page-abi">Antibiograma interactivo</button>
+  <button class="navtab" data-page="page-dx">Pruebas diagnósticas</button>
+  <button class="navtab" data-page="page-tax">Clasificación gérmenes</button>
+  <button class="navtab" data-page="page-res">Resistencias</button>
+  <button id="side-toggle" title="Ocultar o mostrar el panel de opciones para ver la tabla completa">
+    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+    <span>Ver tabla completa</span>
+  </button>
+</nav>
+<div id="page-abi">
+<div class="wrap">
+
+  <div class="side">
+
+  <header class="masthead">
+    <div class="brand">
+      <div class="eyebrow">Microbiología clínica · Herramienta de consulta</div>
+      <h1>Antibiograma <em>interactivo</em></h1>
+      <p>Microorganismos clínicamente relevantes frente a antibióticos agrupados por familias, cada una
+      con su propio color. Haz clic en cualquier celda para leer la nota clínica y en un grupo
+      (Gram positivas, Gram negativas…) para plegarlo o desplegarlo; usa los filtros para ver solo
+      sensibles, solo resistencias o girar los ejes.</p>
+    </div>
+    <div class="legend" id="legend" aria-label="Leyenda de categorías">
+      <span class="chip"><span class="dot s">S</span> Sensible</span>
+      <span class="chip"><span class="dot i">I</span> Intermedio</span>
+      <span class="chip"><span class="dot r">R</span> Resistente</span>
+      <span class="chip"><span class="dot v">V</span> Variable</span>
+      <span class="chip"><span class="dot na">–</span> No aplicable</span>
+    </div>
+  </header>
+
+  <div class="controls" role="toolbar" aria-label="Controles de la tabla">
+    <div class="searchbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Buscar microorganismo o antibiótico…" aria-label="Buscar">
+    </div>
+    <div class="fgroup" role="group" aria-label="Filtrar celdas por categoría">
+      <button data-filter="all" aria-pressed="true">Todo</button>
+      <button data-filter="s" aria-pressed="false">Solo sensibles</button>
+      <button data-filter="si" aria-pressed="false">S + Intermedios</button>
+      <button data-filter="r" aria-pressed="false">Resistencias</button>
+    </div>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="tool" id="flip" title="Intercambiar ejes: antibióticos en filas / microorganismos en columnas">
+      <svg viewBox="0 0 24 24"><path d="M7 4v13M7 17l-3-3M7 17l3-3M17 20V7M17 7l3 3M17 7l-3 3"/></svg>
+      Girar ejes
+    </button>
+    <button class="tool" id="specbtn" title="Vista espectro: cobertura por familias de microorganismos">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><rect x="13" y="4" width="8" height="6" rx="3"/><rect x="13" y="14" width="8" height="6" rx="3"/></svg>
+      Vista espectro
+    </button>
+    <span class="count-note" id="counts"></span>
+  </div>
+
+  <div class="adtabbar" id="adtabbar" role="tablist">
+    <button class="adtab active" data-pane="ad-sec" role="tab">Terapéutico</button>
+    <button class="adtab" data-pane="multi-sec" role="tab">Cobertura conjunta</button>
+  </div>
+  <section class="advisor" id="ad-sec" aria-label="Selector terapéutico por tipo de infección">
+    <div class="ad-head">
+      <div class="ad-title">Selector terapéutico por foco de infección</div>
+      <p class="ad-sub">Un antibiótico puede ser sensible in vitro y fracasar en un foco: elige el germen y
+      el tipo de infección y se separarán los fármacos según su actividad y su penetración en el tejido.</p>
+    </div>
+    <div class="ad-controls">
+      <select id="ad-org" aria-label="Microorganismo"><option value="">— Elige microorganismo —</option></select>
+      <select id="ad-site" aria-label="Tipo de infección"><option value="">— Elige tipo de infección —</option></select>
+      <label class="alr-box"><input type="checkbox" id="alr-on"> Alergia a β-lactámicos</label>
+      <select id="alr-sev" aria-label="Tipo de reacción" disabled>
+        <option value="retardada">Reacción retardada / leve</option>
+        <option value="anafilaxia">Anafilaxia / urticaria aguda</option>
+      </select>
+    </div>
+    <div id="ad-results"></div>
+  </section>
+
+  <section class="advisor" id="multi-sec" aria-label="Cobertura conjunta de varios gérmenes" style="display:none">
+    <div class="ad-head">
+      <div class="ad-title">Cobertura conjunta · varios gérmenes</div>
+      <p class="ad-sub">Marcas varios gérmenes aislados en localizaciones distintas — orina, hemocultivo (HC), BAS,
+      catéter central, líquido abdominal, LCR — y la herramienta calcula qué antibióticos los cubren
+      <b>todos a la vez</b> (intersección de sensibilities).</p>
+    </div>
+    <div id="multi-rows"></div>
+    <button class="tool" id="multi-add" style="margin:2px 0 6px">＋ Añadir germén</button>
+    <div id="multi-results"></div>
+  </section>
+
+
+  <footer class="disclaimer" id="disc">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <p><strong>Herramienta orientativa y educativa.</strong> Los patrones reflejan el comportamiento habitual
+    in vitro según criterios tipo EUCAST/CLSI, pero la sensibilidad real varía según la cepa, el contexto
+    epidemiológico local y el punto de corte aplicado. No sustituye el antibiograma del laboratorio ni el
+    juicio clínico. La categoría <b>V</b> indica variabilidad entre cepas (dependerá del antibiograma individual).</p>
+  </footer>
+
+  </div><!-- /side -->
+
+  <div class="leftcol">
+    <div class="tcolwrap">
+      <div class="rail" id="rail" role="group" aria-label="Activar o desactivar grupos de microorganismos"></div>
+      <div class="table-shell">
+    <table id="grid" aria-describedby="disc"></table>
+      </div><!-- /table-shell -->
+    </div><!-- /tcolwrap -->
+  </div><!-- /leftcol -->
+
+
+
+</div>
+
+</div><!-- /page-abi -->
+
+<div id="page-dx" style="display:none">
+  <div class="dx-layout">
+  <div class="dx-left">
+  <div class="dxhero">
+    <h1>Pruebas diagnósticas por patología</h1>
+    <p>Qué pruebas pedir ante cada síndrome — cultivos convencionales, antígenos rápidos y pruebas
+    moleculares (PCR). Contenido orientativo, iremos completándolo.</p>
+  </div>
+  <section class="advisor" id="dx-sec" aria-label="Pruebas diagnósticas por patología">
+    <div class="ad-controls" style="margin-bottom:8px">
+      <select id="dx-pat" aria-label="Patología">
+        <option value="">— Elige patología —</option>
+        <option value="neumonia">Neumonía</option>
+        <option value="meningitis">Meningitis</option>
+        <option value="pielonefritis">Pielonefritis</option>
+        <option value="bacteriemia">Bacteriemia</option>
+        <option value="bcv">Bacteriemia de catéter</option>
+        <option value="partes">Infección de partes blandas</option>
+        <option value="otitis">Otitis</option>
+        <option value="osteo">Osteomielitis</option>
+        <option value="endo">Endocarditis</option>
+        <option value="itu">Infección urinaria (cistitis)</option>
+        <option value="peri">Peritonitis</option>
+        <option value="artr">Artritis séptica</option>
+      <option value="gastro">Gastroenteritis aguda</option>
+        </select>
+      <select id="dx-sort" aria-label="Ordenar peticiones">
+        <option value="tipo">Ordenar: por tipo de prueba (columnas)</option>
+        <option value="muestra">Ordenar: por tipo de muestra (columnas)</option>
+        <option value="nombre">Ordenar: por nombre (A-Z)</option>
+      </select>
+    </div>
+    <div class="immu-box">
+      <div class="immu-lab">Factores de riesgo / inmunosupresión — marca los que cumpla el paciente</div>
+      <div class="immu-chips" id="immu-chips"></div>
+      <div id="immu-badge"></div>
+    </div>
+    <div class="esp-box">
+      <div class="immu-lab">Situaciones especiales — marca las que correspondan</div>
+      <div class="immu-chips" id="esp-chips"></div>
+      <div id="esp-badge"></div>
+    </div>
+  </section>
+  </div><!-- /dx-left -->
+  <div class="dx-right">
+    <div id="dx-results"></div>
+  </div>
+  </div><!-- /dx-layout -->
+
+  <footer class="disclaimer">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <p><strong>Herramienta orientativa y educativa.</strong> La elección de pruebas depende del contexto clínico,
+    epidemiológico y de la disponibilidad local. No sustituye el juicio clínico ni los protocolos del centro.</p>
+  </footer>
+</div>
+
+<div id="page-tax" style="display:none">
+  <div class="dxhero">
+    <h1>Clasificación esquemática de gérmenes</h1>
+    <p>Del tipo (coco o bacilo) a la especie: Gram, respiración y familia. Pulsa un germen para ver
+    sus <b>infecciones más frecuentes</b> y saltar al antibiograma.</p>
+    <div class="taxhero">
+      <span class="lab">Filtrar por respiración:</span>
+      <button class="f active" data-r="todas">Todas</button>
+      <button class="f" data-r="aero">Aerobios</button>
+      <button class="f" data-r="anae">Anaerobios</button>
+    </div>
+  </div>
+  <div id="taxtree"></div>
+  <footer class="disclaimer">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <p><strong>Esquema orientativo de estudio.</strong> Clasificación clásica según tinción de Gram, morfología,
+    requerimientos de oxígeno y relaciones familiares. Algunos géneros se muestran como grupo (p. ej. Salmonella,
+    Shigella) aunque no figuren en la tabla del antibiograma.</p>
+  </footer>
+</div>
+
+<div id="page-res" style="display:none">
+  <div class="dxhero">
+    <h1>Resistencias · perfil de los nuevos antibióticos</h1>
+    <p>Actividad de los antibióticos — centrado en los <b>nuevos</b> — frente a los principales
+    <b>mecanismos de resistencia</b>. Verde = activo, amarillo = variable/matices, rojo = inactivo.</p>
+  </div>
+  <div class="reswrap"><table class="resx" id="resx"></table></div>
+  <div class="resleg">
+    <span><span class="sw" style="background:#16a34a"></span>Activo (cubre ese mecanismo)</span>
+    <span><span class="sw" style="background:#eab308"></span>Variable / con matices (según cepa o dosis)</span>
+    <span><span class="sw" style="background:#dc2626"></span>Inactivo (no lo cubre)</span>
+    <span><span class="sw" style="background:#d4d2c8"></span>No aplicable / sin dato</span>
+  </div>
+  <footer class="disclaimer">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <p><strong>Herramienta orientativa y educativa.</strong> La actividad frente a un mecanismo de resistencia
+    depende de la cepa, el nivel de expresión y el contexto epidemiológico local. No sustituye el antibiograma
+    del laboratorio ni el juicio clínico. Basado en el comportamiento habitual descrito en la literatura.</p>
+  </footer>
+</div>
+
+<div class="popover" id="popover" role="dialog" aria-modal="false">
+  <button class="po-close" id="poclose" aria-label="Cerrar">✕</button>
+  <div class="po-kicker" id="po-kicker"></div>
+  <div class="po-title" id="po-title"></div>
+  <div class="po-cat" id="po-cat"></div>
+  <div class="po-note" id="po-note"></div>
+</div>
+
+<script>
+/* ============================== DATOS ============================== */
+const FAMILIES = [
+  {id:'peni', name:'Penicilinas',        drugs:[['peniG','Penicilina G'],['amox','Amoxicilina'],['amc','Amoxicilina-clav'],['pzt','Piperacilina-tazo']]},
+  {id:'mono', name:'Monobactámicos',     drugs:[['atm','Aztreonam']]},
+  {id:'cefe', name:'Cefalosporinas',     drugs:[['cfz','Cefazolina'],['cxm','Cefuroxima'],['cro','Ceftriaxona'],['caz','Ceftazidima'],['fep','Cefepima']]},
+  {id:'carba',name:'Carbapenemes',       drugs:[['mem','Meropenem'],['ipm','Imipenem'],['ert','Ertapenem']]},
+  {id:'fqn',  name:'Fluoroquinolonas',   drugs:[['cip','Ciprofloxacino'],['lev','Levofloxacino'],['moxi','Moxifloxacino']]},
+  {id:'macro',name:'Macrólidos',         drugs:[['azi','Azitromicina'],['cla','Claritromicina']]},
+  {id:'tetra',name:'Tetraciclinas',      drugs:[['dox','Doxiciclina']]},
+  {id:'amin', name:'Aminoglucósidos',    drugs:[['gen','Gentamicina'],['amk','Amikacina']]},
+  {id:'gluco',name:'Glucopéptidos',      drugs:[['van','Vancomicina']]},
+  {id:'oxaz', name:'Oxazolidinonas',     drugs:[['lzd','Linezolid']]},
+  {id:'lipo', name:'Lipopéptidos',       drugs:[['dap','Daptomicina']]},
+  {id:'otros',name:'Otros antibacterianos',drugs:[['sxt','Trimetoprim-sulfametoxazol'],['cli','Clindamicina'],['mtr','Metronidazol'],['fida','Fidaxomicina'],['nit','Nitrofurantoína'],['fos','Fosfomicina'],['col','Colistina'],['tgc','Tigeciclina']]},
+  {id:'comb',name:'Nuevos β-lactámicos',drugs:[['czt','Ceftazidima-avibactam'],['ctt','Ceftolozano-tazobactam'],['mvb','Meropenem-vaborbactam'],['cfd','Cefiderocol']]},
+  {id:'azol',name:'Azoles',drugs:[['flu','Fluconazol'],['vcz','Voriconazol'],['itc','Itraconazol'],['isv','Isavuconazol'],['posa','Posaconazol']]},
+  {id:'eqxF',name:'Equinocandinas',drugs:[['mcf','Micafungina'],['csg','Caspofungina'],['and','Anidulafungina']]},
+  {id:'poli',name:'Polienos',drugs:[['amb','Anfotericina B liposomal']]},
+  {id:'otrosAF',name:'Otros antifúngicos',drugs:[['fcy','Flucitosina']]},
+];
+const TRADE = {
+ peniG:'', amox:'Amoxil', amc:'Augmentine', pzt:'Tazocel', atm:'Azactam',
+ cfz:'', cxm:'Zinnat', cro:'Rocefin', caz:'Fortum', fep:'Maxipime',
+ mem:'Meronem', ipm:'Tienam', ert:'Invanz',
+ cip:'Ciproxin', lev:'Tavanic', moxi:'Actira', azi:'Zitromax', cla:'Fromilid',
+ dox:'Doxyferl', gen:'', amk:'Amikin', van:'Vancocina', lzd:'Zyvoxid', dap:'Cubicin',
+ sxt:'Bactrim', cli:'Dalacin', mtr:'Flagyl', fida:'Dificlir', nit:'Macrofurin', fos:'Monurol',
+ col:'Colomycin', tgc:'Tygacil', czt:'Zavicefta', ctt:'Zerbaxa', mvb:'Vaborem', cfd:'Fetcroja',
+ flu:'Diflucan', vcz:'Vfend', itc:'Sporanox', isv:'Cresemba', posa:'Noxafil',
+ mcf:'Mycamine', csg:'Cancidas', and:'Ecalta', amb:'Ambisome', fcy:'Ancotil'};
+const DRUG_CLASS = {
+  peniG:'Penicilina natural', amox:'Aminopenicilina', amc:'Aminopenicilina + inhibidor', pzt:'Ureidopenicilina + inhibidor',
+  atm:'Monobactámico', cfz:'Cefalosporina de 1.ª', cxm:'Cefalosporina de 2.ª', cro:'Cefalosporina de 3.ª',
+  caz:'Cefalosporina de 3.ª (anti-Pseudomonas)', fep:'Cefalosporina de 4.ª', mem:'Carbapenémico', ipm:'Carbapenémico', ert:'Carbapenémico (sin actividad frente a P. aeruginosa)',
+  cip:'Fluoroquinolona', lev:'Fluoroquinolona', azi:'Macrólido (15 átomos)', cla:'Macrólido (14 átomos)',
+  dox:'Tetraciclina', gen:'Aminoglucósido', amk:'Aminoglucósido', van:'Glucopéptido',
+  lzd:'Oxazolidinona', dap:'Lipopéptido cíclico', sxt:'Antifolato (TMP-SMX)', cli:'Lincosamida',
+  mtr:'Nitroimidazol', nit:'Nitrofurano', fos:'Fosfonato', col:'Polimixina', tgc:'Glicilciclina',
+  czt:'Ceftazidima + avibactam (inhibidor de β-lactamasas)', ctt:'Ceftolozano + tazobactam', mvb:'Meropenem + vaborbactam', cfd:'Cefalosporina sideróforo',
+  flu:'Azólico', mcf:'Equinocandina', csg:'Equinocandina', and:'Equinocandina', posa:'Triazólico de amplio espectro (activo frente a Mucorales)', amb:'Polieno liposomal', vcz:'Triazólico de espectro amplio', fcy:'Pirimidina fluorada', moxi:'Fluoroquinolona respiratoria (8-metoxi)', fida:'Macrocíclico · espectro limitado a C. difficile', itc:'Triazólico', isv:'Triazólico de espectro amplio (activo frente a Mucorales)'
+};
+
+const FAM_COLORS = {
+  peni:['#1F7A6A','#DFF0EC'], mono:['#9C6B00','#F7EDD8'], cefe:['#2C5F9E','#E2EBF6'],
+  carba:['#6B3FA0','#EBE3F7'], fqn:['#C2622A','#FAE9DE'], macro:['#B03A6B','#F8E5ED'],
+  tetra:['#6E6A1F','#F1F0DC'], amin:['#A53737','#F8E3E1'], gluco:['#1F4E79','#DFEAF3'],
+  oxaz:['#7C4A6E','#F4E7F0'], lipo:['#7A5230','#F3EAE1'], otros:['#5A5F6B','#ECEDEE'],
+  comb:['#1E7A46','#DFF2E5'], azol:['#5B21B6','#EDE9F8'], eqxF:['#0891B2','#DFF2F8'], poli:['#B45309','#F8EEE1'], otrosAF:['#64748B','#E9EDF2'],
+};
+
+/* Valores alineados con el orden de FAMILIES (29 fármacos). S|I|R|V|– */
+const GROUPS = [
+ {name:'Gram positivas', orgs:[
+  {id:'mssa', name:'Staphylococcus aureus', sc:'MSSA (sensible a meticilina)',
+   val:'S,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,V,V,S,S,S,S,S,S,S,S,R,R,V,V,R,S,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'sarm', name:'Staphylococcus aureus', sc:'SARM (resistente a meticilina)',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,V,R,R,S,S,S,S,V,R,R,V,V,R,S,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'ecn', name:'Staphylococcus epidermidis', sc:'ECN · escrofuláceos? no: coagulasa negativa',
+   val:'V,R,S,S,R,S,S,S,S,S,S,S,S,V,V,V,V,V,S,S,S,S,S,S,V,V,R,R,V,V,R,S,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'lugd', name:'Staphylococcus lugdunensis', sc:'CoNS virulenta (endocarditis); manejo como S. aureus', val:'S,R,S,S,R,S,S,S,S,S,S,S,S,S,S,S,V,V,S,S,S,S,S,S,S,S,R,R,V,V,R,S,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'spyg', name:'Streptococcus pyogenes', sc:'Faringoamigdalitis, celulitis',
+   val:'S,S,S,S,R,S,S,S,R,S,S,S,S,R,V,V,S,S,V,R,R,S,S,S,R,S,R,R,R,V,R,S,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'spne', name:'Streptococcus pneumoniae', sc:'Neumococo · neumonía, meningitis',
+   val:'V,S,S,S,R,S,S,S,R,S,S,S,S,R,S,S,V,V,V,R,R,S,S,S,V,V,R,R,R,R,R,S,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'efal', name:'Enterococcus faecalis', sc:'Infecciones urinarias, endocarditis',
+   val:'S,S,S,I,R,R,R,R,R,R,R,R,R,R,S,V,R,R,V,I,I,S,S,S,R,R,R,R,S,V,R,V,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'efum', name:'Enterococcus faecium', sc:'Multirresistente con frecuencia',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,S,S,S,R,R,R,R,R,R,R,V,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'evre', name:'Enterococcus faecium', sc:'VRE (vanA) · resistente a glucopéptidos',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,S,S,R,R,R,R,V,R,R,V,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'lmon', name:'Listeria monocytogenes', sc:'Meningitis, bacteriemia neonatal',
+   val:'S,S,S,R,R,R,R,R,R,R,S,S,S,V,S,S,S,S,V,R,R,S,V,R,R,R,R,R,R,R,R,V,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+ ]},
+ {name:'Gram negativas', orgs:[
+  {id:'ecol', name:'Escherichia coli', sc:'Uropatógeno, bacteriemias',
+   val:'R,V,S,S,S,S,V,S,S,S,S,S,S,V,V,V,R,R,S,S,S,R,R,R,S,R,R,R,S,S,S,S,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'kplee', name:'Klebsiella pneumoniae', sc:'Productora de BLEE',
+   val:'R,R,R,V,R,R,R,R,R,R,S,S,S,V,V,V,R,R,V,V,S,R,R,R,V,R,R,R,R,V,S,S,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'kpk', name:'Klebsiella pneumoniae', sc:'Carbapenemasa KPC',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,V,R,V,-,-,-,V,R,-,R,-,-,V,S,S,R,S,V,-,-,-,-,-,-,-,-,-,-'},
+  {id:'kndm', name:'Klebsiella pneumoniae', sc:'Metalo-β-lactamasa NDM',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,V,R,R,-,-,-,V,R,-,R,-,-,V,S,R,R,R,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'eclc', name:'Enterobacter cloacae complex', sc:'AmpC inducible · riesgo de desrepresión',
+   val:'R,R,R,V,V,R,R,V,V,S,S,S,S,V,V,V,R,R,V,S,S,R,R,R,V,R,R,R,V,V,S,S,S,S,V,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'kaoe', name:'Klebsiella aerogenes', sc:'AmpC inducible · ant. Enterobacter aerogenes',
+   val:'R,R,R,S,S,R,R,V,V,S,S,S,S,S,S,S,R,R,V,S,S,-,-,-,S,R,R,R,R,R,R,S,V,S,S,V,-,-,-,-,-,-,-,-,-,-'},
+  {id:'pmir', name:'Proteus mirabilis', sc:'Uropatógeno, litiasis',
+   val:'R,V,S,S,S,R,V,S,S,S,S,S,S,S,S,S,R,R,R,S,S,R,R,R,R,R,R,R,R,R,R,R,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'smar', name:'Serratia marcescens', sc:'AmpC cromosómica · resistencia intrínseca a colistina',
+   val:'R,R,R,S,S,R,R,S,S,S,S,S,S,S,S,S,S,R,R,V,S,S,-,-,-,S,R,-,R,R,R,R,S,V,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'mmor', name:'Morganella morganii', sc:'AmpC cromosómica · resistencia intrínseca a colistina',
+   val:'R,R,R,S,S,R,R,S,S,S,S,S,S,S,S,S,S,R,R,R,S,S,-,-,-,S,R,-,R,R,R,R,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'cfre', name:'Citrobacter freundii', sc:'AmpC inducible · riesgo de desrepresión',
+   val:'R,R,R,S,S,R,R,V,V,S,S,S,S,S,S,S,R,R,V,S,S,-,-,-,S,R,R,R,R,R,R,S,S,S,S,V,-,-,-,-,-,-,-,-,-,-'},
+  {id:'ckos', name:'Citrobacter koseri', sc:'AmpC cromosómica de baja inducción',
+   val:'R,R,R,S,S,R,R,S,S,S,S,S,S,S,S,S,R,R,V,S,S,-,-,-,S,R,R,R,R,R,R,S,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'hinf', name:'Haemophilus influenzae', sc:'Vías respiratorias, meningitis',
+   val:'V,V,S,S,S,R,S,S,S,S,S,S,S,S,S,S,S,S,S,R,R,R,R,R,S,R,R,R,R,R,R,S,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'paer', name:'Pseudomonas aeruginosa', sc:'Tórpido? no: nosocomial, quemados, fibrosis quística',
+   val:'R,R,R,S,S,R,R,R,S,S,S,S,R,S,S,R,R,R,R,S,S,R,R,R,R,R,R,R,R,R,S,R,V,V,V,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'abam', name:'Acinetobacter baumannii', sc:'Multirresistencia nosocomial',
+   val:'R,R,R,R,R,R,R,R,R,R,V,V,R,V,V,V,R,R,V,V,V,R,R,R,V,R,R,R,R,R,S,V,R,R,R,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'smal', name:'Stenotrophomonas maltophilia', sc:'No fermentador · β-lactamasas intrínsecas',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,V,R,R,R,V,R,R,-,-,-,S,-,-,R,-,-,V,V,R,R,R,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'Nmen', name:'Neisseria meningitidis', sc:'Diplococo Gram− · meningitis, sepsis',
+   val:'S,S,S,S,R,S,I,S,R,S,S,S,S,S,S,S,S,S,S,I,I,S,S,R,I,R,R,R,R,R,R,R,I,R,R,R,-,-,-,-,-,-,-,-,-,-'},
+  {id:'Salm', name:'Salmonella spp.', sc:'Enterobacteria · gastroenteritis, fiebre tifoidea',
+   val:'R,S,S,S,S,S,V,S,S,S,S,S,S,V,S,S,I,R,I,I,I,R,R,R,S,R,R,R,R,R,R,I,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'past', name:'Pasteurella multocida', sc:'Cocobacilo · mordedura de gato y perro',
+   val:'S,S,S,S,R,S,S,S,R,S,S,S,S,S,S,S,I,R,S,I,I,R,R,R,S,R,R,R,R,R,R,I,R,R,R,I,-,-,-,-,-,-,-,-,-,-'},
+  {id:'bruc', name:'Brucella spp.', sc:'Cocobacilo · brucelosis (zoonosis)',
+   val:'R,R,I,R,R,R,R,I,R,R,I,I,I,S,S,S,R,R,S,S,S,R,R,R,I,R,R,R,R,R,R,I,R,R,R,R,-,-,-,-,-,-,-,-,-,-'},
+ ]},
+ {name:'Atípicos y especiales', orgs:[
+  {id:'noca', name:'Nocardia spp.', sc:'Actinomiceto aerobio · neumonía y absceso cerebral',
+   val:'R,R,I,R,R,R,R,R,R,R,I,I,I,I,I,I,R,R,I,R,S,R,S,R,S,R,R,R,R,R,R,I,R,R,R,I,-,-,-,-,-,-,-,-,-,-'},
+  {id:'pjir', name:'Pneumocystis jirovecii', sc:'Hongo atípico · neumonía en inmunodeprimidos',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,S,I,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'trep', name:'Treponema pallidum', sc:'Espiroqueta · sífilis',
+   val:'S,S,S,S,R,R,R,S,R,I,S,S,S,R,R,R,I,I,S,R,R,S,S,R,I,R,I,R,R,R,R,R,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'chla', name:'Chlamydia spp.', sc:'Intracelular · neumonía atípica, uretritis',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,S,S,S,S,S,R,R,R,R,R,R,R,R,R,R,R,R,R,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+  {id:'MTB', name:'Mycobacterium tuberculosis', sc:'Bacilo ácido-alcohol resistente · tuberculosis',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,I,I,R,R,I,R,S,R,R,R,R,R,R,R,R,R,R,R,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+ ]},
+ {name:'Anaerobios y otros', orgs:[
+  {id:'bfrg', name:'Bacteroides fragilis', sc:'Anaerobio intestinal',
+   val:'R,R,S,S,R,R,R,I,R,R,S,S,S,R,R,R,R,R,V,R,R,R,R,R,R,S,S,R,R,R,R,S,S,S,S,S,-,-,-,-,-,-,-,-,-,-'},
+  {id:'cdif', name:'Clostridioides difficile', sc:'Colitis asociada a antibióticos',
+   val:'R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,S,R,R,R,R,S,S,R,R,R,R,-,-,-,-,-,-,-,-,-,-,-,-,-,-'},
+ ]},
+ {name:'Hongos y levaduras', orgs:[
+  {id:'caal', name:'Candida albicans', sc:'Candidemia, candidiasis invasora',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,S,S,S,S,S,S,S,S,S,S'},
+  {id:'cglb', name:'Candida glabrata', sc:'Sensibilidad reducida a azólicos',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,V,S,V,V,V,S,S,S,S,S'},
+  {id:'ckrz', name:'Candida krusei', sc:'Resistencia intrínseca a fluconazol',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,R,S,V,S,S,S,S,S,S,S'},
+  {id:'cpar', name:'Candida parapsilosis', sc:'Sensibilidad reducida a equinocandinas',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,S,S,S,S,S,V,V,V,S,S'},
+  {id:'caur', name:'Candida auris', sc:'Multirresistente · brotes nosocomiales',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,R,R,R,R,V,S,S,S,V,R'},
+  {id:'aspg', name:'Aspergillus spp.', sc:'Aspergilosis invasora',
+   val:'-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,-,R,S,S,S,S,R,R,R,V,R'},
+ ]},
+];
+/* Corrección de descripciones largas por error de escritura */
+GROUPS[0].orgs[2].sc = 'Coagulasa negativa · prótesis, catéteres';
+GROUPS[1].orgs[4].sc = 'Vías respiratorias, meningitis';
+GROUPS[1].orgs[5].sc = 'Nosocomial, quemados, fibrosis quística';
+
+const NOTES = {
+ 'mssa:cfz':'Cefazolina (o cloxacilina) es el antiestafilocócico de referencia en MSSA. La resistencia a meticilina es lo que define a SARM, no a MSSA.',
+ 'mssa:amox':'La amoxicilina sola se hidroliza por la β-lactamasa estafilocócica: en MSSA usar amoxicilina-clavulánico o cefalosporinas antiestafilocócicas.',
+ 'sarm:van':'Vancomicina IV: referencia en infecciones graves por SARM. Vigilar niveles valle y función renal; en neumonía hay que ajustar dosis al objetivo de CMI.',
+ 'sarm:lzd':'Linezolid y daptomicina son alternativas a vancomicina. Daptomicina queda inactivada por el surfactante pulmonar: no usarla en neumonía.',
+ 'sarm:dox':'Doxiciclina y cotrimoxazol son opciones orales para infecciones cutáneas por SARM comunitario (CA-SARM).',
+ 'ecn:van':'En coagulasa negativa, la mayoría son resistentes a meticilina: Vancomicina o linezolid para infecciones de material protésico, a menudo junto a rifampicina.',
+ 'spyg:peniG':'S. pyogenes mantiene sensibilidad uniforme a penicilina: sigue siendo el tratamiento de elección sin resistencias documentadas.',
+ 'spne:peniG':'La categoría depende de la CMI y del foco: en meningitis se exigen criterios más estrictos que en neumonía.',
+ 'spne:lev':'Levofloxacino es útil en neumonía neumocócica con alergia a betalactámicos; el neumococo desarrolla resistencia rápidamente si se usa en monoterapia prolongada.',
+ 'efal:gen':'El aminoglucósido solo se usa en asociación sinérgica con amoxicilina (p. ej., endocarditis enterocócica), nunca en monoterapia.',
+ 'efum:van':'En E. faecium la resistencia a vancomicina (VRE, tipo vanA) es frecuente: linezolid o daptomicina cubren cepas resistentes.',
+ 'efal:nit':'Nitrofurantoína cubre bien E. faecalis en cistitis; E. faecium es habitualmente resistente.',
+ 'lmon:amox':'Amoxicilina (± gentamicina en formas graves) es el tratamiento de elección en listeriosis. Evitar cefalosporinas: resistencia intrínseca.',
+ 'ecol:nit':'Nitrofurantoína y fosfomicina: opciones de primera línea en cistitis no complicada por E. coli. Uso exclusivamente urinario.',
+ 'ecol:fos':'Fosfomicina-trometamol en dosis única oral: buena actividad incluso frente a E. coli productor de BLEE en cistitis.',
+ 'kplee:mem':'Carbapenémico: tratamiento de elección en infecciones por BLEE. Reservarlo para infecciones graves por el riesgo de carbapenemasas.',
+ 'eclc:fep':'En Enterobacter (AmpC) ceftriaxona induce resistencia durante el tratamiento: cefepima o carbapenémico son las opciones más fiables.',
+ 'pmir:col':'Las Proteus presentan resistencia intrínseca a colistina, nitrofurantoína y tigeciclina: no depende de mecanismos adquiridos.',
+ 'hinf:amc':'Entre un 15 y un 30 % de las cepas produce β-lactamasa: amoxicilina-clavulánico la neutraliza; la amoxicilina sola falla en esas cepas.',
+ 'paer:mem':'En P. aeruginosa, meropenem en infusión prolongada y dosis altas; comprobar siempre el antibiograma individual: la resistencia adquirida es frecuente.',
+ 'paer:gen':'Aminoglucósidos activos frente a Pseudomonas, pero solo como asociación sinérgica con betalactámico en bacteriemias graves.',
+ 'abam:col':'En A. baumannii multirresistente, colistina es con frecuencia la última opción; combinar según antibiograma y foco.',
+ 'bfrg:mtr':'Metronidazol es activo frente a anaerobios, pero en infecciones graves intraabdominales los carbapenémicos o amoxicilina-clavulánico cubren mejor el espectro completo.',
+ 'bfrg:cli':'Clindamicina cubre anaerobios orofaríngeos, pero B. fragilis es resistente con mucha frecuencia.',
+ 'cdif:van':'Vancomicina SOLO por vía oral en colitis por C. difficile (la vía IV no alcanza la luz colónica). Fidaxomicina es la alternativa de elección.',
+ 'cdif:mtr':'Metronidazol: alternativa en episodios no graves cuando hay restricción de vancomicina; menor eficacia en recidivas.',
+ 'kplee:czt':'Ceftazidima-avibactam cubre BLEE, KPC y OXA-48, pero NO las metalo-β-lactamasas (NDM): conviene conocer el mecanismo de resistencia antes de usarla.',
+ 'paer:ctt':'Ceftolozano-tazobactam: el β-lactámico con mejor actividad anti-Pseudomonas; opción frente a cepas resistentes a ceftazidima o piperacilina-tazobactam.',
+ 'abam:cfd':'Cefiderocol (cefalosporina sideróforo) mantiene actividad frente a Acinetobacter, Stenotrophomonas y Pseudomonas multirresistentes, incluidas cepas con carbapenemasas.',
+ 'ecol:mvb':'Meropenem-vaborbactam cubre BLEE y KPC; no es activo frente a metalo-β-lactamasas (NDM).',
+ 'evre:lzd':'Linezolid: tratamiento de referencia en VRE (vanA); daptomicina y tigeciclina son alternativas según el foco. Ni amoxicilina ni glucopéptidos son ya útiles.',
+ 'kpk:czt':'Ceftazidima-avibactam y meropenem-vaborbactam son las opciones de elección frente a las KPC; la actividad de aminoglucósidos, colistina y tigeciclina depende de cada cepa.',
+ 'kndm:cfd':'Ante una metalo-β-lactamasa (NDM), cefiderocol y colistina son las opciones más fiables: avibactam y vaborbactam NO recuperan la actividad de ceftazidima ni de meropenem.',
+ 'smal:sxt':'Cotrimoxazol es el tratamiento de elección en Stenotrophomonas; minociclina o levofloxacina (en asociación) como alternativas. Resistencia intrínseca al resto de β-lactámicos, incluidos carbapenemes.',
+  'smar:amc':'La AmpC cromosómica de Serratia la hace resistente de forma intrínseca a ampicilina, amoxicilina-clavulánico y cefalosporinas de 1.ª y 2.ª generación.',
+ 'smar:col':'Resistencia intrínseca a colistina y polimixinas (también a nitrofurantoína y tigeciclina): no dependerá del antibiograma, es una propiedad de la especie.',
+ 'mmor:amc':'Morganella tiene AmpC cromosómica: resistente intrínseca a ampicilina, amoxicilina-clavulánico y cefazolina. Su desrepresión puede inactivar cefalosporinas de 3.ª durante el tratamiento.',
+ 'mmor:col':'Resistencia intrínseca a colistina, nitrofurantoína y tigeciclina; también suele resistir tetraciclinas. El foco urinario deja fuera nitrofurantoína y fosfomicina por niveles bajos.',
+  'cfre:cro':'La AmpC inducible de C. freundii puede desreprimirse durante el tratamiento: la resistencia a cefalosporinas de 3.ª aparece a mitad de la pauta aunque el antibiograma inicial fuera sensible. Cefepima o carbapenémico son opciones más fiables en infecciones graves.',
+  'profi:cfz':'Cefazolina: profilaxis de referencia en cirugía limpia y limpia-contaminada (implantes ortopédicos, cardiaca, vascular). En SARM de alto riesgo se valora vancomicina como complemento o alternativa.',
+ 'profi:amc':'Amoxicilina-clavulánico cubre anaerobios en cirugía colorrectal, ginecológica o de cabeza y cuello; el metronidazol añadido a cefazolina es la alternativa clásica.',
+ 'cater:van':'Vancomicina: cobertura antiestafilocócica (MSSA/SARM y ECN) de elección en infección de catéter con hemocultivo positivo o sepsis; complementar con retirada del catéter si hay túnel infectado o compromiso sistémico.',
+ 'cater:dap':'Daptomicina: alternativa a vancomicina en infección de catéter por SARM/ECN, con actividad anti-biofilm; útil si hay tolerancia limitada a vancomicina o fracaso previo.',
+ 'caal:flu':'Fluconazol: elección en candidemia por C. albicans en paciente estable, tras retirar el catéter y descartar afectación ocular. Dosis de carga y mantenimiento ajustada a función renal.',
+ 'cglb:flu':'C. glabrata tiene sensibilidad reducida (dosis-dependiente) a fluconazol: la equinocandina es la elección, reservando fluconazol para cepas documentadas como sensibles.',
+ 'ckrz:flu':'C. krusei es resistente intrínseco a fluconazol (no depende del antibiograma): usar equinocandina, anfotericina B liposomal o voriconazol.',
+ 'cpar:mcf':'C. parapsilosis presenta sensibilidad reducida a equinocandinas (mutaciones FKS): en esta especie el fluconazol es preferible si la cepa es sensible.',
+ 'caur:mcf':'C. auris: equinocandinas como tratamiento de elección; multirresistencia habitual a azoles y sensibilidad reducida a anfotericina. Requiere aislamiento de contacto por los brotes nosocomiales.',
+ 'aspg:vcz':'Voriconazol: primera línea en aspergilosis invasora. Las equinocandinas solo tienen papel en profilaxis o combinación, y fluconazol es inútil (resistencia intrínseca).',
+ 'aspg:isv':'Isavuconazol: alternativa a voriconazol en aspergilosis invasora con mejor tolerancia y menos interacciones; único azólico con actividad frente a Mucorales (aprobado en mucormicosis).',
+ 'caur:isv':'C. auris: sensibilidad variable a isavuconazol; las equinocandinas siguen siendo la elección y la anfotericina B liposomal la alternativa en multirresistencia.',
+ 'aspg:posa':'Posaconazol: profilaxis de aspergilosis en neutropenia de alto riesgo y tratamiento de rescate de aspergilosis invasora; junto con isavuconazol, los únicos azólicos activos frente a Mucorales (el oral es de rescate en mucormicosis).',
+ 'kaoe:cro':'Klebsiella aerogenes (antes Enterobacter aerogenes) tiene AmpC inducible como el E. cloacae complex: la sensibilidad inicial a cefalosporinas de 3.ª puede perderse durante el tratamiento por desrepresión. Cefepima o carbapenémico en infecciones graves.',
+ 'eclc:cro':'La AmpC inducible puede desreprimirse durante el tratamiento: la resistencia a cefalosporinas de 3.ª aparece a mitad de la pauta aunque el antibiograma inicial fuera sensible. Cefepima o carbapenémico en infecciones graves.',
+ 'ckos:cro':'A diferencia de C. freundii, C. koseri conserva habitualmente la sensibilidad a cefalosporinas de 3.ª: su AmpC cromosómica se induce poco y rara vez se desreprime. Útil saberlo antes de escalar a carbapenémico.',
+ 'cfre:amc':'Ambos Citrobacter son resistentes por AmpC cromosómica a ampicilina, amoxicilina-clavulánico y cefalosporinas de 1.ª-2.ª; solo la ureidopenicilina con inhibidor y las cefalosporinas de espectro amplio los cubren.',
+ 'cfre:col':'Resistencia intrínseca a colistina y polimixinas (también a nitrofurantoína y tigeciclina), como ocurre en Serratia, Morganella y Proteus.',
+};
+
+/* ============================== ESTADO ============================== */
+let state = { filter:'all', flipped:false, query:'', spectrum:false, collapsed:new Set(), activeG:new Set(GROUPS.map(g=>g.name)) };
+
+const CATS = {S:{cls:'s',label:'Sensible'},I:{cls:'i',label:'Intermedio'},R:{cls:'r',label:'Resistente'},V:{cls:'v',label:'Variable según cepa'},'-':{cls:'na',label:'No aplicable / fuera de espectro'}};
+
+const allDrugs = FAMILIES.flatMap(f=>f.drugs.map(d=>({id:d[0],name:d[1],fam:f.name})));
+const allOrgs  = GROUPS.flatMap(g=>g.orgs);
+
+function val(orgId,drugId){
+  const o = allOrgs.find(x=>x.id===orgId); const idx = allDrugs.findIndex(d=>d.id===drugId);
+  return o.val.split(',')[idx];
+}
+function note(orgId,drugId){ return NOTES[orgId+':'+drugId]; }
+
+/* ============================== RENDER ============================== */
+const table = document.getElementById('grid');
+const countsEl = document.getElementById('counts');
+document.documentElement.style.setProperty('--fam-h','44px');
+
+function matchesFilter(v){
+  if(state.filter==='all') return true;
+  if(state.filter==='s')  return v==='S';
+  if(state.filter==='si') return v==='S'||v==='I';
+  if(state.filter==='r')  return v==='R';
+}
+function orgMatches(o){
+  if(!state.query) return true;
+  return (o.name+' '+o.sc).toLowerCase().includes(state.query);
+}
+function drugMatches(d){
+  if(!state.query) return false;
+  return d.name.toLowerCase().includes(state.query);
+}
+
+Object.assign(NOTES, {
+ 'cdif:fida':'Fidaxomicina es tan eficaz como la vancomicina oral y reduce las recaídas: primera opción en la colitis por C. difficile. El metronidazol quedó como segunda línea.',
+ 'pjir:sxt':'El cotrimoxazol es el tratamiento y la profilaxis de referencia de la neumonía por Pneumocystis. Alternativas: atovaquona, pentamidina o primaquina + clindamicina (no incluidas en la tabla).',
+ 'noca:sxt':'Nocardia: cotrimoxazol como primera opción (comprobar sensibilidad); linezolid, imipenem y amikacina como alternativas en formas graves. Tratamiento prolongado (6-12 meses).',
+ 'bruc:dox':'Brucelosis: doxiciclina + gentamicina (o rifampicina) durante 6 semanas; las fluoroquinolonas son alternativa en combinación. Nunca en monoterapia.',
+ 'MTB:amk':'M. tuberculosis exige tratamiento cuádruple (isoniazida, rifampicina, pirazinamida, etambutol), no incluido en la tabla; amikacina y fluoroquinolonas se reservan para formas resistentes.',
+ 'chla:dox':'Las clamidias son intracelulares: doxiciclina, azitromicina y fluoroquinolonas son la base terapéutica; los β-lactámicos no erradican las formas latentes.',
+ 'Nmen:cro':'N. meningitidis: ceftriaxona o penicilina G son el tratamiento de elección; quimioprofilaxis de contactos con rifampicina, ciprofloxacino o ceftriaxona.',
+ 'past:amox':'Pasteurella multocida (mordedura): amoxicilina-clavulánico es la primera opción; debe cubrirse además la flora oral humana del agresor.',
+ 'trep:peniG':'Treponema pallidum: la penicilina G parenteral es el único tratamiento de elección en todas las fases (incluido el embarazo); doxiciclina es alternativa fuera del embarazo.'
+});
+Object.assign(NOTES, {
+ 'evre:lzd':'Enterococo resistente a glucopéptidos (VRE, vanA): linezolid y daptomicina en dosis alta son las alternativas de referencia. Tigeciclina solo en partes blandas (niveles séricos bajos: nunca en bacteriemia). La nitrofurantoína conserva actividad y es opción oral en cistitis por VRE.',
+ 'efum:pzt':'E. faecium nosocomial es resistente a ampicilina en la mayoría de las cepas: si es sensible, ampicilina (± gentamicina en sinergia); si es VRE, linezolid o daptomicina. La distinción VRE/no-VRE es lo que marca el tratamiento.',
+ 'ert:uso':'Ertapenem NO cubre Pseudomonas, Acinetobacter ni enterococos: su nicho son las enterobacterias (incluidas productoras de BLEE) y los anaerobios en infecciones comunitarias, con la ventaja de una sola dosis diaria. Tampoco cubre SARM.',
+ 'evre:dbv':'Dalbavancina es inactiva frente al fenotipo vanA (el predominante en VRE) y solo conserva actividad in vitro frente a vanB: por eso su celda figura en rojo en esta columna. Tampoco es tratamiento del VRE establecido.',
+ 'evre:dap':'Daptomina en VRE: dosis alta (8-10 mg/kg/día), valorar sinergia con un β-lactámico en bacteriemia y endocarditis. La elección entre linezolid y daptomicina en VRE debe individualizarse según el sitio de infección (linezolid: niveles pulmonares altos; daptomicina: no usarla en neumonía por el surfactante), la CMI, la función renal (linezolid no requiere ajuste; daptomicina sí) y los patrones de resistencia locales (vigilar linezolid-resistencia en enterococos y posteriores a exposición prolongada). El inicio precoz de terapia activa es el principal factor pronóstico.'
+});
+const FC = {}; FAMILIES.forEach(f=>f.drugs.forEach(d=>FC[d[0]]=FAM_COLORS[f.id][0]));
+function cellHTML(orgId,drugId){
+  const v = val(orgId,drugId), c = CATS[v], n = note(orgId,drugId);
+  return `<td class="cell ${c.cls}${n?' noted':''}" style="--fc:${FC[drugId]}"><button class="b" data-org="${orgId}" data-drug="${drugId}" tabindex="0" aria-label="${allOrgs.find(o=>o.id===orgId).name} · ${allDrugs.find(d=>d.id===drugId).name}: ${c.label}">${v==='-'?'–':v}</button></td>`;
+}
+
+/* ============ VISTA ESPECTRO (estilo lámina): bloques de color por familia ============ */
+const MACROS=[
+ {name:'COCOS GRAM+', bg:'#8c4a47', subs:[
+   {name:'Estafilococos',orgs:['mssa','sarm','ecn']},
+   {name:'Estreptococos',orgs:['spyg','spne']},
+   {name:'Enterococos',orgs:['efal','efum','evre']}]},
+ {name:'BACILOS GRAM+', bg:'#6b7d5a', subs:[{name:'Listeria',orgs:['lmon']}]},
+ {name:'BACILOS GRAM−', bg:'#3f5d78', subs:[
+   {name:'Enterobacterias',orgs:['ecol','kplee','kpk','kndm','eclc','kaoe','pmir','smar','mmor','cfre','ckos','Salm']},
+   {name:'No fermentadores',orgs:['hinf','paer','abam','smal']},{name:'Cocobacilos y diplococos',orgs:['Nmen','past','bruc']}]},
+ {name:'ANAEROBIOS', bg:'#5a6b4f', subs:[{name:'Anaerobios',orgs:['bfrg','cdif']}]},
+ {name:'HONGOS', bg:'#7a6a8a', subs:[{name:'Hongos',orgs:['caal','cglb','ckrz','cpar','caur','aspg']}]},
+ {name:'ATÍPICOS · ESPIROQUETAS · AAR', bg:'#6b4a7a', subs:[{name:'Actinomicetos e intracelulares',orgs:['noca','chla']},{name:'Espiroquetas',orgs:['trep']},{name:'Ácido-alcohol resistentes',orgs:['MTB']},{name:'Hongos atípicos',orgs:['pjir']}]},
+];
+const orgName = id => allOrgs.find(o=>o.id===id).name;
+const SPEC_LBL = {S:'Sensible',I:'Intermedio',R:'Resistente',V:'Variable','-':'No aplicable'};
+function spectrumHTML(){
+  let h1='',h2='',h3='';
+  MACROS.forEach(m=>{
+    const n=m.subs.reduce((a,x)=>a+x.orgs.length,0);
+    h1 += `<th colspan="${n}" style="text-align:center;padding:5px 4px;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;background:${m.bg};color:#fff;border-left:1px solid rgba(255,255,255,.35)">${m.name}</th>`;
+    m.subs.forEach(sub=>{
+      h2 += `<th colspan="${sub.orgs.length}" style="text-align:center;padding:3px;font-size:10px;background:color-mix(in srgb, ${m.bg} 16%, #fff);color:var(--ink);border-left:1px solid #d8d6ce">${sub.name}</th>`;
+      sub.orgs.forEach(oid=>{ h3 += `<th style="font-size:9px;font-weight:500;line-height:1.25;text-align:center;vertical-align:bottom;padding:4px 2px;border-left:1px solid #d8d6ce;background:#fff">${orgName(oid)}</th>`; });
+    });
+  });
+  let html = `<thead><tr class="famrow"><th class="corner" rowspan="3" style="min-width:200px;max-width:200px;left:0;z-index:6;padding:0"><div class="fambar" id="fambar" style="display:none"></div></th>${h1}</tr><tr class="drugrow">${h2}</tr><tr class="drugrow">${h3}</tr></thead><tbody>`;
+  FAMILIES.forEach(f=>{
+    const c=FAM_COLORS[f.id];
+    f.drugs.forEach((d,i)=>{
+      html += '<tr>';
+      if(i===0) html += `<td rowspan="${f.drugs.length}" style="position:sticky;left:0;z-index:4;padding:0;border:none;background:${c[1]};min-width:26px;width:26px"><span style="writing-mode:vertical-rl;transform:rotate(180deg);display:block;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:${c[0]};padding:6px 0">${f.name}</span></td>`;
+      html += `<th class="org" style="min-width:150px;text-transform:uppercase;font-size:10px;letter-spacing:.04em">${d[1]}<span class="sc">${DRUG_CLASS[d[0]]||''}${TRADE[d[0]]?' · '+TRADE[d[0]]:''}${TRADE[d[0]]?' · '+TRADE[d[0]]:''}</span></th>`;
+      MACROS.forEach(m=>m.subs.forEach(sub=>sub.orgs.forEach(oid=>{
+        const v=val(oid,d[0]);
+        const bg = v==='S' ? c[0]
+                 : (v==='I'||v==='V') ? `color-mix(in srgb, ${c[0]} 35%, #fff)`
+                 : v==='R' ? '#ffffff' : '#efece4';
+        html += `<td class="cell spec" style="background:${bg};min-width:40px;padding:0;border:none;border-left:1px solid #d8d6ce"><button class="b" data-drug="${d[0]}" data-org="${oid}" aria-label="${d[1]} frente a ${orgName(oid)}" style="width:100%;height:100%;min-height:24px;display:block;border:none;background:transparent;cursor:pointer" title="${d[1]}${TRADE[d[0]]?' ('+TRADE[d[0]]+')':''} · ${f.name}"></button></td>`;
+      })));
+      html += '</tr>';
+    });
+  });
+  return html + '</tbody>';
+}
+function openSpecPop(btn){
+  const d = allDrugs.find(x=>x.id===btn.dataset.drug);
+  const o = allOrgs.find(x=>x.id===btn.dataset.org);
+  const v = val(o.id,d.id), n = note(o.id,d.id);
+  document.getElementById('po-kicker').textContent = 'Vista espectro · '+o.name;
+  document.getElementById('po-title').textContent = d.name;
+  document.getElementById('po-cat').textContent = `${DRUG_CLASS[d.id]||''} · ${d.fam}`;
+  document.getElementById('po-note').innerHTML = `<b>${o.name}: ${SPEC_LBL[v]}</b>` + (n?`<br><br>${n}`:'');
+  pop.classList.add('open');
+  pop.style.left=Math.max(8,(window.innerWidth-330)/2)+'px';
+  pop.style.top=Math.max(8,(window.innerHeight-pop.offsetHeight-16)/2)+'px';
+}
+const LEGEND_ORIG = document.getElementById('legend').innerHTML;
+document.getElementById('specbtn').addEventListener('click',function(){
+  state.spectrum = !state.spectrum;
+  this.childNodes[1].textContent = state.spectrum ? 'Vista matriz' : 'Vista espectro';
+  document.getElementById('flip').disabled = state.spectrum;
+    render();
+});
+
+function render(){
+  const q = state.query;
+  let html='';
+  if(state.spectrum){
+    html = spectrumHTML();
+  } else if(!state.flipped){
+    const vis = FAMILIES.filter(f=>!state.collapsed.has('c:'+f.id));
+    const ncol = vis.reduce((a,f)=>a+f.drugs.length,0) + (FAMILIES.length-vis.length) + 1;
+    html += `<thead><tr class="famrow"><th class="corner" rowspan="2" style="min-width:225px;max-width:225px;left:0;z-index:6;padding:0;vertical-align:top"><div class="fambar" id="fambar" role="group" aria-label="Activar o desactivar familias de antibióticos"></div></th>`;
+    FAMILIES.forEach(f=>{ const c=FAM_COLORS[f.id], col=state.collapsed.has('c:'+f.id);
+      html += col
+        ? `<th class="fam-label fcol" data-fam="${f.id}" colspan="1" style="background:${c[1]};color:${c[0]}" title="Desplegar ${f.name}">▸</th>`
+        : `<th class="fam-label" data-fam="${f.id}" colspan="${f.drugs.length}" style="background:${c[1]};color:${c[0]}" title="Plegar ${f.name}">${f.name}</th>`;
+    });
+    html += `</tr><tr class="drugrow">`;
+    FAMILIES.forEach(f=>{
+      if(state.collapsed.has('c:'+f.id)){ html += `<th class="stub" data-fam="${f.id}" title="Desplegar ${f.name}"></th>`; return; }
+      f.drugs.forEach(d=>{ html += `<th title="${d[1]} · ${f.name}"><span class="dname" style="color:${FAM_COLORS[f.id][0]}">${d[1]}</span></th>`; });
+    });
+    html += `</tr></thead><tbody>`;
+    GROUPS.forEach(g=>{
+      if(!state.activeG.has(g.name)) return;
+      const show = g.orgs.filter(orgMatches);
+      if(!show.length) return;
+      const cg = 'g:'+g.name, col = !state.query && state.collapsed.has(cg);
+      html += `<tr class="grouprow" data-cg="${cg}" aria-expanded="${!col}" title="${col?'Desplegar':'Plegar'} grupo"><td colspan="${ncol}"><span class="arr">${col?'▸':'▾'}</span>${g.name}<span class="cnt">${show.length} especies</span></td></tr>`;
+      if(!col) show.forEach(o=>{
+        const dim = q && !orgMatches(o);
+        html += `<tr data-org="${o.id}"><th class="org${!dim&&q?' hit':''}">${o.name}<span class="sc">${o.sc}</span></th>`;
+        FAMILIES.forEach(f=>{
+          if(state.collapsed.has('c:'+f.id)){ html += `<td class="stubcell"></td>`; return; }
+          f.drugs.forEach(d=>{
+            const dm = q && d[1].toLowerCase().includes(q);
+            html += dm ? cellHTML(o.id,d[0]).replace('<button class="b"','<button class="b" style="outline:2px solid var(--violet);outline-offset:-2px"') : cellHTML(o.id,d[0]);
+          });
+        });
+        html += `</tr>`;
+      });
+    });
+    html += `</tbody>`;
+    } else {
+    /* Ejes girados: antibióticos en filas, microorganismos en columnas */
+    html += `<thead><tr class="famrow"><th class="corner" rowspan="2" style="min-width:225px;max-width:225px;left:0;z-index:6;padding:0;vertical-align:top"><div class="fambar" id="fambar" role="group" aria-label="Activar o desactivar familias de antibióticos"></div></th>`;
+    GROUPS.forEach(g=>{ html += `<th colspan="${g.orgs.length}" style="text-align:left;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;background:var(--ink);color:#F2F1EC">${g.name}</th>`; });
+    html += `</tr><tr class="drugrow">`;
+    GROUPS.forEach(g=>g.orgs.forEach(o=>{ html += `<th title="${o.name} · ${o.sc}"><span class="dname">${o.name}<br><span style="color:var(--ink-soft)">${o.sc}</span></span></th>`; }));
+    html += `</tr></thead><tbody>`;
+    FAMILIES.forEach(f=>{
+      if(state.familiesOpen===false){ /* sin plegado en modo girado: mostrar todo */ }
+      const cg = 'f:'+f.name, col = !state.query && state.collapsed.has(cg), c=FAM_COLORS[f.id];
+      html += `<tr class="grouprow" data-cg="${cg}" aria-expanded="${!col}" title="${col?'Desplegar':'Plegar'} familia"><td colspan="${allOrgs.length+1}" style="background:${c[1]};color:${c[0]}"><span class="arr">${col?'▸':'▾'}</span>${f.name}</td></tr>`;
+      if(!col) f.drugs.forEach(d=>{
+        html += `<tr><th class="org" title="${d[1]} · ${f.name}">${d[1]}<span class="sc">${DRUG_CLASS[d[0]]} · ${f.name}${TRADE[d[0]]?' · '+TRADE[d[0]]:''}</span></th>`;
+        GROUPS.forEach(g=>g.orgs.forEach(o=>{
+          const dm = q && (d[1].toLowerCase().includes(q));
+          html += dm ? cellHTML(o.id,d[0]).replace('<button class="b"','<button class="b" style="outline:2px solid var(--violet);outline-offset:-2px"') : cellHTML(o.id,d[0]);
+        }));
+        html += `</tr>`;
+      });
+    });
+    html += `</tbody>`;
+  }
+  table.innerHTML = html;
+  countsEl.textContent = state.spectrum
+    ? `Vista espectro: ${allDrugs.length} fármacos × ${allOrgs.length} especies, agrupadas por familias de microorganismos`
+    : state.flipped
+      ? `${allDrugs.length} antibióticos × ${allOrgs.length} microorganismos · ${FAMILIES.length} familias`
+      : `${allOrgs.length} microorganismos × ${allDrugs.length} antibióticos · ${FAMILIES.length} familias`;
+  if(!state.spectrum) applyFilterDim();
+  document.getElementById('legend').innerHTML = state.spectrum
+    ? `<span class="chip"><span class="dot" style="background:#4a4a44;color:#fff">■</span> Bloque de color = sensible</span>
+       <span class="chip"><span class="dot" style="background:#c9c6ba;color:#fff">■</span> Tono tenue = intermedio / variable</span>
+       <span class="chip"><span class="dot" style="background:#fff;box-shadow:inset 0 0 0 1.5px #ccc">·</span> Blanco = resistente</span>
+       <span class="chip"><span class="dot na">–</span> No aplicable</span>`
+    : LEGEND_ORIG;
+  buildBars();
+  requestAnimationFrame(syncHeader);
+}
+function applyFilterDim(){
+  table.querySelectorAll('td.cell').forEach(td=>{
+    const b = td.querySelector('.b'); if(!b) return;
+    const v = b.textContent.trim()==='–' ? '-' : b.textContent.trim();
+    td.classList.toggle('dimmed', !matchesFilter(v));
+  });
+}
+
+/* Medir la altura real de la fila de familias y ajustar el anclaje de la fila de fármacos */
+function syncHeader(){
+  const fam = table.querySelector('thead tr.famrow');
+  if(!fam) return;
+  const h = fam.getBoundingClientRect().height;
+  if(h > 4) document.documentElement.style.setProperty('--fam-h', h+'px');
+}
+window.addEventListener('resize', syncHeader);
+
+/* ============================== INTERACCIÓN ============================== */
+document.querySelectorAll('.fgroup button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.fgroup button').forEach(b=>b.setAttribute('aria-pressed','false'));
+    btn.setAttribute('aria-pressed','true');
+    state.filter = btn.dataset.filter;
+    applyFilterDim();
+  });
+});
+document.getElementById('search').addEventListener('input',e=>{
+  state.query = e.target.value.trim().toLowerCase();
+  render();
+});
+document.getElementById('flip').addEventListener('click',()=>{
+  state.flipped = !state.flipped; render();
+});
+/* Resaltado en cruz al pasar el ratón */
+table.addEventListener('mouseover',e=>{
+  const td = e.target.closest('td.cell'); if(!td) return;
+  const tr = td.parentElement, idx = [...tr.children].indexOf(td);
+  table.querySelectorAll('.col-hover').forEach(x=>x.classList.remove('col-hover'));
+  tr.querySelector('th')?.classList.add('col-hover');
+  td.classList.add('col-hover');
+  table.querySelectorAll('tbody tr').forEach(r=>r.children[idx]?.classList.add('col-hover'));
+});
+table.addEventListener('mouseleave',()=>table.querySelectorAll('.col-hover').forEach(x=>x.classList.remove('col-hover')));
+
+/* Popover de detalle */
+const pop = document.getElementById('popover');
+function openPop(btn){
+  const orgId = btn.dataset.org, drugId = btn.dataset.drug;
+  const org = allOrgs.find(o=>o.id===orgId), drug = allDrugs.find(d=>d.id===drugId);
+  const v = val(orgId,drugId), c = CATS[v], n = note(orgId,drugId);
+  document.getElementById('po-kicker').textContent = org.name;
+  document.getElementById('po-title').textContent = drug.name;
+  document.getElementById('po-cat').textContent = `${DRUG_CLASS[drugId]} · ${drug.fam}`;
+  document.getElementById('po-note').innerHTML =
+    `<b>${org.sc} — ${c.label}.</b> ${n ? n : (v==='-' ? 'Fuera del espectro clínico útil frente a este microorganismo (resistencia intrínseca o indicación no establecida).' : 'Comportamiento habitual; confirma siempre con el antibiograma individual de la cepa.')}`;
+  pop.classList.add('open');
+  const r = btn.getBoundingClientRect();
+  let x = Math.min(r.right+10, window.innerWidth-330), y = r.top-10;
+  pop.style.left = Math.max(8,x)+'px';
+  pop.style.top = Math.max(8, Math.min(y, window.innerHeight-pop.offsetHeight-16))+'px';
+  pop.querySelector('.po-close').focus();
+}
+table.addEventListener('click',e=>{
+  const flab = e.target.closest('.fam-label, .drugrow .stub');
+  if(flab && flab.dataset.fam){ const k='c:'+flab.dataset.fam; state.collapsed.has(k)?state.collapsed.delete(k):state.collapsed.add(k); render(); return; }
+  const gr = e.target.closest('tr.grouprow');
+  if(gr){ const k=gr.dataset.cg; state.collapsed.has(k)?state.collapsed.delete(k):state.collapsed.add(k); render(); return; }
+  const b = e.target.closest('td.cell .b');
+    if(e.target.closest('#taxtree')||e.target.closest('#popover'))return;
+if(!b){ pop.classList.remove('open'); return; }
+  if(b.dataset.org){ openSpecPop(b); return; }
+  openPop(b);
+});
+document.getElementById('poclose').addEventListener('click',()=>pop.classList.remove('open'));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.classList.remove('open'); });
+document.addEventListener('click',e=>{ if(!pop.contains(e.target) && !e.target.closest('td.cell .b, .ad-chip')) pop.classList.remove('open'); });
+
+/* ==================== SELECTOR TERAPÉUTICO POR FOCO ==================== */
+const SITES = [
+ {id:'meningitis', name:'Meningitis / SNC',
+  note:'Solo cuentan los fármacos que alcanzan el LCR: β-lactámicos a dosis alta, vancomicina, linezolid, cotrimoxazol, metronidazol y levofloxacino. Aminoglucósidos, daptomicina y colistina apenas penetran.',
+  good:['peniG','amox','cro','mem','van','lzd','sxt','lev','mtr','caz','fep'],
+  poor:['ipm','cip','azi','cla','dox','gen','amk','dap','col','tgc','atm','cfz','cxm'], no:['nit','fos']},
+ {id:'neumonia', name:'Neumonía',
+  note:'Penetración pulmonar buena para β-lactámicos, macrólidos, fluoroquinolonas respiratorias, doxiciclina, linezolid y vancomicina. Daptomicina queda inactivada por el surfactante y los aminoglucósidos alcanzan baja concentración en el parénquima.',
+  good:['peniG','amox','amc','cro','mem','lev','azi','dox','van','lzd','sxt','fep','caz','cli','mtr'],
+  poor:['ipm','gen','amk','col','dap','tgc','cxm','atm','cip'], no:['nit','fos']},
+ {id:'endocarditis', name:'Endocarditis',
+  note:'Se requieren fármacos bactericidas y niveles séricos altos: β-lactámicos, vancomicina y daptomicina, con aminoglucósido en dosis sinérgica. Linezolid (bacteriostático) y tigeciclina (niveles séricos bajos) no son adecuados para esta indicación.',
+  good:['peniG','amox','amc','gen','amk','van','dap','cro','mem','cip','lev','fep'],
+  poor:['lzd','dox','tgc','cla','pzt','sxt'], no:['nit','fos','azi','cxm']},
+ {id:'bacteriemia', name:'Bacteriemia',
+  note:'En el torrente sanguíneo la mayoría de antibióticos IV funciona si la cepa es sensible; el factor limitante son los fármacos con niveles séricos escasos (tigeciclina) o de acción exclusivamente urinaria (nitrofurantoína, fosfomicina oral).',
+  good:['peniG','amox','amc','pzt','cro','caz','fep','mem','ipm','cip','lev','gen','amk','van','dap','lzd','col','czt','ctt','mvb','cfd','atm','sxt','dox','cli','mtr','azi','cla'],
+  poor:['tgc','fos'], no:['nit']},
+ {id:'brc', name:'Bacteriemia relacionada con catéter (BRC)',
+  note:'Igual que la bacteriemia, con dos particularidades: valorar retirar el catéter y la terapia de encierro (lock) con vancomicina o daptomicina. Tigeciclina y fosfomicina oral quedan fuera.',
+  good:['peniG','amox','amc','pzt','cro','caz','fep','mem','ipm','cip','lev','gen','amk','van','dap','lzd','col','czt','ctt','mvb','cfd','atm','sxt','dox','cli','mtr','azi','cla'],
+  poor:['tgc','fos'], no:['nit']},
+ {id:'orina', name:'Infección urinaria',
+  note:'Aquí manda la excreción urinaria: nitrofurantoína y fosfomicina oral son de primera línea en cistitis pese a no dar niveles sistémicos. Fármacos que no alcanzan concentración en orina (daptomicina, linezolid, tigeciclina o vancomicina IV) no sirven aunque la cepa sea sensible.',
+  good:['nit','fos','amox','amc','sxt','cip','lev','dox','cro','gen','amk','mem','cfz','cxm'],
+  poor:['col','caz','fep','atm','pzt','ipm'], no:['dap','van','lzd','tgc','cli','mtr','azi','cla']},
+ {id:'intraabdominal', name:'Infección intraabdominal',
+  note:'Debe cubrirse siempre la flora anaerobia (metronidazol, amoxicilina-clavulánico o carbapenémico). Tigeciclina alcanza niveles excelentes en tejido biliar e intestinal; nitrofurantoína y fosfomicina no tienen papel sistémico aquí.',
+  good:['amc','pzt','cro','mem','ipm','tgc','mtr','caz','fep','cip','lev','gen','amk','col','czt','ctt','mvb','cfd'],
+  poor:['azi','cla','cli','dap','lzd','van','sxt','dox'], no:['nit','fos']},
+ {id:'osea', name:'Infección ósea / osteomielitis',
+  note:'Fármacos con buena penetración ósea: vancomicina, linezolid, daptomicina, clindamicina, fluoroquinolonas, doxiciclina y cotrimoxazol. Aminoglucósidos, colistina y tigeciclina penetran mal en hueso.',
+  good:['van','lzd','dap','cli','cip','lev','dox','sxt','mem','cro','amc','pzt','fep','caz','czt','ctt','mvb','cfd'],
+  poor:['gen','amk','col','tgc','atm','peniG','amox','azi','cla','mtr'], no:['nit','fos']},
+ {id:'blandas', name:'Piel y partes blandas',
+  note:'Cobertura antiestafilocócica esencial: cefazolina en MSSA, vancomicina, linezolid o daptomicina en SARM, con clindamicina, doxiciclina o cotrimoxazol como orales. Nitrofurantoína y fosfomicina no tienen indicación en tejido blando.',
+  good:['amox','amc','cfz','cro','cli','van','dap','lzd','dox','sxt','lev','cip','mem','pzt','tgc','caz','fep'],
+  poor:['gen','amk','col','mtr','atm','azi'], no:['nit','fos']},
+ {id:'profi', name:'Profilaxis quirúrgica postoperatoria',
+  note:'Pauta única (o <24 h) IV inmediatamente antes de la incisión: cefazolina como referencia en cirugía limpia y limpia-contaminada, amoxicilina-clavulánico o metronidazol añadido si hay flora anaerobia (colorrectal, ginecológica, cabeza y cuello). No aplican fármacos orales de acción urinaria ni los nuevos β-lactámicos, reservados a terapéutica.',
+  good:['cfz','amc','mtr','van','cli'],
+  poor:['cro','fep','mem','cip','lev','gen','amk','dox','sxt','peniG','amox','cxm','atm'], no:['nit','fos','dap','lzd','tgc','col','azi','cla']},
+ {id:'cater', name:'Infección de catéter (túnel / orificio de salida)',
+  note:'A diferencia de la BRC, aquí predomina la colonización local (S. aureus, ECN, Pseudomonas, Candida): tratar como bacteriemia si hay hemocultivos positivos. Los niveles tisulares cutáneos exigen cobertura antiestafilocócica; fármacos solo-orina y tigeciclina quedan fuera.',
+  good:['van','dap','lzd','cfz','amox','amc','pzt','mem','cip','lev','gen','amk','col','czt','ctt','mvb','cfd','sxt','dox'],
+  poor:['tgc','fos','azi','cla'], no:['nit']},
+ {id:'cand', name:'Candidemia / candidiasis asociada a catéter',
+  note:'Retirar (o cambiar) el catéter y hacer exploración de fondo de ojo (endoftalmitis). Primera línea: equinocandina; fluconazol si el paciente está estable y la cepa susceptible. Duración desde el primer hemocultivo negativo. Solo aplican antifúngicos: los antibacterianos no tratan la candidiasis.',
+  good:['eqx','flu','amb'],
+  poor:['vcz','fcy','itc'], no:[]},
+ {id:'protesis', name:'Infección sobre material protésico',
+  note:'Fármacos con actividad anti-biofilm (daptomicina, linezolid, rifampicina —no incluida aquí— como adyuvante oral) y valorar retirada del material. La penetración en biofilm limita aminoglucósidos y colistina.',
+  good:['van','dap','lzd','cip','lev','mem','cro','dox','sxt','cfz','amc','pzt','fep','czt','ctt','mvb','cfd','tgc'],
+  poor:['gen','amk','col'], no:['nit','fos','mtr']},
+];
+
+const adOrg=document.getElementById('ad-org'), adSite=document.getElementById('ad-site'), adRes=document.getElementById('ad-results');
+const alrOn=document.getElementById('alr-on'), alrSev=document.getElementById('alr-sev');
+alrOn.addEventListener('change',()=>{ alrSev.disabled=!alrOn.checked; renderAdvisor(); });
+alrSev.addEventListener('change',renderAdvisor);
+/* Todos los beta-lactamicos de la tabla; la aztreonam se trata aparte (reactividad cruzada despreciable) */
+const BL=new Set(['peniG','amox','amc','pzt','cfz','cxm','cro','caz','fep','mem','ipm','czt','ctt','mvb','cfd','atm']);
+const ORG_GROUP={}; GROUPS.forEach(g=>g.orgs.forEach(o=>ORG_GROUP[o.id]=g.name));
+[...allOrgs].sort((a,b)=>a.name.localeCompare(b.name)).forEach(o=>{
+  const op=document.createElement('option'); op.value=o.id;
+  op.textContent=o.name+' — '+o.sc; adOrg.appendChild(op);
+});
+SITES.forEach(st=>{
+  const op=document.createElement('option'); op.value=st.id; op.textContent=st.name; adSite.appendChild(op);
+});
+
+function siteClass(st,did){ return st.good.includes(did)?'good':st.poor.includes(did)?'poor':st.no.includes(did)?'no':'std'; }
+const SITE_WORD={good:'buena penetración en el foco',poor:'penetración limitada en el foco',std:'penetración habitual',no:'no alcanza el foco'};
+
+function renderAdvisor(){
+  if(!adOrg.value || !adSite.value){
+    adRes.innerHTML='<div class="ad-empty">Elige microorganismo y tipo de infección para ver los antibióticos ordenados por actividad y penetración tisular.</div>';
+    return;
+  }
+  const o=allOrgs.find(x=>x.id===adOrg.value), st=SITES.find(x=>x.id===adSite.value);
+  const allergy=alrOn.checked, anaphy=allergy && alrSev.value==='anafilaxia';
+  const buckets={pri:[],alt:[],mat:[],evi:[]};
+  allDrugs.forEach(d=>{
+    const cat=val(o.id,d.id), sc=siteClass(st,d.id);
+    if(sc==='no' || cat==='R' || cat==='-') buckets.evi.push([d,cat,sc, BL.has(d.id)&&d.id!=='atm' ? 'bl':'']);
+    else if(allergy && BL.has(d.id)){
+      if(d.id==='atm') buckets[anaphy?'mat':'pri'].push([d,cat,sc,'atm']);
+      else if(anaphy) buckets.evi.push([d,cat,sc,'blx']);
+      else buckets.mat.push([d,cat,sc,'bl']);
+    }
+    else if(cat==='S' && (sc==='good'||sc==='std')) (sc==='good'?buckets.pri:buckets.alt).push([d,cat,sc,'']);
+    else buckets.mat.push([d,cat,sc,'']);
+  });
+  const chip=([d,cat,sc,flag])=>{
+    const cls = flag==='blx'?' excluded': flag==='bl'||flag==='atm'?' demoted':'';
+    const mark = flag==='bl'?' ⚠': flag==='atm'?' ✚': flag==='blx'?' ⚠':'';
+    return `<button class="ad-chip${cls}" data-drug="${d.id}" title="${TRADE[d.id]?'Nombre comercial: '+TRADE[d.id]:d.name}"><span class="cv ${CATS[cat].cls}">${cat==='-'?'–':cat}</span>${d.name}${mark}</button>`; };
+  const row=(lab,arr,cls)=> arr.length? `<div class="ad-row ${cls}"><div class="ad-lab">${lab} (${arr.length})</div><div class="ad-chips">${arr.map(chip).join('')}</div></div>`:'';
+  const alrNote = allergy ? ` <b>Modo alergia a β-lactámicos activo (${anaphy?'anafilaxia':alrSev.value==='retardada'?'reacción retardada':'leve'}):</b> los β-lactámicos se recalifican — ⚠ bajan a «Con matices» con valoración alergológica previa${anaphy?' o pasan a «Evitar» directamente':''}. ✚ Aztreonam: reactividad cruzada despreciable con penicilinas y cefalosporinas, opción válida${anaphy?' incluso en anafilaxia':''}. La desensibilización o el uso de carbapenemes en reacciones no graves lo decide Alergia.` : '';
+  adRes.innerHTML =
+    `<div class="ad-site-note"><b>${o.name} (${o.sc})</b> · <b>${st.name}.</b> ${st.note}${alrNote}</div>` +
+    row('Elección razonable · sensible con buena penetración', buckets.pri,'') +
+    row('Alternativa razonable · sensible con penetración habitual', buckets.alt,'') +
+    row('Con matices · intermedio/variable o penetración limitada', buckets.mat,'') +
+    row('Evitar · resistente, fuera de espectro o sin penetración', buckets.evi,'evitar');
+}
+adOrg.addEventListener('change',renderAdvisor);
+adSite.addEventListener('change',renderAdvisor);
+
+/* ---------- Cobertura conjunta multi-germen ---------- */
+const MULTI_SITES=[['orina','Orina'],['hc','Hemocultivo (HC)'],['bas','BAS / esputo'],
+                   ['cateter','Catéter central'],['abd','Líquido abdominal'],['lcr','LCR']];
+const MULTI_MAX=8;
+let multiRows=[{org:'',site:'orina'},{org:'',site:'hc'}];
+const mWrap=document.getElementById('multi-rows'), mRes=document.getElementById('multi-results');
+function renderMulti(){
+  mWrap.innerHTML = multiRows.map((r,i)=>`
+    <div class="mrow">
+      <select data-i="${i}" data-k="org" aria-label="Germen ${i+1}"><option value="">— Germen —</option>${allOrgs.map(o=>`<option value="${o.id}"${r.org===o.id?' selected':''}>${o.name}</option>`).join('')}</select>
+      <select data-i="${i}" data-k="site" aria-label="Localización ${i+1}">${MULTI_SITES.map(x=>`<option value="${x[0]}"${r.site===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>
+      <button class="mdel" data-i="${i}" title="Quitar" ${multiRows.length<=1?'disabled':''}>✕</button>
+    </div>`).join('');
+  const sel=multiRows.filter(r=>r.org);
+  if(sel.length<1){ mRes.innerHTML='<p class="ad-empty">Elige al menos un germen para calcular la cobertura conjunta.</p>'; return; }
+  const msum=`<p class="msum"><b>Aislamientos:</b> ${sel.map(r=>`${allOrgs.find(o=>o.id===r.org).name} <i>(${MULTI_SITES.find(x=>x[0]===r.site)[1]})</i>`).join(' · ')}</p>`;
+  if(sel.length<2){ mRes.innerHTML=msum+'<p class="ad-empty">Añade un segundo germen para ver la cobertura conjunta.</p>'; return; }
+  const full=[],part=[],none=[];
+  allDrugs.forEach(d=>{
+    let sc=0,app=0;
+    sel.forEach(r=>{ const v=val(r.org,d.id); if(v==='-')return; app++; if(v==='S')sc++; });
+    if(!app)return;
+    (sc===sel.length?full:(sc>0?part:none)).push({d,sc,n:sel.length});
+  });
+  const famColor=id=>{ const f=FAMILIES.find(f=>f.drugs.some(x=>x[0]===id)); return FAM_COLORS[f.id][0]; };
+  const chips=arr=>arr.map(o=>`<span class="ad-chip" style="border-color:${famColor(o.d.id)};cursor:default"><span class="sw" style="background:${famColor(o.d.id)}"></span>${o.d.name}<span class="mfrac">${o.sc}/${o.n}</span></span>`).join('');
+  mRes.innerHTML = msum +
+    `<div class="ad-row"><div class="ad-lab">Cubre todos (${full.length})</div><div class="ad-chips">${chips(full)||'<span class="ad-empty">Ninguno</span>'}</div></div>`+
+    `<div class="ad-row"><div class="ad-lab">Cobertura parcial (${part.length})</div><div class="ad-chips">${chips(part)||'<span class="ad-empty">Ninguno</span>'}</div></div>`+
+    `<div class="ad-row"><div class="ad-lab">No cubre algún germen (${none.length})</div><div class="ad-chips">${chips(none)||'<span class="ad-empty">Ninguno</span>'}</div></div>`;
+}
+mWrap.addEventListener('change',e=>{ const t=e.target; if(!t.dataset.k)return; multiRows[+t.dataset.i][t.dataset.k]=t.value; renderMulti(); });
+mWrap.addEventListener('click',e=>{ const b=e.target.closest('.mdel'); if(b){ multiRows.splice(+b.dataset.i,1); renderMulti(); } });
+document.getElementById('multi-add').addEventListener('click',()=>{ if(multiRows.length<MULTI_MAX){ multiRows.push({org:'',site:'orina'}); renderMulti(); } });
+renderMulti();
+
+/* ---------- Pestañas de la columna de asesoria ---------- */
+const PANE_IDS=['ad-sec','multi-sec'];
+document.querySelectorAll('#adtabbar .adtab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#adtabbar .adtab').forEach(x=>x.classList.toggle('active',x===b));
+  PANE_IDS.forEach(id=>{ document.getElementById(id).style.display = id===b.dataset.pane ? '' : 'none'; });
+}));
+
+/* ---------- Pruebas diagnosticas por patologia ---------- */
+const DX_DATA={
+ neumonia:{germs:['Streptococcus pneumoniae','Haemophilus influenzae','Mycoplasma pneumoniae','Chlamydia pneumoniae','Legionella pneumophila','Virus respiratorios (influenza, VRS, SARS-CoV-2)','Staphylococcus aureus (postgripe)','Pseudomonas aeruginosa (bronquiectasias)','Aspergillus spp. (inmunosupresión)'],
+  cards:[
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica · 2 venas distintas',d:'Antes del primer antibiótico.'},
+   {n:'Esputo / broncoaspirado (BAS): Gram + cultivo',g:'cult',s:'Esputo expectorado (calidad: <10 células epiteliales y >25 leucocitos/campo) o broncoaspirado',d:'Con recuento celular de calidad de la muestra.'},
+   {n:'Lavado broncoalveolar / catéter de protección',g:'cult',s:'Fibrobroncoscopio (LBA) o catéter telescópico de protección',d:'Neumonía grave o asociada a ventilación: Gram + cultivo cuantitativo.'},
+   {n:'Cultivo de líquido pleural',g:'cult',s:'Toracocentesis (pleurestesia)',d:'Si derrame paraneumónico: Gram, cultivo y citología.'},
+   {n:'Antígeno de Legionella pneumophila',g:'ag',s:'Orina aislada (no precisa centrifugado)',d:'Rápido, no sustituye al cultivo.'},
+   {n:'Antígeno de neumococo',g:'ag',s:'Orina aislada',d:'Rápido; se mantiene positivo tras antibiótico.'},
+   {n:'PCR panel de virus respiratorios',g:'pcr',s:'Frotis o aspirado nasofaríngeo',d:'Influenza A/B, VRS, SARS-CoV-2, rinovirus, metapneumovirus…'},
+   {n:'PCR de bacterias atípicas',g:'pcr',s:'Frotis nasofaríngeo + esputo',d:'Mycoplasma pneumoniae, Chlamydia pneumoniae…'},
+   {n:'GeneXpert / cultivo de tuberculosis',g:'pcr',s:'2 esputos (o LBA)',d:'Si clínica >2–3 semanas, inmunodepresión o sospecha epidemiológica.'}],
+  immu:[
+   {n:'Galactomanano sérico / β-D-glucano',g:'ag',s:'Sangre',d:'Aspergilosis invasora y PJP.'},
+   {n:'PCR de Pneumocystis jirovecii',g:'pcr',s:'LBA o esputo inducido',d:'Si sospecha de neumonía por PJP.'},
+   {n:'Carga viral CMV / EBV',g:'pcr',s:'Sangre (EDTA)',d:'Reactivación viral en inmunosupresión.'},
+   {n:'TAC de tórax precoz',g:'img',s:'Imagen con contraste',d:'Patrón en vidrio deslustrado (PJP), signo del halo (aspergilosis).'},
+   {n:'Cultivo de hongos y micobacterias',g:'cult',s:'Esputo / LBA',d:'Siempre que haya inmunosupresión con imagen atípica.'}]},
+ meningitis:{germs:['Streptococcus pneumoniae','Neisseria meningitidis','Haemophilus influenzae tipo b','Listeria monocytogenes (≥50 años / inmunosupresión)','VHS 1/2 · VVZ · enterovirus','Cryptococcus neoformans (inmunosupresión)','Streptococcus agalactiae (neonato)'],
+  cards:[
+   {n:'LCR: citoquímica + Gram + cultivo',g:'cult',s:'Punción lumbar (2–4 tubos); medir presión de apertura',d:'Recuento celular, glucosa y proteínas con glucemia pareada.'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'Siempre, incluso antes de la punción si el paciente está inestable.'},
+   {n:'Látex-aglutinación / CrAg en LCR',g:'ag',s:'LCR',d:'Según epidemiología; Cryptococcus en inmunodeprimidos.'},
+   {n:'PCR de LCR (panel meningitis/encefalitis)',g:'pcr',s:'LCR',d:'Neumococo, meningococo, H. influenzae, VHS 1/2, enterovirus, VVZ…'},
+   {n:'PCR en plasma de meningococo',g:'pcr',s:'Sangre (EDTA)',d:'Útil si ya recibió antibiótico; mantener aislamiento respiratorio hasta descartar.'}],
+  immu:[
+   {n:'CrAg en suero y LCR',g:'ag',s:'Sangre + LCR',d:'Cryptococcus: imprescindible en inmunosupresión.'},
+   {n:'PCR de Toxoplasma / virus JC',g:'pcr',s:'LCR',d:'Lesiones focales en inmunosupresión.'},
+   {n:'RM con contraste',g:'img',s:'Imagen',d:'Abscesos, encefalitis, complicaciones.'},
+   {n:'Cultivo de LCR para hongos/TB + β-D-glucano',g:'cult',s:'LCR',d:'Meningitis subagudas en inmunosupresión.'}]},
+ pielonefritis:{germs:['Escherichia coli (~80%)','Klebsiella pneumoniae','Proteus mirabilis','Enterococcus faecalis','Pseudomonas aeruginosa (sonda/manipulación)','Staphylococcus aureus (vía hematógena)'],
+  cards:[
+   {n:'Urocultivo con antibiograma',g:'cult',s:'Orina de chorro medio (limpieza previa, recipiente estéril); sondaje solo si retención',d:'Imprescindible, antes del primer antibiótico.'},
+   {n:'Gram de sedimento urinario',g:'cult',s:'Orina centrifugada del mismo recipiente',d:'Orientación inmediata del germen y la leucocituria.'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'Si signos sistémicos o sepsis urológica.'},
+   {n:'Panel molecular de orina (opcional)',g:'pcr',s:'Orina',d:'Rápido, pero no da sensibilidad: no sustituye al urocultivo.'},
+   {n:'Ecografía / TAC abdominal',g:'img',s:'Imagen',d:'Si sospecha de obstrucción, litiasis o absceso renal.'},
+   {n:'Analítica: creatinina, PCR, procalcitonina',g:'img',s:'Sangre',d:'Función renal y gravedad.'}],
+  immu:[
+   {n:'Urocultivo de control',g:'cult',s:'Orina',d:'Confirmar erradicación al terminar.'},
+   {n:'Cultivo de orina para hongos',g:'cult',s:'Orina',d:'Candiduria en sondados inmunosuprimidos.'},
+   {n:'TAC precoz con contraste',g:'img',s:'Imagen',d:'Absceso renal/perirrenal: más frecuente en inmunosupresión.'}]},
+ bacteriemia:{germs:['Staphylococcus aureus','Escherichia coli','Streptococcus pneumoniae','Klebsiella pneumoniae','Otras enterobacterias','Enterococcus spp.','Candida spp. (catéter / nutrición parenteral)'],
+  cards:[
+   {n:'Hemocultivos ×2 (aerobio + anaerobio)',g:'cult',s:'Sangre periférica de 2 venas distintas',d:'Antes del antibiótico; volumen adulto 8–10 mL por frasco.'},
+   {n:'Control de hemocultivos a las 48–72 h',g:'cult',s:'Sangre periférica',d:'Hasta la negativización.'},
+   {n:'Cultivo del foco sospechado',g:'cult',s:'Según foco: orina, BAS, herida, LCR…',d:'Búsqueda activa del origen.'},
+   {n:'PCR de hemocultivo positivo / 16S',g:'pcr',s:'Frasco de hemocultivo positivo o sangre',d:'Identificación rápida cuando la tinción orientan poco.'},
+   {n:'Ecocardiograma (TEE si precisa)',g:'img',s:'Imagen',d:'Si sospecha de endocarditis.'},
+   {n:'TAC / imagen dirigida',g:'img',s:'Imagen',d:'Búsqueda de foco si no queda claro.'}],
+  immu:[
+   {n:'β-D-glucano / galactomanano sérico',g:'ag',s:'Sangre',d:'Candidemia y aspergilosis invasora.'},
+   {n:'Carga viral CMV / EBV',g:'pcr',s:'Sangre',d:'Reactivación viral.'},
+   {n:'Cultivo de hongos prolongado (14 días)',g:'cult',s:'Sangre',d:'Si sospecha de candidemia con hemocultivos negativos.'}]},
+ bcv:{germs:['Staphylococcus epidermidis y otros SCN','Staphylococcus aureus (incl. SARM)','Enterobacterias','Pseudomonas aeruginosa','Enterococcus spp.','Candida spp.'],
+  cards:[
+   {n:'Hemocultivos simultáneos: periférico + catéter',g:'cult',s:'Sangre de vena periférica y de cada lumen del catéter',d:'Comparación de tiempo de positividad o recuento cuantitativo.'},
+   {n:'Punta de catéter (técnica de Maki)',g:'cult',s:'Punta del catéter retirado (5 cm distal)',d:'Cultivo semicuantitativo en agar sangre.'},
+   {n:'Hemocultivos de control a las 48–72 h',g:'cult',s:'Sangre periférica',d:'Tras retirada o cambio de tratamiento.'},
+   {n:'PCR de hemocultivo positivo',g:'pcr',s:'Frasco positivo',d:'Acorta la identificación (SARM, Candida…).'},
+   {n:'Ecocardiograma / TAC',g:'img',s:'Imagen',d:'Si sospecha de endocarditis, tromboflebitis séptica o absceso.'}],
+  immu:[
+   {n:'β-D-glucano y cultivo de hongos prolongado',g:'ag',s:'Sangre',d:'Candidemia asociada a catéter en inmunosupresión.'},
+   {n:'Hemocultivos de lúmenes con recuento cuantitativo',g:'cult',s:'Sangre de cada lumen',d:'Diferencial >3× apoya origen catéter.'}]},
+ partes:{germs:['Streptococcus pyogenes','Staphylococcus aureus (MSSA / SARM comunitario)','Anaerobios orales','Pasteurella multocida (mordedura perro/gato)','Capnocytophaga canimorsus (asplenia, mordedura)','Aeromonas hydrophila (agua dulce)','Vibrio vulnificus (agua salada)','Clostridium perfringens (gangrena gaseosa)'],
+  cards:[
+   {n:'Exudado de la herida: Gram + cultivo',g:'cult',s:'Biopsia o lecho profundo de la herida (nunca superficie; el hisopo superficial desvía)',d:'De tejido profundo o lecho limpio.'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'Si afectación sistémica.'},
+   {n:'Punción de flictena / vesícula',g:'cult',s:'Aspirado con jeringa fina de la flictena intacta',d:'Si hay.'},
+   {n:'Cultivo de tejido quirúrgico',g:'cult',s:'Muestras del lecho durante el desbridamiento',d:'En el desbridamiento; una por zona.'},
+   {n:'Cultivo anaerobio específico',g:'cult',s:'Tejido en medio de transporte anaerobio',d:'Heridas profundas, mordeduras, inmunodepresión.'},
+   {n:'PCR de tejido/exudado: toxinas y virulencia',g:'pcr',s:'Tejido o exudado profundo',d:'S. pyogenes, PVL de S. aureus, Clostridium…'},
+   {n:'TAC / RM urgentes',g:'img',s:'Imagen',d:'Si sospecha de fascitis necrosante: exploración quirúrgica precoz.'}],
+  immu:[
+   {n:'Biopsia profunda para hongos y micobacterias',g:'cult',s:'Tejido (biopsia)',d:'Celulitis/fascitis en inmunosupresión: hongos y TB.'},
+   {n:'PCR universal (16S) de tejido',g:'pcr',s:'Tejido',d:'Agentes no habituales.'}]},
+ otitis:{germs:['Streptococcus pneumoniae','Haemophilus influenzae no tipificable','Moraxella catarrhalis','Streptococcus pyogenes','Pseudomonas aeruginosa (otitis externa maligna — diabético/inmunosuprimido)','Staphylococcus aureus (otitis externa)'],
+  cards:[
+   {n:'Exudado del oído medio por timpanocentesis / paracentesis',g:'cult',s:'Punción del tímpano por ORL tras limpiar el canal externo',d:'La muestra de calidad da el diagnóstico; el exudado del canal externo es contaminación.'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'Solo si signos sistémicos o complicaciones (mastoiditis, parálisis).'},
+   {n:'PCR múltiple de líquido de oído medio',g:'pcr',s:'Líquido de oído medio (timpanocentesis)',d:'Identifica bacterias y virus (otitis aguda del niño); no aporta sensibilidad.'},
+   {n:'TAC temporal / RM',g:'img',s:'Imagen',d:'Si sospecha de complicación: mastoiditis, absceso, trombosis del seno lateral.'}],
+  immu:[
+   {n:'Cultivo de secreción de oído: Pseudomonas y hongos',g:'cult',s:'Secreción del oído medio',d:'Otitis externa maligna en diabético/inmunosuprimido.'},
+   {n:'Biopsia de canal externo',g:'cult',s:'Tejido (biopsia)',d:'Si no responde: descartar invasión fúngica o neoplasia.'},
+   {n:'TAC / RM de peñesco',g:'img',s:'Imagen',d:'Descalcificación, absceso de Bezold, extensión.'}]},
+ osteo:{germs:['Staphylococcus aureus (MSSA / SARM)','Staphylococcus coagulasa-negativos (prótesis)','Estreptococos (incl. S. gallolyticus)','Enterobacterias','Anaerobios','Salmonella (anemia falciforme)','MTB / Brucella (epidemiología)'],
+  cards:[
+   {n:'Punción ósea percutánea / biopsia quirúrgica',g:'cult',s:'Punción con aguja gruesa o biopsia quirúrgica de hueso lesionado',d:'La muestra clave: Gram + cultivo (aerobio, anaerobio) y cultivar hasta 5–7 días.'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'En osteomielitis aguda hematógena, antes del antibiótico.'},
+   {n:'Cultivo de tejido e implante quirúrgico',g:'cult',s:'Tejido del desbridamiento + material retirado (placas, tornillos)',d:'Enviar material retirado; periprotésica: 3–5 muestras por zona.'},
+   {n:'Cultivo para tuberculosis y hongos',g:'cult',s:'Tejido óseo',d:'Si inmunodepresión o evolución tórpida.'},
+   {n:'PCR 16S / secuenciación de la biopsia',g:'pcr',s:'Biopsia ósea',d:'En cultivos negativos o antibiótico previo; a veces de forma.'},
+   {n:'RM de urgencia',g:'img',s:'Imagen',d:'Prueba de imagen de elección; TAC-gammagrafía si RM no disponible.'},
+   {n:'Analítica: PCR, VSG, procalcitonina',g:'img',s:'Sangre',d:'Seguimiento de la respuesta al tratamiento.'}],
+  immu:[
+   {n:'Cultivo prolongado de hongos/TB + histología',g:'cult',s:'Tejido óseo',d:'Descartar osteomielitis por hongos, TB o neoplasia.'}]},
+ endo:{germs:['Staphylococcus aureus','Estreptococos viridans (S. mutans, sanguinis…)','Streptococcus gallolyticus (antes bovis)','Enterococcus spp.','Grupo HACEK','Coxiella burnetii · Bartonella spp. (hemocultivo negativo)','Candida spp. (inmunosupresión, catéter)'],
+  cards:[
+   {n:'Hemocultivos ×3 en extracciones separadas (≥1 h)',g:'cult',s:'Sangre de 2 venas distintas, 3 extracciones separadas',d:'Sin antibiótico previo; hasta 5 juegos si endocarditis subaguda tratada.'},
+   {n:'Hemocultivos de control seriados',g:'cult',s:'Sangre periférica',d:'Durante todo el ingreso hasta negativización.'},
+   {n:'Cultivo del material de cirugía / vegetación',g:'cult',s:'Vegetación o material enviado en quirófano (seco, sin formaldehído)',d:'Tras cirugía valvular: Gram, cultivo prolongado e histología.'},
+   {n:'Cultivo prolongado (≥7 días)',g:'cult',s:'Frascos de hemocultivo incubados ≥7 días',d:'Para gérmenes exigentes (HACEK, Brucella…): avisar al laboratorio.'},
+   {n:'PCR 16S / 18S del tejido valvular',g:'pcr',s:'Tejido valvular (quirófano)',d:'Identifica gérmenes no crecientes tras antibiótico previo.'},
+   {n:'PCR de hemocultivo positivo',g:'pcr',s:'Frasco positivo',d:'Acorta la identificación (SARM, enterococo, Candida…).'},
+   {n:'Ecocardiograma transtorácico + transesofágico',g:'img',s:'Imagen',d:'Criterio de Duke: vegetación, absceso perivalvular, dehiscencia.'},
+   {n:'Serologías: Coxiella, Bartonella, Brucella',g:'ag',s:'Sangre',d:'Gérmenes clásicos de hemocultivo negativo.'},
+   {n:'TAC / PET-TAC',g:'img',s:'Imagen',d:'Aneurismas micóticos, embolias, foco metastásico.'}],
+  immu:[
+   {n:'PCR universal + hongos en hemocultivo prolongado',g:'pcr',s:'Sangre / tejido',d:'Candida y otros hongos en inmunosupresión.'},
+   {n:'PET-TAC precoz',g:'img',s:'Imagen',d:'Infección perivalvular en prótesis.'}]},
+ itu:{germs:['Escherichia coli (~80% en cistitis)','Staphylococcus saprophyticus (mujer joven)','Klebsiella pneumoniae','Proteus mirabilis','Enterococcus spp.'],
+  cards:[
+   {n:'Urocultivo con antibiograma',g:'cult',s:'Orina de chorro medio (limpieza previa, recipiente estéril)',d:'En cistitis simple con clínica típica puede omitirse; imprescindible si recurrencia, embarazo, varón o fracaso.'},
+   {n:'Gram de sedimento urinario',g:'cult',s:'Orina centrifugada',d:'Orientación inmediata (bacteria + leucocituria).'},
+   {n:'Panel molecular de orina (opcional)',g:'pcr',s:'Orina',d:'Rápido, pero no da sensibilidad: no sustituye al urocultivo.'}],
+  immu:[
+   {n:'Urocultivo de control',g:'cult',s:'Orina',d:'Confirmar erradicación tras tratamiento.'},
+   {n:'Cultivo de orina para hongos',g:'cult',s:'Orina',d:'Candiduria en inmunosupresión.'}]},
+ peri:{germs:['PBE: Escherichia coli','Klebsiella pneumoniae','Estreptococos y enterococos (PBE)','Polimicrobiano: aerobios + anaerobios (secundaria)','Candida spp. (peritonitis micótica)'],
+  cards:[
+   {n:'Líquido peritoneal / ascitis: recuento, Gram + cultivo',g:'cult',s:'Paracentesis en condiciones estériles; sembrar 10 mL en frascos de hemocultivo en la cabecera',d:'PMN ≥250/mm³ diagnostica peritonitis bacteriana espontánea (PBE).'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'En PBE positivos hasta en 30–50%.'},
+   {n:'Cultivo de exudado quirúrgico (peritonitis secundaria)',g:'cult',s:'Múltiples muestras del foco durante la cirugía',d:'Aerobios y anaerobios; una muestra por zona.'},
+   {n:'PCR 16S de líquido peritoneal',g:'pcr',s:'Líquido peritoneal',d:'En cultivos negativos tras antibiótico previo.'},
+   {n:'TAC abdominal',g:'img',s:'Imagen con contraste',d:'Si sospecha de foco quirúrgico (perforación, absceso).'},
+   {n:'Analítica: bilirrubina, INR, creatinina, procalcitonina',g:'img',s:'Sangre',d:'Gravedad y diferencial PBE vs secundaria.'}],
+  immu:[
+   {n:'Tuberculosis peritoneal: adenosina desaminasa + PCR TB + cultivo',g:'pcr',s:'Líquido peritoneal (alto volumen) + biopsia peritoneal',d:'PBE linfocítica en inmunosupresión: descartar TB.'},
+   {n:'Cultivo de hongos + citología',g:'cult',s:'Líquido peritoneal',d:'Peritonitis micótica y neoplasia.'}]},
+ artr:{germs:['Staphylococcus aureus (MSSA / SARM)','Estreptococos (pyogenes, agalactiae, viridans)','Neisseria gonorrhoeae (joven sexualmente activo)','Kingella kingae (niño <5 años)','Salmonella (anemia falciforme)','Pasteurella multocida (mordedura)'],
+  cards:[
+   {n:'Artrocentesis: sinovial para Gram, cultivo, citología y cristales',g:'cult',s:'Punción articular con jeringa; sinovial a tubo seco + frascos de hemocultivo',d:'El cristal no excluye infección (puede coexistir con gota).'},
+   {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'Bacteriemia asociada frecuente en S. aureus.'},
+   {n:'Exudado uretral/faríngeo/rectal según contexto',g:'cult',s:'Hisopo de la localización (medio de Thayer-Martin)',d:'Si sospecha de gonococo: cultivo específico.'},
+   {n:'PCR de líquido sinovial: N. gonorrhoeae, C. trachomatis',g:'pcr',s:'Líquido sinovial',d:'Más sensible que el cultivo en artritis gonocócica.'},
+   {n:'PCR de Borrelia / otros',g:'pcr',s:'Líquido sinovial',d:'Según sospecha epidemiológica.'},
+   {n:'Radiografía / ecografía articular',g:'img',s:'Imagen',d:'Derrame, erosiones; guía la artrocentesis.'},
+   {n:'Analítica: PCR, procalcitonina, VSG',g:'img',s:'Sangre',d:'Inflamación y gravedad.'}],
+  immu:[
+   {n:'Cultivo de sinovial para hongos/TB',g:'cult',s:'Líquido sinovial',d:'Artritis crónica en inmunosupresión.'},
+   {n:'PCR universal (16S) de sinovial',g:'pcr',s:'Líquido sinovial',d:'Agentes no habituales.'}]}
+};
+const IMMU_FACTORS=[
+ ['corto','Corticoides (≥0,5 mg/kg/día de prednisona ≥2 sem)'],
+ ['neutro','Neutropenia (<500/mm³)'],
+ ['tpo','Trasplante de órgano sólido o de progenitores'],
+ ['quimio','Quimioterapia / terapias biológicas (anti-TNF, rituximab…)'],
+ ['vih','VIH (CD4 <200/mm³)'],
+ ['onco','Neoplasia activa u oncohematológica'],
+ ['diab','Diabetes mal controlada'],
+ ['edad','Edad ≥65 años'],
+ ['irc','Insuficiencia renal o hepática'],
+];
+const immuState=new Set();
+const IMM_OFF={neutro:'factor neutro',corto:'factor corto'};
+const immuChips=document.getElementById('immu-chips'), immuBadge=document.getElementById('immu-badge');
+const SITU=[
+ ['alc','Alcoholismo'],
+ ['cirr','Cirrosis hepática'],
+ ['vps','Portador de válvula de derivación ventricular (VPS)'],
+ ['hd','Insuficiencia renal en hemodiálisis'],
+ ['com','Origen comunitario'],
+ ['hosp','Origen hospitalario / nosocomial'],
+ ['previo','Tratamiento antibiótico previo'],
+ ['nf','Neutropenia febril'],
+ ['emb','Embarazo'],
+];
+const espState=new Set();
+const DX_ESP={
+ neumonia:[
+  {w:['nf'],n:'Estudio precoz intensivo (neutropenia febril)',g:'cult',mt:'Respiratorio',bs:['bacterias','hongos','Pneumocystis jirovecii'],s:'LBA precoz + hemocultivos ×2 + TAC de tórax',d:'Neutropenia febril con infiltrado: LBA precoz, TAC (signo del halo o vidrio deslustrado), galactomanano y PCR de PJP.'},
+  {w:['emb'],n:'PCR de virus respiratorios prioritaria',g:'pcr',mt:'Respiratorio',bs:['influenza A/B','VRS','SARS-CoV-2'],s:'Frotis nasofaríngeo',d:'La gripe en la embarazada cursa con más complicaciones: PCR precoz para oseltamivir; evitar TAC (eco o RM si complica).'},
+  {w:['alc'],n:'Cultivo de anaerobios (aspiración)',g:'cult',mt:'Respiratorio',bs:['anaerobios orales','Klebsiella pneumoniae'],s:'Esputo/LBA en medio de transporte anaerobio',d:'Neumonía por aspiración del alcohólico: anaerobios orales y K. pneumoniae.'},
+  {w:['cirr'],n:'Superinfección en cirrótico',g:'cult',mt:'Sangre',bs:['enterobacterias','Vibrio vulnificus','S. pneumoniae'],s:'Sangre + esputo',d:'Mayor riesgo de bacteriemia; cobertura ampliada si sepsis.'},
+  {w:['hd'],n:'Tamizaje SARM y P. aeruginosa',g:'cult',mt:'Respiratorio',bs:['SARM','P. aeruginosa'],s:'Frotis nasal + esputo',d:'Acceso vascular y colonización; ajustar dosis a la hemodiálisis.'},
+  {w:['hosp'],n:'Panel de neumonía nosocomial',g:'pcr',mt:'Respiratorio',bs:['SARM','P. aeruginosa','enterobacterias BLAEB'],s:'BAS/LBA',d:'Cultivo cuantitativo obligatorio; pensar en MDR desde el inicio.'},
+  {w:['previo'],n:'Cultivos con antibiótico previo',g:'cult',mt:'Respiratorio',bs:['los mismos, menor rentabilidad'],s:'Esputo/LBA — avisar al laboratorio',d:'Los antígenos urinarios y las PCR mantienen positividad; prolongar incubación.'}],
+ meningitis:[
+  {w:['nf'],n:'Cultivo + β-D-glucano + CrAg en LCR',g:'ag',mt:'LCR',bs:['Cryptococcus','bacterias (menor inflamación)'],s:'LCR',d:'Neutropenia: meningitis con pocas células; añadir CrAg y β-D-glucano aunque el citoquímico sea poco llamativo.'},
+  {w:['emb'],n:'RM sin contraste en lugar de TAC',g:'img',mt:'Imagen',bs:['complicaciones'],s:'RM (evitar radiación y gadolinio si es posible)',d:'Meningitis del embarazo: descartar siempre herpes por PCR de LCR (VHS).'},
+  {w:['vps'],n:'Muestra del reservorio de la válvula (VPS)',g:'cult',mt:'Líquido estéril',bs:['SCN','S. aureus','enterobacterias'],s:'Punción aséptica del reservorio + punta del catéter si se retira',d:'Meningitis asociada a derivación: cultivo del LCR distal y del shunt.'},
+  {w:['hosp'],n:'Panel nosocomial (post-neurocirugía)',g:'pcr',mt:'LCR',bs:['SARM','P. aeruginosa','enterobacterias','Candida'],s:'LCR',d:'Flora de nosocomial muy distinta a la comunitaria.'},
+  {w:['previo'],n:'PCR de LCR prioritaria',g:'pcr',mt:'LCR',bs:['los mismos; Gram/cultivo pueden ser negativos'],s:'LCR',d:'Con antibiótico previo, citoquímica + PCR guían el diagnóstico.'}],
+ pielonefritis:[
+  {w:['nf'],n:'Urocultivo + panel de resistencias + imagen precoz',g:'cult',mt:'Orina',bs:['E. coli','Candida'],s:'Orina + TAC si no responde',d:'Neutropenia febril: sintomatología atenuada; bajo umbral para TAC (absceso, candiduria).'},
+  {w:['emb'],n:'Urocultivo de cribado (bacteriuria asintomática)',g:'cult',mt:'Orina',bs:['GBS (estreptococo del grupo B)','E. coli'],s:'Orina de chorro medio',d:'Cribado en el primer trimestre: la bacteriuria asintomática se trata, no se vigila (riesgo de pielonefritis y parto pretérmino).'},
+  {w:['previo'],n:'Urocultivo con estudio de BLEE',g:'cult',mt:'Orina',bs:['E. coli BLEE','Klebsiella BLEE'],s:'Orina de chorro medio',d:'Flora modificada por antibióticos previos: detección de resistencias.'},
+  {w:['hosp'],n:'Panel molecular de resistencias',g:'pcr',mt:'Orina',bs:['BLEE','carbapenemasas','CPE'],s:'Orina',d:'Resistencias nosocomiales con detección rápida.'},
+  {w:['hd'],n:'Hemocultivos del acceso vascular',g:'cult',mt:'Sangre',bs:['S. aureus','enterobacterias del acceso'],s:'Sangre del acceso + periférica',d:'Descartar bacteriemia asociada a la hemodiálisis.'}],
+ bacteriemia:[
+  {w:['nf'],n:'Hemocultivos ×2 + β-D-glucano + cultivo de hongos 14 días',g:'cult',mt:'Sangre',bs:['Candida','bacterias MDR'],s:'Sangre periférica (y del acceso si hay)',d:'En neutropenia febril los hemocultivos son la prueba clave; solo un tercio tienen foco identificable.'},
+  {w:['emb'],n:'Imagen sin radiación (eco / RM)',g:'img',mt:'Imagen',bs:['foco oculto'],s:'Eco abdominal o RM (evitar TAC)',d:'Búsqueda de foco adaptada al embarazo.'},
+  {w:['hd'],n:'Hemocultivos del acceso + frotis de salida',g:'cult',mt:'Sangre',bs:['S. aureus','SCN'],s:'Sangre del acceso y periférica simultáneos; exudado del orificio',d:'Origen más frecuente en el paciente en hemodiálisis.'},
+  {w:['hosp'],n:'PCR de resistencias en frasco positivo',g:'pcr',mt:'Sangre',bs:['mecA (SARM)','BLEE','carbapenemasas'],s:'Frasco de hemocultivo positivo',d:'Ajuste rápido de la cobertura a MDR.'},
+  {w:['previo'],n:'Cultivo prolongado ≥7 días + 16S',g:'cult',mt:'Sangre',bs:['germenes exigentes','no crecientes'],s:'Frascos incubados ≥7 días',d:'La rentabilidad de los hemocultivos cae con antibiótico previo.'},
+  {w:['cirr','alc'],n:'β-D-glucano y cultivo de Candida',g:'ag',mt:'Sangre',bs:['Candida spp.'],s:'Sangre',d:'Alcoholismo y cirrosis: riesgo de candidemia.'}],
+ bcv:[
+  {w:['nf'],n:'Hemocultivos de cada lumen + β-D-glucano',g:'cult',mt:'Sangre',bs:['SCN','Candida','MDR'],s:'Sangre de cada lumen y periférica',d:'Neutropenia febril con catéter: sospecha de candidemia; retirar el catéter si no mejora.'},
+  {w:['emb'],n:'Eco/RM si se sospecha complicación',g:'img',mt:'Imagen',bs:['tromboflebitis','absceso'],s:'Imagen sin radiación',d:'Adaptar la imagen al embarazo.'},
+  {w:['hd'],n:'Cultivo del catéter de hemodiálisis',g:'cult',mt:'Tejido/exudado',bs:['SCN','S. aureus','enterobacterias'],s:'Punta del catéter + sangre de cada lumen',d:'El catéter de diálisis es el foco habitual; diferencial >3×.'},
+  {w:['hosp','previo'],n:'PCR de resistencias (SARM, MDR)',g:'pcr',mt:'Sangre',bs:['mecA','BLEE','carbapenemasas'],s:'Frasco positivo',d:'Identificación rápida de la multirresistencia.'}],
+ partes:[
+  {w:['nf'],n:'Biopsia profunda precoz (hongos, Pseudomonas)',g:'cult',mt:'Tejido/exudado',bs:['P. aeruginosa','hongos','ectima gangrenoso'],s:'Biopsia del lecho + cultivo de hongos',d:'Lesiones cutáneas del neutropénico (ectima gangrenoso): biopsia para cultivo e histología.'},
+  {w:['emb'],n:'Descartar S. pyogenes y GBS (celulitis/puerperal)',g:'cult',mt:'Tejido/exudado',bs:['S. pyogenes','GBS'],s:'Exudado profundo',d:'Infección de partes blandas perineal o de cesárea: GBS y anaerobios.'},
+  {w:['alc'],n:'Cultivo anaerobio + S. anginosus (milleri)',g:'cult',mt:'Tejido/exudado',bs:['anaerobios','S. anginosus'],s:'Tejido profundo en medio anaerobio',d:'Celulitis crepitante y colecciones del alcohólico.'},
+  {w:['cirr'],n:'Hemocultivo específico: V. vulnificus / Aeromonas',g:'cult',mt:'Sangre',bs:['Vibrio vulnificus','Aeromonas hydrophila'],s:'Sangre + tejido; avisar al laboratorio (medios especiales)',d:'Celulitis rápidamente progresiva del cirrótico tras agua dulce o salada.'},
+  {w:['hosp'],n:'Biopsia profunda: SARM, P. aeruginosa, hongos',g:'cult',mt:'Tejido/exudado',bs:['SARM','P. aeruginosa','hongos'],s:'Biopsia del lecho',d:'Celulitis/infección nosocomial de partes blandas.'},
+  {w:['previo'],n:'PCR 16S de biopsia',g:'pcr',mt:'Tejido/exudado',bs:['germenes no crecientes'],s:'Tejido',d:'Los exudados tras antibiótico previo rinden poco.'}],
+ otitis:[
+  {w:['nf'],n:'Biopsia para hongos si no responde',g:'cult',mt:'Tejido/exudado',bs:['hongos','P. aeruginosa'],s:'Biopsia de canal o tejido',d:'Otitis externa necrosante en neutropenia: bajo umbral para biopsia e imagen.'},
+  {w:['emb'],n:'RM en vez de TAC si complica',g:'img',mt:'Imagen',bs:['complicaciones'],s:'Imagen sin radiación',d:'Evitar radiación en el embarazo.'},
+  {w:['hd','cirr','previo'],n:'Otitis externa maligna: cultivo de Pseudomonas y hongos',g:'cult',mt:'Tejido/exudado',bs:['P. aeruginosa','Aspergillus'],s:'Biopsia/secreción profunda del oído',d:'Descartar otitis externa necrosante en paciente de riesgo.'},
+  {w:['previo'],n:'Cultivo + PCR de oído medio',g:'pcr',mt:'Tejido/exudado',bs:['S. pneumoniae','H. influenzae','M. catarrhalis'],s:'Líquido de oído medio',d:'Antibiótico previo: priorizar PCR sobre el cultivo.'},
+  {w:['hosp'],n:'Cultivo de nosocomial: Pseudomonas y hongos',g:'cult',mt:'Tejido/exudado',bs:['P. aeruginosa','Candida'],s:'Secreción profunda',d:'Flora nosocomial.'}],
+ osteo:[
+  {w:['nf'],n:'Biopsia ósea para hongos/TB + RM precoz',g:'cult',mt:'Tejido/exudado',bs:['hongos','M. tuberculosis'],s:'Biopsia ósea',d:'Neutropenia: osteomielitis por gérmenes inusuales; RM precoz.'},
+  {w:['emb'],n:'RM sin gadolinio (y sin TAC)',g:'img',mt:'Imagen',bs:['lesión ósea'],s:'RM',d:'Imagen adaptada al embarazo; evitar radiación.'},
+  {w:['previo'],n:'PCR 16S + histología de la biopsia',g:'pcr',mt:'Tejido/exudado',bs:['germenes no crecientes'],s:'Biopsia ósea',d:'Antibiótico previo: los cultivos suelen ser negativos.'},
+  {w:['hosp'],n:'Cultivo de material retirado + hongos',g:'cult',mt:'Tejido/exudado',bs:['SCN resistente','SARM','hongos'],s:'Material de osteosíntesis y tejido',d:'Nosocomial/post-quirúrgico: MDR.'},
+  {w:['hd'],n:'Hemocultivos del acceso + tamizaje SARM',g:'cult',mt:'Sangre',bs:['S. aureus'],s:'Sangre del acceso y periférica',d:'Osteomielitis hematógena del portador de acceso vascular.'}],
+ endo:[
+  {w:['nf'],n:'Cultivo de hongos prolongado + β-D-glucano',g:'cult',mt:'Sangre',bs:['Candida spp.'],s:'Sangre',d:'Endocarditis fúngica del neutropénico: hemocultivos prolongados y eco.'},
+  {w:['emb'],n:'Ecocardiograma prioritario (seguro en el embarazo)',g:'img',mt:'Imagen',bs:['vegetación'],s:'Ecocardiograma',d:'Endocarditis en la embarazada: eco sin riesgo; actitud según estado.'},
+  {w:['hd'],n:'Hemocultivos del acceso + exudado del orificio',g:'cult',mt:'Sangre',bs:['S. aureus','SCN'],s:'Sangre del acceso y periférica simultáneos',d:'Endocarditis asociada a acceso vascular de hemodiálisis.'},
+  {w:['previo'],n:'Serologías + 16S/18S prioritarios',g:'pcr',mt:'Sangre',bs:['Coxiella','Bartonella','Brucella'],s:'Sangre / tejido valvular',d:'Con antibiótico previo los hemocultivos suelen ser negativos.'},
+  {w:['hosp'],n:'Cultivo prolongado de hongos',g:'cult',mt:'Sangre',bs:['Candida spp.'],s:'Sangre',d:'Endocarditis nosocomial con catéter: Candida.'}],
+ itu:[
+  {w:['nf'],n:'Urocultivo + hemocultivos + imagen precoz',g:'cult',mt:'Orina',bs:['E. coli','Candida'],s:'Orina + sangre',d:'ITU del neutropénico: poca inflamación pero alto riesgo; TAC si no responde.'},
+  {w:['emb'],n:'Urocultivo de control tras tratamiento',g:'cult',mt:'Orina',bs:['erradicación','recurrencia'],s:'Orina de chorro medio',d:'En el embarazo se exige curar la bacteriuria: control postratamiento y cribado posterior.'},
+  {w:['previo'],n:'Urocultivo con detección de BLEE/carbapenemasas',g:'cult',mt:'Orina',bs:['E. coli BLEE','K. pneumoniae BLEE','CPE'],s:'Orina de chorro medio',d:'Resistencias adquiridas tras tratamientos previos.'},
+  {w:['hosp'],n:'Panel molecular de resistencias en orina',g:'pcr',mt:'Orina',bs:['BLEE','carbapenemasas'],s:'Orina',d:'Nosocomial: detección rápida.'},
+  {w:['hd'],n:'Urocultivo + hemocultivos del acceso',g:'cult',mt:'Sangre',bs:['enterobacterias','S. aureus'],s:'Orina + sangre del acceso',d:'ITU con bacteriemia en el paciente en hemodiálisis.'}],
+ peri:[
+  {w:['nf'],n:'Paracentesis + β-D-glucano + TAC si no responde',g:'cult',mt:'Líquido estéril',bs:['Candida','bacterias'],s:'Líquido peritoneal + sangre',d:'Ascitis del neutropénico: descartar peritonitis micótica y TB.'},
+  {w:['emb'],n:'Paracentesis + eco/RM (evitar TAC)',g:'img',mt:'Imagen',bs:['foco quirúrgico'],s:'Imagen sin radiación',d:'Dolor abdominal en embarazada: apendicitis o colecistitis, primero eco.'},
+  {w:['cirr'],n:'Protocolo completo de PBE en cirrótico',g:'cult',mt:'Líquido estéril',bs:['E. coli','Klebsiella','estreptococos/enterococos'],s:'Paracentesis; sembrar 10 mL en frascos en la cabecera',d:'PMN ≥250/mm³; valorar albúmina y profilaxis secundaria.'},
+  {w:['alc'],n:'Descartar tuberculosis peritoneal',g:'pcr',mt:'Líquido estéril',bs:['M. tuberculosis'],s:'Líquido (alto volumen) + biopsia peritoneal',d:'Ascitis linfocítica del alcohólico: ADA, PCR TB y cultivo.'},
+  {w:['hd'],n:'Peritonitis asociada a diálisis peritoneal',g:'cult',mt:'Líquido estéril',bs:['SCN','S. aureus','Pseudomonas','Candida'],s:'Líquido de diálisis drenado (50 mL) + punta del catéter',d:'Distinta a la PBE: cultivo del líquido drenado y del catéter.'},
+  {w:['hosp','previo'],n:'PCR 16S + panel de resistencias',g:'pcr',mt:'Líquido estéril',bs:['germenes no crecientes','MDR'],s:'Líquido peritoneal',d:'Antibiótico previo u origen nosocomial: cultivos poco rentables.'}],
+ artr:[
+  {w:['nf'],n:'Artrocentesis + biopsia sinovial para hongos/TB',g:'cult',mt:'Líquido estéril',bs:['hongos','M. tuberculosis'],s:'Sinovial + biopsia',d:'Artritis del neutropénico: gérmenes inusuales; PCR 16S.'},
+  {w:['emb'],n:'RM sin contraste + PCR de sinovial',g:'img',mt:'Imagen',bs:['derrame','infección'],s:'RM (sin gadolinio)',d:'Evitar radiación; la PCR de sinovial orienta sin cultivo.'},
+  {w:['previo'],n:'PCR 16S de sinovial + cultivo prolongado',g:'pcr',mt:'Líquido estéril',bs:['germenes no crecientes'],s:'Líquido sinovial',d:'Antibiótico previo: priorizar PCR sobre el cultivo.'},
+  {w:['hosp'],n:'Cultivo de sinovial: SARM y gramnegativos',g:'cult',mt:'Líquido estéril',bs:['SARM','P. aeruginosa','enterobacterias'],s:'Líquido sinovial',d:'Artritis post-quirúrgica/nosocomial: MDR.'},
+  {w:['hd'],n:'Hemocultivos del acceso',g:'cult',mt:'Sangre',bs:['S. aureus'],s:'Sangre del acceso y periférica',d:'Artritis hematógena del portador de acceso vascular.'}]
+};
+const espChips=document.getElementById('esp-chips'), espBadge=document.getElementById('esp-badge');
+const dxPat=document.getElementById('dx-pat'), dxRes=document.getElementById('dx-results');
+/* Meta por tarjeta (alineada con cards/immu): [tipo de muestra, gérmenes que busca] */
+const DX_META={
+ neumonia:{m:[['Sangre',['S. pneumoniae','H. influenzae','S. aureus','enterobacterias','P. aeruginosa']],
+  ['Respiratorio',['S. pneumoniae','H. influenzae','M. pneumoniae','C. pneumoniae','Legionella','S. aureus','P. aeruginosa']],
+  ['Respiratorio',['S. pneumoniae','H. influenzae','bacterias atípicas','S. aureus','P. aeruginosa']],
+  ['Líquido estéril',['S. pneumoniae','S. aureus','enterobacterias','anaerobios']],
+  ['Orina',['Legionella pneumophila (serogrupo 1)']],
+  ['Orina',['S. pneumoniae (antígeno urinario)']],
+  ['Respiratorio',['influenza A/B','VRS','SARS-CoV-2','rinovirus','metapneumovirus']],
+  ['Respiratorio',['M. pneumoniae','C. pneumoniae']],
+  ['Respiratorio',['Mycobacterium tuberculosis']]],
+  mi:[['Sangre',['Aspergillus (galactomanano)','PJP (β-D-glucano)']],['Respiratorio',['Pneumocystis jirovecii']],['Sangre',['CMV','EBV']],['Imagen',['Aspergillus (signo del halo)','PJP (vidrio deslustrado)']],['Respiratorio',['Aspergillus','micobacterias']]]},
+ meningitis:{m:[['LCR',['S. pneumoniae','N. meningitidis','H. influenzae b','Listeria','VHS/VVZ','enterovirus']],['Sangre',['S. pneumoniae','N. meningitidis']],['LCR',['S. pneumoniae','N. meningitidis','H. influenzae b','Cryptococcus']],['LCR',['S. pneumoniae','N. meningitidis','H. influenzae b','VHS 1/2','enterovirus','VVZ']],['Sangre',['N. meningitidis (ya antibiótico previo)']]],
+  mi:[['Sangre',['Cryptococcus (CrAg sérico)']],['LCR',['Toxoplasma','virus JC']],['Imagen',['abscesos','encefalitis']],['LCR',['Cryptococcus','M. tuberculosis','hongos']]]},
+ pielonefritis:{m:[['Orina',['E. coli','Klebsiella','Proteus','Enterococcus','P. aeruginosa']],['Orina',['E. coli','Klebsiella','Proteus (orientación)']],['Sangre',['E. coli','Klebsiella (bacteriemia)']],['Orina',['gérmenes habituales (rápido)']],['Imagen',['obstrucción','litiasis','absceso renal']],['Sangre',['función renal','gravedad']]],
+  mi:[['Orina',['control de erradicación']],['Orina',['Candida spp. (candiduria)']],['Imagen',['absceso renal/perirrenal']]]},
+ bacteriemia:{m:[['Sangre',['S. aureus','E. coli','S. pneumoniae','Klebsiella','enterobacterias','Enterococcus','Candida']],['Sangre',['el germen inicial (control)']],['Tejido/exudado',['según foco: orina, BAS, herida…']],['Sangre',['el germen del frasco positivo (rápido)']],['Imagen',['endocarditis']],['Imagen',['foco oculto']]],
+  mi:[['Sangre',['Candida (β-D-glucano)','Aspergillus (galactomanano)']],['Sangre',['CMV','EBV']],['Sangre',['Candida y otros hongos (14 días)']]]},
+ bcv:{m:[['Sangre',['SCN','S. aureus','enterobacterias','P. aeruginosa','Enterococcus','Candida (periférico vs catéter)']],['Tejido/exudado',['punta de catéter: SCN','S. aureus','Candida']],['Sangre',['el germen inicial (control)']],['Sangre',['el germen del frasco positivo (rápido)']],['Imagen',['endocarditis','tromboflebitis séptica']]],
+  mi:[['Sangre',['Candida (β-D-glucano y cultivo prolongado)']],['Sangre',['recuento diferencial por lumen (>3× apoya catéter)']]]},
+ partes:{m:[['Tejido/exudado',['S. pyogenes','S. aureus','anaerobios','Pasteurella','Capnocytophaga','Aeromonas','Vibrio']],['Sangre',['S. pyogenes','S. aureus']],['Tejido/exudado',['S. pyogenes','S. aureus (flictena)']],['Tejido/exudado',['germenes profundos del lecho quirúrgico']],['Tejido/exudado',['anaerobios (Clostridium, orales)']],['Tejido/exudado',['S. pyogenes (PVL, toxinas)','Clostridium']],['Imagen',['fascitis necrosante (gas, planos)']]],
+  mi:[['Tejido/exudado',['hongos','micobacterias']],['Tejido/exudado',['gérmenes no habituales (PCR 16S)']]]},
+ otitis:{m:[['Tejido/exudado',['S. pneumoniae','H. influenzae','M. catarrhalis','S. pyogenes','P. aeruginosa']],['Sangre',['S. pneumoniae','P. aeruginosa (complicaciones)']],['Tejido/exudado',['S. pneumoniae','H. influenzae','M. catarrhalis','virus (rápido)']],['Imagen',['mastoiditis','absceso','trombosis del seno']]],
+  mi:[['Tejido/exudado',['P. aeruginosa','hongos (otitis externa maligna)']],['Tejido/exudado',['invasión fúngica','neoplasia (biopsia)']],['Imagen',['descalcificación','extensión (Bezold)']]]},
+ osteo:{m:[['Tejido/exudado',['S. aureus','SCN','estreptococos','enterobacterias','anaerobios (hueso)']],['Sangre',['S. aureus (forma hematógena)']],['Tejido/exudado',['S. aureus','SCN (prótesis, 3-5 muestras)']],['Tejido/exudado',['M. tuberculosis','hongos']],['Tejido/exudado',['gérmenes no crecientes (PCR 16S)']],['Imagen',['lesión ósea','Colección']],['Sangre',['PCR','VSG','procalcitonina (seguimiento)']]],
+  mi:[['Tejido/exudado',['hongos','M. tuberculosis (cultivo+histología)']]]},
+ endo:{m:[['Sangre',['S. aureus','estreptococos viridans','S. gallolyticus','Enterococcus','HACEK','Candida']],['Sangre',['el germen inicial (seriados)']],['Tejido/exudado',['vegetación: germen causal + histología']],['Sangre',['HACEK','Brucella','germenes exigentes (≥7 días)']],['Tejido/exudado',['germenes no crecientes (16S/18S)']],['Sangre',['el germen del frasco positivo (rápido)']],['Imagen',['vegetación','absceso perivalvular','dehiscencia']],['Sangre',['Coxiella','Bartonella','Brucella (serología)']],['Imagen',['aneurismas micóticos','embolias','foco metastásico']]],
+  mi:[['Sangre',['Candida y hongos (PCR + cultivo prolongado)']],['Imagen',['infección perivalvular de prótesis (PET)']]]},
+ itu:{m:[['Orina',['E. coli','S. saprophyticus','Klebsiella','Proteus','Enterococcus']],['Orina',['bacteria + leucocituria (orientación)']],['Orina',['gérmenes habituales (rápido, sin sensibilidad)']]],
+  mi:[['Orina',['control de erradicación']],['Orina',['Candida spp. (candiduria)']]]},
+ peri:{m:[['Líquido estéril',['E. coli','Klebsiella','estreptococos/enterococos (PBE, PMN ≥250)']],['Sangre',['el germen de la PBE (30-50%)']],['Tejido/exudado',['polimicrobiano: aerobios + anaerobios (secundaria)']],['Líquido estéril',['germenes no crecientes (PCR 16S)']],['Imagen',['perforación','absceso']],['Sangre',['bil./INR/crea/PCT (gravedad)']]],
+  mi:[['Líquido estéril',['M. tuberculosis (ADA, PCR TB, cultivo)']],['Líquido estéril',['Candida (micótica)','citología (neoplasia)']]]},
+ artr:{m:[['Líquido estéril',['S. aureus','estreptococos','N. gonorrhoeae','Kingella kingae','anaerobios + cristales']],['Sangre',['S. aureus (bacteriemia asociada)']],['Tejido/exudado',['N. gonorrhoeae (Thayer-Martin)']],['Líquido estéril',['N. gonorrhoeae','C. trachomatis (PCR)']],['Líquido estéril',['Borrelia / según sospecha']],['Imagen',['derrame','erosiones (guía la punción)']],['Sangre',['PCR','PCT','VSG (inflamación)']]],
+  mi:[['Líquido estéril',['hongos','M. tuberculosis (artritis crónica)']],['Líquido estéril',['gérmenes no habituales (PCR 16S)']]]}
+};
+const TYPE_LAB={cult:'Cultivo',ag:'Antígeno',pcr:'Molecular (PCR)',img:'Complementaria'};
+const TYPE_ORD=['cult','ag','pcr','img'];
+const MT_ORD=['Sangre','Orina','LCR','Respiratorio','Líquido estéril','Tejido/exudado','Imagen'];
+const dxSort=document.getElementById('dx-sort');
+function card(o,immu){ return `<div class="dcard${immu?' immu':''}${o.esp?' esp':''}"><span class="tag ${o.esp?'esp':o.g}">${o.esp?('Situación: '+o.espL):(immu?'Solo inmunosuprimido':TYPE_LAB[o.g])}</span><h4>${o.n}</h4><p class="smp"><b>Muestra:</b> ${o.s}</p><p class="smp"><b>Busca:</b> ${o.bs.join(' · ')}</p><p class="dsc">${o.d}</p></div>`; }
+DX_DATA.gastro={
+ germs:['Salmonella spp. (no tifoidea y tifoidea)','Campylobacter jejuni','Shigella spp.','Norovirus (brotes)','Rotavirus (niños)','E. coli enterohemorrágico (STEC / O157:H7)','C. difficile (antibióticos previos, ingreso >48 h)','Giardia / Entamoeba (viajes)'],
+ cards:[
+  {n:'Coprocultivo (heces)',g:'cult',s:'Heces recién emitidas, sin arrastre de orina; hasta 3 muestras en días alternos',d:'Salmonella, Shigella, Campylobacter; en brotes, estudio de cepas.'},
+  {n:'Detección de toxina / PCR de C. difficile',g:'pcr',s:'Heces',d:'Si diarrea tras 48 h de ingreso o antibióticos previos: GDH + toxina A/B o PCR.'},
+  {n:'PCR panel viral fecal',g:'pcr',s:'Heces o aspirado rectal',d:'Norovirus, rotavirus, adenovirus 40/41; clave en brotes cerrados.'},
+  {n:'Hemocultivos ×2',g:'cult',s:'Sangre periférica',d:'Si fiebre alta o sepsis; imprescindible en sospecha de fiebre tifoidea (S. typhi).'},
+  {n:'PCR de E. coli verotoxigénico (STEC)',g:'pcr',s:'Heces',d:'Diarrea sanguinolenta con poca fiebre: vigilancia de síndrome hemolítico-urémico.'},
+  {n:'Parasitología de heces ×3',g:'cult',s:'Heces en 3 días distintos',d:'Quistes y huevos: Giardia, Entamoeba histolytica; sobre todo tras viajes.'},
+  {n:'Microscopía: coccidios y criptosporidios (Ziehl modificado)',g:'cult',s:'Heces',d:'Cryptosporidium, Cyclospora, Cystoisospora; diarrea prolongada o inmunodepresión.'},
+  {n:'Analítica y función renal',g:'img',s:'Sangre',d:'Electrolitos, creatinina, hemograma con esquistocitos (SHU), PCR; grado de deshidratación.'}],
+ immu:[
+  {n:'Ziehl-Neelsen + cultivo de micobacterias en heces/sangre',g:'cult',s:'Heces y sangre (hemocultivo específico para micobacterias)',d:'Diarrrea crónica por M. avium complex en inmunosupresión avanzada.'},
+  {n:'PCR / antigenemia de CMV',g:'pcr',s:'Sangre (EDTA); biopsia si colitis',d:'Colitis por CMV en trasplantados y VIH avanzado.'},
+  {n:'PCR de microsporidios',g:'pcr',s:'Heces',d:'Enterocytozoon bieneusi: diarrea crónica acuosa en VIH avanzado.'},
+  {n:'Endoscopia con biopsia',g:'img',s:'Endoscopia alta o colonoscopia',d:'Colitis citomegálica, MAI o esporas de microsporidios cuando las heces son negativas.'}]};
+DX_META.gastro={
+ m:[['Heces',['Salmonella','Shigella','Campylobacter']],
+  ['Heces',['C. difficile (toxinas A/B)']],
+  ['Heces',['norovirus','rotavirus','adenovirus 40/41']],
+  ['Sangre',['Salmonella typhi','otras enterobacterias']],
+  ['Heces',['E. coli O157:H7 (verotoxina)']],
+  ['Heces',['Giardia','Entamoeba histolytica']],
+  ['Heces',['Cryptosporidium','Cyclospora','Cystoisospora']],
+  ['Sangre',['deshidratación','SHU (esquistocitos)','función renal']]],
+ mi:[['Heces',['M. avium complex']],['Sangre',['CMV']],['Heces',['microsporidios (E. bieneusi)']],['Imagen',['colitis por CMV','MAI','microsporidios']]]};
+
+function renderDx(){
+  const k=dxPat.value;
+  immuBadge.classList.toggle('on',immuState.size>0);
+  immuBadge.textContent = immuState.size>0
+    ? `Paciente inmunosuprimido — modo activo (${immuState.size} factor${immuState.size>1?'es':''}: ${IMMU_FACTORS.filter(f=>immuState.has(f[0])).map(f=>f[1]).join('; ')})`
+    : '';
+  espBadge.classList.toggle('on',espState.size>0);
+  espBadge.textContent = espState.size>0
+    ? `Situaciones especiales activas (${espState.size}): ${SITU.filter(f=>espState.has(f[0])).map(f=>f[1]).join('; ')}`
+    : '';
+  if(!k){ dxRes.innerHTML='<p class="ad-empty">Elige una patología para ver el panel de pruebas diagnósticas.</p>'; return; }
+  const t=DX_DATA[k], meta=DX_META[k];
+  let all=t.cards.map((c,i)=>({...c,bs:meta.m[i][1],mt:meta.m[i][0]}));
+  if(immuState.size>0) all=all.concat(t.immu.map((c,i)=>({...c,bs:meta.mi[i][1],mt:meta.mi[i][0],immu:true})));
+  const espCards=(DX_ESP[k]||[]).filter(c=>c.w.some(w=>espState.has(w))).map(c=>({...c,esp:true,espL:SITU.find(x=>x[0]===c.w.find(w=>espState.has(w)))[1]}));
+  all=all.concat(espCards);
+  let html=`<div class="germlab">Gérmenes más habituales</div><div class="germchips">${t.germs.map(g=>`<span class="germchip">🦠 ${g}</span>`).join('')}</div>`;
+  html+=`<div class="germlab">Peticiones por prueba${immuState.size>0?' — incluidas las de inmunosuprimido':''}</div>`;
+  const ord=dxSort.value;
+  if(ord==='nombre'){
+    all.sort((a,b)=>a.n.localeCompare(b.n,'es'));
+    html+='<div class="cardgrid">'+all.map(c=>card(c,c.immu)).join('')+'</div>';
+  }else{
+    const key=c=> ord==='tipo' ? c.g : c.mt;
+    const groups=[...new Set(all.map(key))].sort((a,b)=> (ord==='tipo'?TYPE_ORD.indexOf(a)-TYPE_ORD.indexOf(b):MT_ORD.indexOf(a)-MT_ORD.indexOf(b)));
+    html+='<div class="cardcols">'+groups.map(g=>{
+      const lab= ord==='tipo' ? TYPE_LAB[g] : g;
+      return `<div class="cardcol"><div class="col-lab"><span>${lab}</span><b>${all.filter(c=>key(c)===g).length}</b></div>${all.filter(c=>key(c)===g).map(c=>card(c,c.immu)).join('')}</div>`;
+    }).join('')+'</div>';
+  }
+  dxRes.innerHTML=html;
+}
+dxSort.addEventListener('change',renderDx);
+immuChips.innerHTML=IMMU_FACTORS.map(f=>`<label><input type="checkbox" value="${f[0]}"> ${f[1]}</label>`).join('');
+immuChips.addEventListener('change',e=>{ const v=e.target.value; if(!v)return; e.target.checked?immuState.add(v):immuState.delete(v); renderDx(); });
+
+dxPat.addEventListener('change',renderDx);
+espChips.innerHTML=SITU.map(f=>`<label><input type="checkbox" value="${f[0]}"${espState.has(f[0])?' checked':''}> ${f[1]}</label>`).join('');
+espChips.addEventListener('change',e=>{ const v=e.target.value; if(!v)return; e.target.checked?espState.add(v):espState.delete(v); renderDx(); });
+renderDx();
+
+/* ---------- Clasificacion de germenes (arbol) ---------- */
+const TAX=[{name:'COCOS',bg:'#8c4a47',ic:'●',kids:[{name:'GRAM +',gram:'gpos',kids:[{name:'Estafilococos (racimos)',gram:'gpos',o2:'aero',leaves:[['mssa','S. aureus MSSA','aero','estaf'],['sarm','S. aureus SARM','aero','estaf'],['lugd','S. lugdunensis','aero','estaf'],['ecn','S. epidermidis (SCN)','aero','estaf']]},{name:'Estreptococos (cadenas)',gram:'gpos',o2:'aero',leaves:[['spyg','S. pyogenes (A)','aero','estrep'],['spne','S. pneumoniae','aero','estrep']]},{name:'Enterococos (diplococos)',gram:'gpos',o2:'aero',leaves:[['efal','E. faecalis','aero','entero'],['efum','E. faecium','aero','entero'],['evre','E. faecium VRE','aero','entero']]}]},{name:'GRAM -',gram:'gneg',kids:[{name:'Diplococos (medio café/chocolate)',gram:'gneg',o2:'aero',leaves:[['Nmen','N. meningitidis','aero','neise'],['Ngon','N. gonorrhoeae','aero','neise']]},{name:'Anaerobios estrictos',gram:'gneg',o2:'anae',leaves:[['Pepto','Peptostreptococcus','anae','anae']]}]}]},{name:'BACILOS',bg:'#3f5d78',ic:'▮',kids:[{name:'GRAM +',gram:'gpos',kids:[{name:'Aerobios / anaerobios facultativos',gram:'gpos',o2:'aero',leaves:[['lmon','Listeria monocytogenes','aero','bagr+'],['Cori','Corynebacterium (difteroide)','aero','bagr+'],['Baci','Bacillus spp.','aero','bagr+'],['noca','Nocardia spp.','aero','bagr+']]},{name:'Anaerobios esporulados y no esporulados',gram:'gpos',o2:'anae',leaves:[['cdif','Clostridioides difficile','anae','anae'],['Clot','Clostridium perfringens','anae','anae'],['Acti','Actinomyces spp.','anae','anae']]}]},{name:'GRAM -',gram:'gneg',kids:[{name:'Enterobacterias (aerobios facultativos)',gram:'gneg',o2:'aero',leaves:[['ecol','E. coli','aero','enteb'],['kplee','K. pneumoniae','aero','enteb'],['kpk','K. pneumoniae KPC','aero','enteb'],['kndm','K. pneumoniae NDM','aero','enteb'],['eclc','E. cloacae complex','aero','enteb'],['kaoe','K. aerogenes','aero','enteb'],['pmir','P. mirabilis','aero','enteb'],['smar','S. marcescens','aero','enteb'],['mmor','M. morganii','aero','enteb'],['cfre','C. freundii','aero','enteb'],['ckos','C. koseri','aero','enteb'],['Salm','Salmonella spp.','aero','enteb'],['Shig','Shigella spp.','aero','enteb']]},{name:'No fermentadores (aerobios estrictos)',gram:'gneg',o2:'aero',leaves:[['paer','P. aeruginosa','aero','nofe'],['abam','A. baumannii','aero','nofe'],['smal','S. maltophilia','aero','nofe'],['hinf','H. influenzae','aero','nofe']]},{name:'Anaerobios estrictos',gram:'gneg',o2:'anae',leaves:[['bfrg','B. fragilis','anae','anae'],['Fuso','Fusobacterium spp.','anae','anae']]},{name:'Cocobacilos: mordeduras y zoonosis',gram:'gneg',o2:'aero',leaves:[['past','Pasteurella multocida','aero','enteb'],['bruc','Brucella spp.','aero','enteb']]},{name:'Curvos / vibriones',gram:'gneg',o2:'aero',leaves:[['Camp','Campylobacter spp.','aero','microa'],['Heli','Helicobacter pylori','aero','microa'],['Vibr','Vibrio spp.','aero','microa']]}]}]},{name:'ESPIROQUETAS',bg:'#5a6b4f',ic:'∿',kids:[{name:'Espiroquetas patógenas',leaves:[['Trep','Treponema pallidum','aero','espiro'],['Borr','Borrelia burgdorferi','aero','espiro'],['Lept','Leptospira interrogans','aero','espiro']]}]},{name:'OTROS: INTRACELULARES · SIN PARED · ÁCIDO-ALCOHOL',bg:'#6b4a7a',ic:'✳',kids:[{name:'Intracelulares obligados',leaves:[['Chla','Chlamydia spp.','aero','intrac'],['Rick','Rickettsia spp.','aero','intrac']]},{name:'Sin pared celular (no se tiñen con Gram)',leaves:[['Myco','Mycoplasma pneumoniae','aero','sinpared'],['Mycoh','M. hominis / Ureaplasma','aero','sinpared']]},{name:'Ácido-alcohol resistentes (Ziehl-Neelsen)',leaves:[['MTB','M. tuberculosis','aero','mieol'],['MNT','Micobacterias no tuberculosas','aero','mieol']]}]},{name:'HONGOS (eucariotas)',bg:'#7a6a8a',ic:'✿',kids:[{name:'Levaduras',leaves:[['caal','Candida albicans','aero','levad'],['cglb','C. glabrata','aero','levad'],['ckrz','C. krusei','aero','levad'],['cpar','C. parapsilosis','aero','levad'],['caur','C. auris','aero','levad'],['Cryp','Cryptococcus neoformans','aero','levad']]},{name:'Mohos filamentosos',leaves:[['aspg','Aspergillus spp.','aero','moho'],['Muco','Mucorales (Mucor, Rhizopus)','aero','moho']]},{name:'Levaduras atipicas',leaves:[['pjir','Pneumocystis jirovecii','aero','levad']]}]}];
+const INFECT={"mssa": ["Bacteriemia y endocarditis", "Neumonía (comunitaria postgripe y nosocomial)", "Infecciones de piel y partes blandas: impétigo, forunculosis, celulitis", "Osteomielitis y artritis séptica", "Síndromes tóxicos: escaldadura estafilocócica, shock tóxico, intoxicación alimentaria", "Infección de prótesis, catéteres y herida quirúrgica"], "sarm": ["Bacteriemia asociada a catéter", "Neumonía nosocomial (asociada a ventilación)", "Infecciones cutáneas comunitarias (forúnculo, absceso, celulitis)", "Osteomielitis y artritis séptica", "Endocarditis", "Infección de prótesis e injertos"], "lugd": ["Endocarditis aguda de curso virulento (como S. aureus)", "Infección de piel y partes blandas", "Osteomielitis y artritis séptica", "Abscesos y bacteriemia"], "ecn": ["Bacteriemia asociada a catéter", "Infección de prótesis y cuerpos extraños", "Endocarditis de válvula protésica", "ITU asociada a sondaje", "Infección del sitio quirúrgico"], "spyg": ["Faringoamigdalitis y escarlatina", "Erisipela y celulitis", "Fascitis necrosante", "Bacteriemia y fiebre puerperal", "Complicaciones postestreptocócicas: fiebre reumática, glomerulonefritis"], "spne": ["Neumonía comunitaria", "Meningitis", "Otitis media y sinusitis", "Bacteriemia", "Conjuntivitis"], "efal": ["ITU e infección intraabdominal", "Bacteriemia y endocarditis de válvula nativa", "Abscesos y coinfecciones polimicrobianas"], "efum": ["Bacteriemia y endocarditis nosocomial", "ITU asociada a manipulación", "Infección de catéter y prótesis (mayor multirresistencia)"], "evre": ["Bacteriemia nosocomial y brotes en UCI", "ITU asociada a catéter", "Colonización y transmisión cruzada"], "lmon": ["Meningitis y bacteriemia (adulto mayor, inmunosupresión)", "Infección del embarazo (corioamnionitis, aborto) y del neonato", "Gastroenteritis febril"], "ecol": ["ITU (primera causa de infección bacteriana)", "Gastroenteritis (cepas diarreicas)", "Bacteriemia y sepsis de origen urinario o abdominal", "Meningitis del neonato", "Infecciones intraabdominales"], "kplee": ["Neumonía grave (con hemoptisis)", "ITU y bacteriemia", "Absceso hepático y colangitis", "Infecciones intraabdominales"], "kpk": ["Neumonía asociada a ventilación e ITU nosocomial", "Bacteriemia asociada a catéter", "Brotes hospitalarios por BLEE"], "kndm": ["Bacteriemia y sepsis por carbapenemasas", "ITU asociada a sondaje y trasplante", "Brotes nosocomiales"], "eclc": ["Neumonía nosocomial", "ITU y bacteriemia", "Infección intraabdominal"], "kaoe": ["ITU nosocomial", "Neumonía y bacteriemia asociada a ventilación"], "pmir": ["ITU (cálculos de estruvita)", "Infección de heridas y úlceras", "Neumonía y bacteriemia (rara vez)"], "smar": ["Neumonía asociada a ventilación", "ITU asociada a catéter", "Bacteriemia e infección del SNC asociada a maniobras"], "mmor": ["ITU complicada", "Heridas y abscesos", "Neumonía (rara)"], "cfre": ["ITU y bacteriemia nosocomial", "Infección intraabdominal y biliar"], "ckos": ["ITU comunitaria y nosocomial", "Bacteriemia", "Endocarditis (rara)"], "hinf": ["Meningitis y epiglotitis (niño no vacunado)", "Otitis media y sinusitis", "Neumonía y exacerbación de EPOC", "Celulitis buccal infantil"], "paer": ["Neumonía asociada a ventilación y en fibrosis quística", "Bacteriemia en neutropenia y quemados", "Otitis externa maligna y queratitis", "ITU complicada (sonda, trasplante)", "Osteomielitis (pie diabético)"], "abam": ["Neumonía asociada a ventilación", "Bacteriemia asociada a catéter", "Infección de herida quirúrgica y prótesis", "ITU asociada a sonda"], "smal": ["Neumonía (EPOC, bronquiectasias)", "Bacteriemia asociada a catéter", "ITU y celulitis"], "bfrg": ["Abscesos intraabdominales y peritonitis", "Absceso cerebral y pulmonar por extensión", "Infecciones ginecológicas y pélvicas", "Mordeduras humanas"], "cdif": ["Diarrea asociada a antibióticos", "Colitis pseudomembranosa", "Megacolon tóxico (complicación)"], "caal": ["Candidemia y candidiasis invasora", "Candidiasis mucocutánea (muguet, intertrigo)", "Vulvovaginitis", "Endocarditis y endoftalmitis (raras)"], "cglb": ["Candidemia (paciente con catéter o cirugía)", "ITU asociada a catéter", "Candidiasis invasora en inmunosupresión"], "ckrz": ["Candidemia y candidiasis invasora (paciente hematológico)"], "cpar": ["Candidemia asociada a catéter", "Endoftalmitis candidiásica"], "caur": ["Candidemia nosocomial y brotes en UCI", "Infección de catéter y orina", "Otitis y heridas"], "aspg": ["Aspergilosis invasora (neutropenia, trasplante)", "Aspergiloma y aspergilosis broncopulmonar alérgica (ABPA)", "Sinusitis alérgica fúngica y otomicosis"], "Nmen": ["Meningitis y meningococcemia (sepsis fulminante)"], "Ngon": ["Uretritis, cervicitis y enfermedad pélvica inflamatoria", "Artritis gonocócica", "Proctitis y faringitis", "Oftalmia neonatal"], "Pepto": ["Abscesos polimicrobianos (orales, cerebrales, pélvicos)"], "Cori": ["Infección de prótesis y catéteres", "Endocarditis subaguda (rara)"], "Baci": ["Bacteriemia por catéter y gastroenteritis por toxina (B. cereus)", "Infección de heridas contaminadas con tierra"], "Clot": ["Gangrena gaseosa y celulitis crepitante", "Intoxicación alimentaria", "Infección de heridas sucias"], "Acti": ["Actinomicosis: abscesos cervicofaciales, torácicos y pélvicos con fístulas"], "Salm": ["Gastroenteritis", "Fiebre tifoidea (S. typhi)", "Bacteriemia con focos metastásicos"], "Shig": ["Disentería (diarrea sanguinolenta)", "Convulsiones febriles en niños", "Síndrome urémico hemolítico (S. dysenteriae)"], "Fuso": ["Absceso periamigdalino y síndrome de Lemierre", "Abscesos cerebrales y pulmonares"], "Camp": ["Gastroenteritis inflamatoria", "Síndrome de Guillain-Barré postinfeccioso"], "Heli": ["Gastritis y úlcera péptica", "Linfoma MALT gástrico"], "Vibr": ["Gastroenteritis (V. parahaemolyticus)", "Celulitis y sepsis rápidamente progresiva (V. vulnificus, cirróticos)", "Cólera (V. cholerae)"], "Trep": ["Sífilis: chancro, exantema secundario, gumas", "Neurosífilis", "Sífilis congénita"], "Borr": ["Enfermedad de Lyme: eritema migratorio, artritis, neuroborreliosis"], "Lept": ["Leptospirosis icterohemorrágica (síndrome de Weil)", "Meningitis aséptica"], "Chla": ["Uretritis y conjuntivitis de inclusión", "Neumonía atípica (C. pneumoniae)", "Linfogranuloma venéreo", "Tracoma"], "Rick": ["Fiebre botonosa mediterránea y tifus", "Fiebre de las Montañas Rocosas"], "Myco": ["Neumonía atípica (neumonía ambulante)", "Eritema nudoso y Stevens-Johnson postmicoplásmico"], "Mycoh": ["ITU e infección genital", "Infección obstétrica poscesárea"], "MTB": ["Tuberculosis pulmonar", "Tuberculosis extrapulmonar (ganglionar, meníngea, ósea, peritoneal)"], "MNT": ["Adenitis cervical (M. avium, scrofulaceum)", "Enfermedad pulmonar (M. avium, abscessus)", "Infección de piel (M. marinum, fortuitum)"], "Cryp": ["Meningitis criptocócica (inmunosupresión)", "Neumonía criptocócica"], "Muco": ["Mucormicosis rinocerebral (cetoacidosis diabética)", "Mucormicosis pulmonar (neutropenia)", "Mucormicosis cutánea"], "past": ["Mordedura de gato o perro: celulitis de rápida evolución (pocas horas)", "Abscesos y osteomielitis por mordedura", "Infección de prótesis o catéter (rara)"], "bruc": ["Brucelosis: fiebre ondulante, sudoración y artromialgias", "Osteoarticular (sacroileítis, espondilodiscitis)", "Orquiepididimitis", "Abscesos hepáticos o esplénicos, endocarditis (rara)"], "noca": ["Neumonía y absceso pulmonar cavitado (inmunodeprimidos)", "Nocardiosis cerebral: absceso cerebral", "Celulitis y micetoma (immunocompetentes)", "La diseminación cutánea-pulmonar-cerebral es clásica"], "pjir": ["Neumonía por Pneumocystis (VIH, neutropenia, trasplante, corticoides)", "Neumonía intersticial difusa con hipoxemia desproporcionada", "Neumotórax como complicación"]};
+
+const taxTree=document.getElementById('taxtree');
+let taxFilter='todas';
+const isLink=id=>allOrgs.some(o=>o.id===id);
+function cntLeaves(n){let t=0;if(n.leaves)t+=n.leaves.filter(l=>taxFilter==='todas'||taxFilter===l[2]).length;if(n.kids)n.kids.forEach(k=>t+=cntLeaves(k));return t;}
+function colHTML(sub){
+  const items=(sub.leaves||[]).filter(l=>taxFilter==='todas'||taxFilter===l[2]);
+  if(!items.length)return '';
+  const gc=items[0][3];
+  const badges=(sub.gram?'<span class="gram '+(sub.gram==='gneg'?'gneg':'gpos')+'">'+(sub.gram==='gneg'?'GRAM −':'GRAM +')+'</span>':'')+
+    '<span class="gram alt">'+((sub.o2||items[0][2])==='anae'?'ANAEROBIO':'AEROBIO/FACULTATIVO')+'</span>';
+  return '<div class="gcol" style="--gc:'+gc+'"><div class="ghead">'+sub.name+'</div><div class="gbadges">'+badges+'</div>'+
+    items.map(l=>{
+      const link=isLink(l[0]);
+      return link?'<button class="sp link" data-org="'+l[0]+'" data-nm="'+l[1]+'"><span class="nb">'+l[1]+'</span></button>'
+                 :'<div class="sp"><span class="nb">'+l[1]+'</span><span class="tp">'+(l[2]==='anae'?'anaerobio':'')+'</span></div>';
+    }).join('')+'</div>';
+}
+function renderTax(){
+  taxTree.innerHTML=TAX.map(sec=>{
+    const n=cntLeaves(sec); if(!n)return '';
+    return '<details class="famcard"><summary><span class="fm-ic" style="background:'+sec.bg+'">'+sec.ic+'</span><span class="fm-tt"><b>'+sec.name+'</b><span>'+sec.kids.map(k=>k.name).join(' · ')+'</span></span><span class="fm-n">'+n+' '+(n>1?'gérmenes':'germen')+'</span></summary><div class="fambody">'+sec.kids.map(g1=>(g1.kids||[g1]).map(colHTML).join('')).join('')+'</div></details>';
+  }).join('');
+}
+renderTax();
+document.addEventListener('click',e=>{
+  const j=e.target.closest('#po-jump'); if(!j)return;
+  pop.classList.remove('open');
+  const o=allOrgs.find(x=>x.id===j.dataset.org); if(!o)return;
+  document.querySelector('#pagenav .navtab[data-page="page-abi"]').click();
+  const sb=document.getElementById('search'); sb.value=o.name;
+  state.query=o.name.toLowerCase(); render();
+  sb.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.querySelectorAll('.taxhero .f').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.taxhero .f').forEach(x=>x.classList.toggle('active',x===btn));
+  taxFilter=btn.dataset.r; renderTax();
+}));
+/* ---------- Ocultar/mostrar panel de opciones ---------- */
+const sideBtn=document.getElementById('side-toggle');
+sideBtn.addEventListener('click',()=>{
+  const on=document.body.classList.toggle('fulltable');
+  sideBtn.classList.toggle('on',on);
+  sideBtn.querySelector('span').textContent = on ? 'Mostrar opciones' : 'Ver tabla completa';
+  if(!on){ render(); }
+});
+
+/* ---------- Pagina de resistencias: nuevos antibioticos ---------- */
+const RESX_COLS=[
+ {name:'ENTEROBACTERIAS',cols:[['BLEE','Enterobacterias BLEE'],['OXA-48','Enterobacterias OXA-48'],['KPC','Enterobacterias KPC'],['NDM','Enterobacterias NDM (metalo-β-lactamasas)']]},
+ {name:'NO FERMENTADORES',cols:[['PA-MBL','P. aeruginosa MBL (VIM, IMP)'],['PA-noMBL','P. aeruginosa (sin MBL)'],['ABA','A. baumannii (OXA-23/24)']]},
+ {name:'GRAM +',cols:[['MRSA','S. aureus meticilín-resistente (SARM)'],['VRE','Enterococcus vancomicina-resistente (vanA)']]},
+];
+const RESX_ROWS=[
+ {f:'comb',drugs:[
+  ['czt','Ceftazidima-avibactam','β-lactámico + inhibidor · Zavicefta',['A','A','A','N','N','A','N','N','N']],
+  ['ctt','Ceftolozano-tazobactam','β-lactámico + inhibidor · Zerbaxa',['V','N','N','N','N','A','N','N','N']],
+  ['mvb','Meropenem-vaborbactam','carbapenémico + inhibidor · Vaborem',['A','N','A','N','N','V','N','N','N']],
+  ['cfd','Cefiderocol','cefalosporina sideróforo · Fetcroja',['A','A','A','A','V','A','A','N','N']]]},
+ {f:'fqn',drugs:[
+  ['moxi','Moxifloxacino','fluoroquinolona respiratoria · Actira',['V','N','N','N','N','N','V','V','N']]]},
+ {f:'carba',drugs:[
+  ['mem','Meropenem (clásico)','carbapenémico · Meronem',['N','N','N','N','N','V','N','N','N']],
+  ['ipm','Imipenem (clásico)','carbapenémico · Tienam',['N','N','N','N','N','V','N','N','N']]]},
+ {f:'otros',drugs:[
+  ['col','Colistina','polimixina · Colomycin',['A','A','A','A','A','A','A','N','N']],
+  ['tgc','Tigeciclina','glicilciclina · Tygacil',['A','A','A','A','na','na','na','A','V']]]},
+ {f:'NEW',drugs:[
+  ['cft','Ceftarolina','cefalosporina de 5.ª (anti-SARM) · Teflaro',['N','N','N','N','na','na','N','A','N']],
+  ['dbv','Dalbavancina','lipoglicopéptido de acción larga · Kimoncev',['na','na','na','na','na','na','na','A','N']],
+  ['cbp','Ceftobiprole','cefalosporina de 5.ª (anti-SARM) · Zevtera',['N','N','N','N','na','na','N','A','N']]]},
+ {f:'gluco',drugs:[['van','Vancomicina','glucopéptido · Vancocina',['na','na','na','na','na','na','na','A','N']]]},
+ {f:'oxaz',drugs:[['lzd','Linezolid','oxazolidinona · Zyvoxid',['na','na','na','na','na','na','na','A','A']]]},
+ {f:'lipo',drugs:[['dap','Daptomicina','lipopéptido · Cubicin',['na','na','na','na','na','na','na','A','A']]]},
+];
+const RC_L={A:'✓',N:'✕',V:'~',na:'–'};
+function renderRes(){
+  let h1='<th class="corner"></th>',h2='<th class="corner"></th>';
+  RESX_COLS.forEach(g=>{
+    h1+='<th class="resgrp" colspan="'+g.cols.length+'">'+g.name+'</th>';
+    g.cols.forEach(c=>{ h2+='<th class="rescol">'+c[1]+'</th>'; });
+  });
+  let html='<thead><tr>'+h1+'</tr><tr>'+h2+'</tr></thead><tbody>';
+  RESX_ROWS.forEach(row=>{
+    const fam=FAMILIES.find(f=>f.id===row.f);
+    const c = row.f==='NEW' ? ['#475569','#e2e8f0'] : (FAM_COLORS[row.f]||['#475569','#e2e8f0']);
+    const lab = row.f==='NEW' ? 'Nuevos anti-GRAM+ (no incluidos en el antibiograma)' : (fam?fam.name:'');
+    html+='<tr class="famrow"><th colspan="10" style="--famc1:'+c[0]+';--famc2:'+c[1]+'">'+lab+'</th></tr>';
+    row.drugs.forEach(d=>{
+      html+='<tr><th class="ab">'+d[1]+'<small>'+d[2]+'</small></th>';
+      d[3].forEach(v=>{ const cls=v==='na'?'na':v.toLowerCase(); html+='<td class="rc '+cls+'"><span class="pill">'+RC_L[v]+'</span></td>'; });
+      html+='</tr>';
+    });
+  });
+  document.getElementById('resx').innerHTML=html+'</tbody>';
+}
+renderRes();
+
+/* ---------- Conmutador de paginas: antibiograma <-> pruebas ---------- */
+document.querySelectorAll('#pagenav .navtab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#pagenav .navtab').forEach(x=>x.classList.toggle('active',x===b));
+  document.getElementById('page-abi').style.display = b.dataset.page==='page-abi' ? '' : 'none';
+  document.getElementById('page-dx').style.display  = b.dataset.page==='page-dx'  ? '' : 'none';
+  document.getElementById('page-tax').style.display = b.dataset.page==='page-tax' ? '' : 'none';
+  document.getElementById('page-res').style.display = b.dataset.page==='page-res' ? '' : 'none';
+  if(b.dataset.page!=='page-abi' && document.body.classList.contains('fulltable')){
+    document.body.classList.remove('fulltable');
+    sideBtn.classList.remove('on');
+    sideBtn.querySelector('span').textContent='Ver tabla completa';
+  }
+  sideBtn.style.display = b.dataset.page==='page-abi' ? '' : 'none';
+  window.scrollTo(0,0);
+}));
+
+/* Detalle de cada chip en el popover */
+adRes.addEventListener('click',e=>{
+  const chip=e.target.closest('.ad-chip'); if(!chip) return;
+  const o=allOrgs.find(x=>x.id===adOrg.value), st=SITES.find(x=>x.id===adSite.value);
+  const d=allDrugs.find(x=>x.id===chip.dataset.drug);
+  const cat=val(o.id,d.id), sc=siteClass(st,d.id);
+  document.getElementById('po-kicker').textContent = o.name+' · '+st.name;
+  document.getElementById('po-title').textContent = d.name;
+  document.getElementById('po-cat').textContent = `${DRUG_CLASS[d.id]} · ${d.fam} · ${CATS[cat].label} · ${SITE_WORD[sc]}`;
+  const base = NOTES[o.id+':'+d.id];
+  document.getElementById('po-note').innerHTML =
+    `<b>${st.name}:</b> ${st.note}` + (base? `<br><br><b>Sobre este fármaco y este germen:</b> ${base}` : '');
+  pop.classList.add('open');
+  pop.style.left=Math.max(8,(window.innerWidth-330)/2)+'px';
+  pop.style.top=Math.max(8,(window.innerHeight-pop.offsetHeight-16)/2)+'px';
+});
+
+/* ============ Barras de iconos: grupos (izquierda) y familias (arriba) ============ */
+const GROUP_META = {
+  'Gram positivas':    {ic:'G+', col:'#8A6FC0', label:'Gram positivas'},
+  'Gram negativas':    {ic:'G−', col:'#C0574F', label:'Gram negativas'},
+  'Anaerobios y otros':{ic:'AN', col:'#7A5230', label:'Anaerobios'},
+  'Hongos y levaduras':{ic:'HK', col:'#4E6E8E', label:'Hongos'},
+  'Atípicos y especiales':{ic:'✳', col:'#6b4a7a', label:'Atípicos'},
+};
+const ALL_DOTS='<span class="dots"><span class="d" style="background:#8A6FC0"></span><span class="d" style="background:#C0574F"></span><span class="d" style="background:#7A5230"></span><span class="d" style="background:#4E6E8E"></span></span>';
+const FAM_ABBR = {peni:'Peni',mono:'Mono',cefe:'Cefe',carba:'Carba',fqn:'FQ',macro:'Macro',tetra:'Tetra',amin:'Amino',gluco:'Glucop',oxaz:'Oxazo',lipo:'Lipo',otros:'Otros',comb:'nBL',anti:'AntiF'};
+function buildBars(){
+  const rail = document.getElementById('rail');
+  rail.style.display = state.spectrum ? 'none' : 'flex';
+  const fb0 = document.getElementById('fambar');
+  if(fb0) fb0.style.display = state.spectrum ? 'none' : 'grid';
+  const all = state.activeG.size === GROUPS.length;
+  rail.innerHTML = `<button class="allbtn" id="allg" title="Activar o desactivar todos los grupos de golpe">${ALL_DOTS}<span>${all?'Desactivar todos':'Activar todos'}</span></button>` + GROUPS.map(g=>{
+    const m = GROUP_META[g.name], on = state.activeG.has(g.name);
+    return `<button class="${on?'':'off'}" data-g="${g.name}" title="${on?'Ocultar':'Mostrar'} ${g.name} (${g.orgs.length})"><span class="ic" style="background:${m.col}">${m.ic}</span><span class="rl">${m.label}</span></button>`;
+  }).join('');
+  const fb = document.getElementById('fambar');
+  const anyC = FAMILIES.some(f=>state.collapsed.has('c:'+f.id));
+  fb.innerHTML = FAMILIES.map(f=>{
+    const c = FAM_COLORS[f.id], on = !state.collapsed.has('c:'+f.id);
+    return `<button class="${on?'':'off'}" data-f="${f.id}" title="${on?'Ocultar':'Mostrar'} ${f.name}"><span class="sw" style="background:${c[0]}"></span><span class="nm">${f.name}</span></button>`;
+  }).join('') + `<button class="allbtn" id="allf" style="grid-column:1/-1;width:100%" title="Plegar o desplegar todas las familias de golpe">${ALL_DOTS}<span>${anyC?'Desplegar todas':'Plegar todas'}</span></button>`;
+}
+document.getElementById('rail').addEventListener('click',e=>{
+  if(e.target.closest('#allg')){ // boton maestro: activar o desactivar todo de golpe
+    if(state.activeG.size===GROUPS.length) state.activeG.clear();
+    else GROUPS.forEach(g=>state.activeG.add(g.name));
+    render(); return;
+  }
+  const b = e.target.closest('button[data-g]'); if(!b) return;
+  const n = b.dataset.g;
+  state.activeG.has(n) ? state.activeG.delete(n) : state.activeG.add(n);
+  render();
+});
+document.addEventListener('click',e=>{
+  if(e.target.closest('#allf')){
+    const anyC2 = FAMILIES.some(f=>state.collapsed.has('c:'+f.id));
+    FAMILIES.forEach(f=>{ if(anyC2) state.collapsed.delete('c:'+f.id); else state.collapsed.add('c:'+f.id); });
+    render(); return;
+  }
+  const b = e.target.closest('#fambar button[data-f]'); if(!b) return;
+  const k = 'c:'+b.dataset.f;
+  state.collapsed.has(k) ? state.collapsed.delete(k) : state.collapsed.add(k);
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
